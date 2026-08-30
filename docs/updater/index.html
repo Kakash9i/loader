@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Maya Updater</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d0d; color: #ccc;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+  }
+  #login-screen {
+    background: #141414; border: 1px solid #2a2a2a;
+    border-radius: 12px; padding: 40px; width: 380px; text-align: center;
+  }
+  #login-screen h1 { color: #e74c3c; font-size: 22px; margin-bottom: 6px; }
+  #login-screen p  { color: #555; font-size: 13px; margin-bottom: 28px; }
+  #login-screen input {
+    width: 100%; padding: 12px 14px;
+    background: #0d0d0d; border: 1px solid #333;
+    border-radius: 7px; color: #fff; font-size: 15px;
+    margin-bottom: 14px; outline: none; transition: border-color .2s;
+  }
+  #login-screen input:focus { border-color: #e74c3c; }
+  #login-screen button {
+    width: 100%; padding: 13px; background: #e74c3c;
+    color: #fff; border: none; border-radius: 7px;
+    font-size: 15px; font-weight: bold; cursor: pointer;
+  }
+  #login-screen button:hover { background: #c0392b; }
+  #login-err { color: #e74c3c; font-size: 13px; margin-top: 10px; min-height: 18px; }
+  #main-screen { display: none; width: 560px; }
+  .header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .header-icon { font-size: 30px; }
+  .header h1 { color: #e74c3c; font-size: 20px; }
+  .header p  { color: #555; font-size: 12px; margin-top: 2px; }
+  .card { background: #141414; border: 1px solid #222; border-radius: 10px; padding: 24px; margin-bottom: 16px; }
+  label { display: block; color: #888; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 7px; }
+  input[type=number], input[type=text], input[type=password] {
+    width: 100%; padding: 11px 14px; background: #0d0d0d;
+    border: 1px solid #2a2a2a; border-radius: 7px; color: #fff;
+    font-size: 15px; outline: none; transition: border-color .2s; margin-bottom: 18px;
+  }
+  input:focus { border-color: #e74c3c; }
+  .drop-zone {
+    border: 2px dashed #2a2a2a; border-radius: 8px;
+    padding: 30px 20px; text-align: center; cursor: pointer;
+    transition: border-color .2s, background .2s;
+    margin-bottom: 18px; position: relative;
+  }
+  .drop-zone:hover, .drop-zone.over { border-color: #e74c3c; background: #1a0a0a; }
+  .drop-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
+  .drop-zone .dz-icon { font-size: 32px; margin-bottom: 8px; }
+  .drop-zone .dz-label { color: #555; font-size: 14px; }
+  .drop-zone .dz-file  { color: #e74c3c; font-size: 15px; font-weight: bold; margin-top: 6px; }
+  .btn-upload { width: 100%; padding: 14px; background: #e74c3c; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background .2s; }
+  .btn-upload:hover:not(:disabled) { background: #c0392b; }
+  .btn-upload:disabled { opacity: .5; cursor: not-allowed; }
+  .prog-wrap { margin-top: 16px; display: none; }
+  .prog-bar-bg { background: #1a1a1a; border-radius: 4px; height: 6px; overflow: hidden; margin-bottom: 8px; }
+  .prog-bar-fill { height: 100%; width: 0%; background: #e74c3c; border-radius: 4px; transition: width .4s ease; }
+  .prog-label { font-size: 13px; color: #888; }
+  .prog-label.ok  { color: #2ecc71; }
+  .prog-label.err { color: #e74c3c; }
+  .info-box { background: #0d0d0d; border: 1px solid #1e1e1e; border-radius: 8px; padding: 16px 20px; }
+  .info-box b { color: #666; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .info-box ol { margin: 10px 0 0 16px; color: #444; font-size: 13px; line-height: 2; }
+  .info-box code { background: #1a1a1a; border-radius: 3px; padding: 1px 5px; font-size: 12px; color: #aaa; }
+  .token-row { display: flex; gap: 8px; margin-bottom: 0; }
+  .token-row input { margin-bottom: 0; flex: 1; }
+  .token-row button { padding: 11px 16px; background: #1e1e1e; color: #888; border: 1px solid #2a2a2a; border-radius: 7px; cursor: pointer; font-size: 13px; white-space: nowrap; }
+  .token-row button:hover { background: #2a2a2a; color: #ccc; }
+  .ver-hint { color: #444; font-size: 12px; margin-top: -14px; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <h1>Maya Updater</h1>
+  <p>Admin Login erforderlich</p>
+  <input type="password" id="pw-input" placeholder="Passwort" onkeydown="if(event.key==='Enter')doLogin()">
+  <button onclick="doLogin()">EINLOGGEN</button>
+  <div id="login-err"></div>
+</div>
+
+<div id="main-screen">
+  <div class="header">
+    <div class="header-icon">&#11014;</div>
+    <div>
+      <h1>Maya Loader Updater</h1>
+      <p>Neue maya.exe hochladen &mdash; alle User updaten sich automatisch</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>GitHub Token</label>
+    <div class="token-row">
+      <input type="password" id="gh-token" placeholder="ghp_...">
+      <button onclick="saveToken()">SPEICHERN</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>Neue Versionsnummer</label>
+    <input type="number" id="ver-input" min="2" value="2" oninput="updateVerHint()">
+    <div class="ver-hint" id="ver-hint">In <code>github_updater.h</code> &rarr; <code>LOCAL_VERSION = 2;</code> setzen, dann neu compilieren!</div>
+
+    <label>maya.exe ausw&#228;hlen</label>
+    <div class="drop-zone" id="drop-zone"
+      ondragover="event.preventDefault();this.classList.add('over')"
+      ondragleave="this.classList.remove('over')"
+      ondrop="handleDrop(event)">
+      <input type="file" accept=".exe" onchange="handleFile(this.files[0])">
+      <div class="dz-icon">&#128230;</div>
+      <div class="dz-label">Datei hierher ziehen oder klicken</div>
+      <div class="dz-file" id="file-name">Keine Datei ausgew&#228;hlt</div>
+    </div>
+
+    <button class="btn-upload" id="upload-btn" onclick="doUpload()">&#11014; HOCHLADEN &amp; PUSHEN</button>
+
+    <div class="prog-wrap" id="prog-wrap">
+      <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-fill"></div></div>
+      <div class="prog-label" id="prog-label"></div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <b>Wie es funktioniert</b>
+    <ol>
+      <li>Du uploadest neue <code>maya.exe</code> + setzt Versionsnummer</li>
+      <li>Panel pusht <code>releases/maya.exe</code> + <code>releases/version.json</code> auf GitHub</li>
+      <li>Beim n&#228;chsten Start pr&#252;ft maya.exe die <code>version.json</code></li>
+      <li>Versionsnummer h&#246;her &rarr; automatischer Download + Neustart</li>
+      <li>User merken nichts au&#223;er dass sich der Loader kurz neustartet</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+const PASS     = "hyschool1337";
+const REPO     = "Kakash9i/loader";
+const API_BASE = "https://api.github.com/repos/" + REPO + "/contents";
+const RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/main";
+
+let selectedFile = null;
+
+function doLogin() {
+  if (document.getElementById("pw-input").value === PASS) {
+    document.getElementById("login-screen").style.display = "none";
+    document.getElementById("main-screen").style.display  = "block";
+    loadToken();
+  } else {
+    document.getElementById("login-err").textContent = "Falsches Passwort.";
+  }
+}
+
+function saveToken() {
+  const t = document.getElementById("gh-token").value.trim();
+  if (t) { localStorage.setItem("gh_token_maya", t); alert("Token gespeichert!"); }
+}
+function loadToken() {
+  const t = localStorage.getItem("gh_token_maya");
+  if (t) document.getElementById("gh-token").value = t;
+}
+function getToken() { return document.getElementById("gh-token").value.trim(); }
+
+function handleFile(file) {
+  if (!file) return;
+  selectedFile = file;
+  document.getElementById("file-name").textContent = file.name + "  (" + (file.size/1024/1024).toFixed(2) + " MB)";
+  document.getElementById("drop-zone").style.borderColor = "#e74c3c";
+}
+function handleDrop(ev) {
+  ev.preventDefault();
+  document.getElementById("drop-zone").classList.remove("over");
+  if (ev.dataTransfer.files[0]) handleFile(ev.dataTransfer.files[0]);
+}
+function updateVerHint() {
+  const v = document.getElementById("ver-input").value;
+  document.getElementById("ver-hint").innerHTML =
+    "In <code>github_updater.h</code> die Zeile auf <code>LOCAL_VERSION = " + v + ";</code> setzen, dann neu compilieren!";
+}
+
+function authHeaders(token) {
+  return { Authorization: "token " + token, Accept: "application/vnd.github.v3+json" };
+}
+function setProgress(pct, msg, cls) {
+  document.getElementById("prog-fill").style.width = pct + "%";
+  document.getElementById("prog-label").textContent = msg;
+  document.getElementById("prog-label").className = "prog-label " + cls;
+}
+
+async function getSha(apiUrl, token) {
+  try { const r = await fetch(apiUrl, { headers: authHeaders(token) }); if (r.ok) return (await r.json()).sha; } catch(_) {}
+  return null;
+}
+
+async function doUpload() {
+  const token = getToken();
+  if (!token)        { alert("Kein GitHub Token!"); return; }
+  if (!selectedFile) { alert("Keine maya.exe ausgewaehlt!"); return; }
+  const version = parseInt(document.getElementById("ver-input").value);
+  if (!version || version < 1) { alert("Ungueltige Versionsnummer!"); return; }
+
+  const btn  = document.getElementById("upload-btn");
+  btn.disabled = true;
+  document.getElementById("prog-wrap").style.display = "block";
+  setProgress(5, "Datei wird gelesen...", "");
+
+  // Base64 encode in Chunks (verhindert Stack Overflow bei grossen Dateien)
+  const buf   = await selectedFile.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let b64 = "";
+  const CHUNK = 8192;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    b64 += btoa(String.fromCharCode(...bytes.subarray(i, i + CHUNK)));
+  }
+
+  setProgress(20, "Lade maya.exe auf GitHub hoch...", "");
+
+  const exeApi = API_BASE + "/releases/maya.exe";
+  const exeUrl = RAW_BASE + "/releases/maya.exe";
+  const exeSha = await getSha(exeApi, token);
+
+  const exeRes = await fetch(exeApi, {
+    method: "PUT",
+    headers: { ...authHeaders(token), "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "Maya Update v" + version, content: b64, ...(exeSha ? { sha: exeSha } : {}) })
+  });
+
+  if (!exeRes.ok) {
+    const e = await exeRes.json().catch(() => ({}));
+    setProgress(0, "Fehler: " + (e.message || "Upload fehlgeschlagen"), "err");
+    btn.disabled = false;
+    return;
+  }
+
+  setProgress(80, "Pushe version.json...", "");
+
+  const verJson = JSON.stringify({ version: version, url: exeUrl }, null, 2);
+  const verB64  = btoa(unescape(encodeURIComponent(verJson)));
+  const verApi  = API_BASE + "/releases/version.json";
+  const verSha  = await getSha(verApi, token);
+
+  const verRes = await fetch(verApi, {
+    method: "PUT",
+    headers: { ...authHeaders(token), "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "version.json v" + version, content: verB64, ...(verSha ? { sha: verSha } : {}) })
+  });
+
+  if (verRes.ok) {
+    setProgress(100, "maya.exe v" + version + " hochgeladen! Alle Loader updaten sich beim naechsten Start.", "ok");
+  } else {
+    setProgress(100, "maya.exe ok, aber version.json Fehler!", "err");
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
