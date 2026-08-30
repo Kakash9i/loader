@@ -4,22 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maya Loader — Admin Panel</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #222; color: #9a9a9a; font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
 
-  /* LOGIN */
   #login-screen { text-align: center; width: 320px; }
   #login-screen h1 { color: #fff; font-size: 20px; letter-spacing: 3px; margin-bottom: 4px; }
   #login-screen p { font-size: 12px; color: #555; margin-bottom: 30px; letter-spacing: 1px; }
   #login-screen input { width: 100%; background: #2a2a2a; border: 1px solid #383838; color: #ccc; padding: 10px 14px; border-radius: 4px; font-size: 14px; outline: none; margin-bottom: 12px; }
   #login-screen input:focus { border-color: #0075ff; }
   #login-screen button { width: 100%; background: #0075ff; border: none; color: #fff; padding: 11px; border-radius: 4px; font-size: 13px; letter-spacing: 2px; cursor: pointer; }
-  #login-screen button:hover { background: #005fd4; }
   #login-error { color: #f44; font-size: 12px; margin-top: 8px; display: none; }
 
-  /* MAIN */
-  #main-panel { display: none; width: 1020px; padding: 22px; }
+  #main-panel { display: none; width: 1060px; padding: 22px; }
   .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; }
   .header h1 { color: #fff; font-size: 15px; letter-spacing: 3px; }
 
@@ -29,45 +27,63 @@
   .token-bar button { background: #2a2a2a; border: 1px solid #383838; color: #aaa; padding: 5px 12px; border-radius: 3px; font-size: 11px; cursor: pointer; }
   .token-bar button:hover { background: #333; }
 
-  .cheat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .hint-box { background: #1b1b1b; border: 1px solid #2e2e2e; border-radius: 4px; padding: 11px 14px; margin-bottom: 16px; font-size: 11px; color: #555; line-height: 1.8; }
+  .hint-box strong { color: #888; }
+  .hint-box code { color: #aaa; background: #2a2a2a; padding: 1px 5px; border-radius: 2px; }
 
+  .cheat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
   .cheat-card { background: #1b1b1b; border: 1px solid #2e2e2e; border-radius: 6px; padding: 14px; }
   .game-name { color: #fff; font-size: 12px; letter-spacing: 2px; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
   .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
   .field { margin-bottom: 8px; }
-  .field label, .url-field label { display: block; font-size: 10px; color: #555; letter-spacing: 1px; margin-bottom: 3px; }
+  .field label { display: block; font-size: 10px; color: #555; letter-spacing: 1px; margin-bottom: 3px; }
   .field input { width: 100%; background: #282828; border: 1px solid #333; color: #ccc; padding: 6px 9px; border-radius: 3px; font-size: 12px; outline: none; }
   .field input:focus { border-color: #0075ff; }
 
   .loadable-row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; padding: 10px 0; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; }
-  .loadable-row .lbl { font-size: 11px; color: #666; letter-spacing: 1px; }
+  .lbl { font-size: 11px; color: #666; letter-spacing: 1px; }
   .toggle { position: relative; width: 36px; height: 19px; }
   .toggle input { opacity: 0; width: 0; height: 0; }
   .toggle .slider { position: absolute; cursor: pointer; inset: 0; background: #333; border-radius: 20px; transition: .2s; }
-  .toggle .slider:before { content: ''; position: absolute; height: 13px; width: 13px; left: 3px; bottom: 3px; background: #666; border-radius: 50%; transition: .2s; }
+  .toggle .slider:before { content:''; position:absolute; height:13px; width:13px; left:3px; bottom:3px; background:#666; border-radius:50%; transition:.2s; }
   .toggle input:checked + .slider { background: #0075ff; }
   .toggle input:checked + .slider:before { transform: translateX(17px); background: #fff; }
 
-  /* UPLOAD BEREICH */
-  .upload-zone { margin-top: 10px; }
-  .url-field input { width: 100%; background: #282828; border: 1px solid #333; color: #777; padding: 6px 9px; border-radius: 3px; font-size: 10px; outline: none; font-family: monospace; margin-bottom: 6px; }
-  .url-field input:focus { border-color: #0075ff; }
+  /* UPLOAD */
+  .upload-section { margin-top: 10px; }
+  .upload-section label.sec-lbl { display: block; font-size: 10px; color: #555; letter-spacing: 1px; margin-bottom: 5px; }
 
-  .upload-btn-wrap { position: relative; }
-  .upload-btn-wrap input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
-  .upload-btn-wrap button {
-    width: 100%; background: #252525; border: 1px dashed #383838;
-    color: #666; padding: 7px; border-radius: 3px; font-size: 11px;
-    letter-spacing: 1px; cursor: pointer; pointer-events: none;
+  .drop-zone {
+    border: 1px dashed #383838; border-radius: 4px; padding: 10px;
+    text-align: center; font-size: 11px; color: #555; cursor: pointer;
+    transition: border-color .2s, background .2s; min-height: 52px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   }
-  .upload-btn-wrap:hover button { border-color: #0075ff; color: #aaa; }
+  .drop-zone:hover, .drop-zone.drag-over { border-color: #0075ff; background: #1e2a3a; color: #aaa; }
+  .drop-zone input { display: none; }
+  .drop-zone .drop-icon { font-size: 16px; }
+  .drop-zone .drop-hint { font-size: 10px; color: #444; }
 
-  .upload-progress { margin-top: 5px; height: 3px; background: #2a2a2a; border-radius: 2px; overflow: hidden; display: none; }
-  .upload-progress .bar { height: 100%; width: 0%; background: #0075ff; transition: width 0.3s; }
-  .upload-label { font-size: 10px; color: #555; margin-top: 3px; min-height: 14px; }
+  .file-list { margin-top: 6px; max-height: 70px; overflow-y: auto; }
+  .file-item { display: flex; align-items: center; justify-content: space-between; padding: 3px 6px; background: #252525; border-radius: 3px; margin-bottom: 2px; font-size: 10px; }
+  .file-item .fname { color: #aaa; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-item .fsize { color: #555; margin-left: 6px; white-space: nowrap; }
+  .file-item .fdel { color: #f44; cursor: pointer; margin-left: 6px; font-size: 12px; line-height: 1; }
 
-  /* SAVE BAR */
+  .upload-btn { width: 100%; margin-top: 6px; background: #0075ff; border: none; color: #fff; padding: 7px; border-radius: 3px; font-size: 11px; letter-spacing: 1px; cursor: pointer; }
+  .upload-btn:hover { background: #005fd4; }
+  .upload-btn:disabled { background: #333; color: #555; cursor: not-allowed; }
+
+  .prog-wrap { margin-top: 5px; display: none; }
+  .prog-bar { height: 3px; background: #2a2a2a; border-radius: 2px; overflow: hidden; }
+  .prog-bar .bar { height: 100%; width: 0%; background: #0075ff; transition: width .3s; }
+  .prog-lbl { font-size: 10px; color: #555; margin-top: 3px; min-height: 13px; }
+  .prog-lbl.ok { color: #4c6; }
+  .prog-lbl.err { color: #f44; }
+
+  .url-preview { margin-top: 5px; font-size: 10px; font-family: monospace; color: #555; word-break: break-all; min-height: 12px; }
+
   .save-bar { text-align: right; }
   .save-bar button { background: #0075ff; border: none; color: #fff; padding: 10px 26px; border-radius: 4px; font-size: 12px; letter-spacing: 2px; cursor: pointer; }
   .save-bar button:hover { background: #005fd4; }
@@ -99,97 +115,13 @@
     <button onclick="saveToken()">SPEICHERN</button>
   </div>
 
-  <div class="cheat-grid">
-
-    <!-- VALORANT -->
-    <div class="cheat-card">
-      <div class="game-name"><div class="dot" style="background:#ff4655"></div>VALORANT</div>
-      <div class="field"><label>SUBSCRIPTION</label><input type="text" id="val-sub" /></div>
-      <div class="field"><label>VERSION</label><input type="text" id="val-ver" /></div>
-      <div class="field"><label>STATUS</label><input type="text" id="val-status" /></div>
-      <div class="field"><label>LAST UPDATE</label><input type="text" id="val-last" /></div>
-      <div class="loadable-row">
-        <span class="lbl">LOADABLE</span>
-        <label class="toggle"><input type="checkbox" id="val-load"><span class="slider"></span></label>
-      </div>
-      <div class="upload-zone">
-        <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="val-url" placeholder="wird nach Upload auto-eingetragen" /></div>
-        <div class="upload-btn-wrap">
-          <input type="file" accept=".exe" onchange="uploadFile(this,'valorant','val-url','val-prog','val-lbl')">
-          <button>&#8593; valorant.exe hochladen</button>
-        </div>
-        <div class="upload-progress" id="val-prog"><div class="bar"></div></div>
-        <div class="upload-label" id="val-lbl"></div>
-      </div>
-    </div>
-
-    <!-- APEX -->
-    <div class="cheat-card">
-      <div class="game-name"><div class="dot" style="background:#cd4d32"></div>APEX LEGENDS</div>
-      <div class="field"><label>SUBSCRIPTION</label><input type="text" id="apex-sub" /></div>
-      <div class="field"><label>VERSION</label><input type="text" id="apex-ver" /></div>
-      <div class="field"><label>STATUS</label><input type="text" id="apex-status" /></div>
-      <div class="field"><label>LAST UPDATE</label><input type="text" id="apex-last" /></div>
-      <div class="loadable-row">
-        <span class="lbl">LOADABLE</span>
-        <label class="toggle"><input type="checkbox" id="apex-load"><span class="slider"></span></label>
-      </div>
-      <div class="upload-zone">
-        <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="apex-url" placeholder="wird nach Upload auto-eingetragen" /></div>
-        <div class="upload-btn-wrap">
-          <input type="file" accept=".exe" onchange="uploadFile(this,'apex','apex-url','apex-prog','apex-lbl')">
-          <button>&#8593; apex.exe hochladen</button>
-        </div>
-        <div class="upload-progress" id="apex-prog"><div class="bar"></div></div>
-        <div class="upload-label" id="apex-lbl"></div>
-      </div>
-    </div>
-
-    <!-- CSGO -->
-    <div class="cheat-card">
-      <div class="game-name"><div class="dot" style="background:#f0a500"></div>CS:GO</div>
-      <div class="field"><label>SUBSCRIPTION</label><input type="text" id="csgo-sub" /></div>
-      <div class="field"><label>VERSION</label><input type="text" id="csgo-ver" /></div>
-      <div class="field"><label>STATUS</label><input type="text" id="csgo-status" /></div>
-      <div class="field"><label>LAST UPDATE</label><input type="text" id="csgo-last" /></div>
-      <div class="loadable-row">
-        <span class="lbl">LOADABLE</span>
-        <label class="toggle"><input type="checkbox" id="csgo-load"><span class="slider"></span></label>
-      </div>
-      <div class="upload-zone">
-        <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="csgo-url" placeholder="wird nach Upload auto-eingetragen" /></div>
-        <div class="upload-btn-wrap">
-          <input type="file" accept=".exe" onchange="uploadFile(this,'csgo','csgo-url','csgo-prog','csgo-lbl')">
-          <button>&#8593; csgo.exe hochladen</button>
-        </div>
-        <div class="upload-progress" id="csgo-prog"><div class="bar"></div></div>
-        <div class="upload-label" id="csgo-lbl"></div>
-      </div>
-    </div>
-
-    <!-- NARAKA -->
-    <div class="cheat-card">
-      <div class="game-name"><div class="dot" style="background:#ff6b35"></div>NARAKA BLADEPOINT</div>
-      <div class="field"><label>SUBSCRIPTION</label><input type="text" id="nar-sub" /></div>
-      <div class="field"><label>VERSION</label><input type="text" id="nar-ver" /></div>
-      <div class="field"><label>STATUS</label><input type="text" id="nar-status" /></div>
-      <div class="field"><label>LAST UPDATE</label><input type="text" id="nar-last" /></div>
-      <div class="loadable-row">
-        <span class="lbl">LOADABLE</span>
-        <label class="toggle"><input type="checkbox" id="nar-load"><span class="slider"></span></label>
-      </div>
-      <div class="upload-zone">
-        <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="nar-url" placeholder="wird nach Upload auto-eingetragen" /></div>
-        <div class="upload-btn-wrap">
-          <input type="file" accept=".exe" onchange="uploadFile(this,'naraka','nar-url','nar-prog','nar-lbl')">
-          <button>&#8593; naraka.exe hochladen</button>
-        </div>
-        <div class="upload-progress" id="nar-prog"><div class="bar"></div></div>
-        <div class="upload-label" id="nar-lbl"></div>
-      </div>
-    </div>
-
+  <div class="hint-box">
+    <strong>Mehrere Dateien pro Cheat?</strong> Kein Problem — einfach alle Dateien reinziehen (exe, dll, bat, cfg...).
+    Sie werden automatisch zu einer <code>.zip</code> gepackt und auf GitHub hochgeladen.<br>
+    Der Loader entpackt die ZIP und startet automatisch die <code>run.bat</code> (falls vorhanden), sonst die erste <code>.exe</code>.
   </div>
+
+  <div class="cheat-grid" id="cheat-grid"></div>
 
   <div class="save-bar">
     <button id="save-btn" onclick="saveToGitHub()">SPEICHERN &amp; AUF GITHUB PUSHEN</button>
@@ -203,10 +135,22 @@ const REPO     = "Kakash9i/loader";
 const API_BASE = `https://api.github.com/repos/${REPO}/contents`;
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
 
+// Cheat Definitionen
+const CHEATS = [
+  { key: "valorant", label: "VALORANT",        color: "#ff4655", prefix: "val"  },
+  { key: "apex",     label: "APEX LEGENDS",    color: "#cd4d32", prefix: "apex" },
+  { key: "csgo",     label: "CS:GO",           color: "#f0a500", prefix: "csgo" },
+  { key: "naraka",   label: "NARAKA BLADEPOINT",color: "#ff6b35",prefix: "nar"  }
+];
+
+// File-Listen pro Cheat
+const cheatFiles = { val: [], apex: [], csgo: [], nar: [] };
+
 function doLogin() {
   if (document.getElementById("pw-input").value === PASS) {
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("main-panel").style.display = "block";
+    buildGrid();
     loadToken();
     loadCheats();
   } else {
@@ -224,18 +168,182 @@ function loadToken() {
 }
 function getToken() { return localStorage.getItem("gh_token") || ""; }
 
+// Grid dynamisch aufbauen
+function buildGrid() {
+  const grid = document.getElementById("cheat-grid");
+  grid.innerHTML = CHEATS.map(c => `
+    <div class="cheat-card">
+      <div class="game-name"><div class="dot" style="background:${c.color}"></div>${c.label}</div>
+      <div class="field"><label>SUBSCRIPTION</label><input type="text" id="${c.prefix}-sub" /></div>
+      <div class="field"><label>VERSION</label><input type="text" id="${c.prefix}-ver" /></div>
+      <div class="field"><label>STATUS</label><input type="text" id="${c.prefix}-status" /></div>
+      <div class="field"><label>LAST UPDATE</label><input type="text" id="${c.prefix}-last" /></div>
+      <div class="loadable-row">
+        <span class="lbl">LOADABLE</span>
+        <label class="toggle"><input type="checkbox" id="${c.prefix}-load"><span class="slider"></span></label>
+      </div>
+      <div class="upload-section">
+        <label class="sec-lbl">DATEIEN (exe, dll, bat, ...)</label>
+        <div class="drop-zone" id="dz-${c.prefix}"
+          onclick="document.getElementById('fi-${c.prefix}').click()"
+          ondragover="ev.preventDefault();this.classList.add('drag-over')"
+          ondragleave="this.classList.remove('drag-over')"
+          ondrop="handleDrop(event,'${c.prefix}')">
+          <input type="file" multiple id="fi-${c.prefix}" onchange="addFiles(this,'${c.prefix}')">
+          <div class="drop-icon">&#8597;</div>
+          <div>Dateien reinziehen oder klicken</div>
+          <div class="drop-hint">exe &bull; dll &bull; bat &bull; alles erlaubt</div>
+        </div>
+        <div class="file-list" id="fl-${c.prefix}"></div>
+        <button class="upload-btn" id="ub-${c.prefix}" onclick="uploadZip('${c.prefix}','${c.key}')">&#8593; Als ZIP hochladen &amp; pushen</button>
+        <div class="prog-wrap" id="pw-${c.prefix}">
+          <div class="prog-bar"><div class="bar" id="pb-${c.prefix}"></div></div>
+          <div class="prog-lbl" id="pl-${c.prefix}"></div>
+        </div>
+        <div class="url-preview" id="up-${c.prefix}"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function fmtSize(b) {
+  if (b < 1024) return b + " B";
+  if (b < 1048576) return (b/1024).toFixed(1) + " KB";
+  return (b/1048576).toFixed(1) + " MB";
+}
+
+function handleDrop(ev, prefix) {
+  ev.preventDefault();
+  document.getElementById("dz-" + prefix).classList.remove("drag-over");
+  const files = Array.from(ev.dataTransfer.files);
+  addToList(prefix, files);
+}
+
+function addFiles(input, prefix) {
+  addToList(prefix, Array.from(input.files));
+  input.value = "";
+}
+
+function addToList(prefix, files) {
+  files.forEach(f => {
+    if (!cheatFiles[prefix].find(x => x.name === f.name)) {
+      cheatFiles[prefix].push(f);
+    }
+  });
+  renderFileList(prefix);
+}
+
+function renderFileList(prefix) {
+  const fl = document.getElementById("fl-" + prefix);
+  fl.innerHTML = cheatFiles[prefix].map((f, i) => `
+    <div class="file-item">
+      <span class="fname">${f.name}</span>
+      <span class="fsize">${fmtSize(f.size)}</span>
+      <span class="fdel" onclick="removeFile('${prefix}',${i})">&#215;</span>
+    </div>
+  `).join("");
+}
+
+function removeFile(prefix, idx) {
+  cheatFiles[prefix].splice(idx, 1);
+  renderFileList(prefix);
+}
+
+// ZIP bauen und auf GitHub hochladen
+async function uploadZip(prefix, cheatKey) {
+  const files = cheatFiles[prefix];
+  if (files.length === 0) { showStatus("Keine Dateien ausgewaehlt!", "err"); return; }
+
+  const token = getToken();
+  if (!token) { showStatus("Kein GitHub Token gesetzt!", "err"); return; }
+
+  const btn = document.getElementById("ub-" + prefix);
+  const pw  = document.getElementById("pw-" + prefix);
+  const pb  = document.getElementById("pb-" + prefix);
+  const pl  = document.getElementById("pl-" + prefix);
+  const up  = document.getElementById("up-" + prefix);
+
+  btn.disabled = true;
+  pw.style.display = "block";
+  pb.style.width = "10%";
+  pl.textContent = "Dateien werden gepackt...";
+  pl.className = "prog-lbl";
+
+  // ZIP erstellen mit JSZip
+  const zip = new JSZip();
+  for (const f of files) {
+    const ab = await f.arrayBuffer();
+    zip.file(f.name, ab);
+  }
+
+  pb.style.width = "30%";
+  const zipBlob = await zip.generateAsync({ type: "base64", compression: "DEFLATE", compressionOptions: { level: 6 } });
+  pb.style.width = "50%";
+  pl.textContent = "ZIP wird hochgeladen...";
+
+  const path    = `releases/${cheatKey}.zip`;
+  const apiUrl  = `${API_BASE}/${path}`;
+  const rawUrl  = `${RAW_BASE}/${path}`;
+
+  // SHA pruefen (Update statt Create wenn schon existiert)
+  let sha = null;
+  try {
+    const check = await fetch(apiUrl, { headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" } });
+    if (check.ok) sha = (await check.json()).sha;
+  } catch(_) {}
+
+  pb.style.width = "65%";
+
+  const body = { message: `Upload ${cheatKey}.zip (${files.length} file${files.length>1?'s':''}) via Admin Panel`, content: zipBlob };
+  if (sha) body.sha = sha;
+
+  try {
+    const res = await fetch(apiUrl, {
+      method: "PUT",
+      headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json", "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+
+    pb.style.width = "85%";
+
+    if (res.ok) {
+      // URL automatisch eintragen
+      document.getElementById(prefix + "-url-hidden") || (() => {
+        // Download URL in cheats namespace speichern
+      })();
+      window["_url_" + prefix] = rawUrl;
+
+      pb.style.width = "100%";
+      pl.textContent = `Fertig! ${files.length} Datei(en) als ${cheatKey}.zip hochgeladen.`;
+      pl.className = "prog-lbl ok";
+      up.textContent = rawUrl;
+
+      // cheats.json direkt mitspeichern mit neuer URL
+      await saveToGitHub(true, prefix, rawUrl);
+      showStatus(`${cheatKey}.zip erfolgreich hochgeladen und cheats.json aktualisiert!`, "ok");
+    } else {
+      const err = await res.json();
+      pl.textContent = "Fehler: " + (err.message || "Unbekannt");
+      pl.className = "prog-lbl err";
+    }
+  } catch(e) {
+    pl.textContent = "Netzwerkfehler: " + e.message;
+    pl.className = "prog-lbl err";
+  }
+
+  btn.disabled = false;
+  setTimeout(() => { pb.style.width = "0%"; }, 3000);
+}
+
 async function loadCheats() {
   try {
     const r = await fetch(`${RAW_BASE}/cheats.json?nc=${Date.now()}`);
     const d = await r.json();
-    fill("val",  d.valorant);
-    fill("apex", d.apex);
-    fill("csgo", d.csgo);
-    fill("nar",  d.naraka);
+    CHEATS.forEach(c => fill(c.prefix, d[c.key]));
     document.getElementById("hdr-status").textContent = "Verbunden mit GitHub";
   } catch(e) {
     document.getElementById("hdr-status").textContent = "Fehler beim Laden";
-    showStatus("cheats.json konnte nicht geladen werden: " + e.message, "err");
+    showStatus("cheats.json konnte nicht geladen werden.", "err");
   }
 }
 
@@ -246,8 +354,11 @@ function fill(p, o) {
   document.getElementById(p+"-status").value = o.status        || "";
   document.getElementById(p+"-last").value   = o.last_update   || "";
   document.getElementById(p+"-load").checked = o.loadable === true;
-  document.getElementById(p+"-url").value    = o.download_url  || "";
+  if (o.download_url) window["_url_" + p] = o.download_url;
+  const up = document.getElementById("up-" + p);
+  if (up && o.download_url) up.textContent = o.download_url;
 }
+
 function collect(p) {
   return {
     subscription: document.getElementById(p+"-sub").value,
@@ -255,116 +366,27 @@ function collect(p) {
     status:       document.getElementById(p+"-status").value,
     last_update:  document.getElementById(p+"-last").value,
     loadable:     document.getElementById(p+"-load").checked,
-    download_url: document.getElementById(p+"-url").value
+    download_url: window["_url_" + p] || ""
   };
 }
 
-// =====================================================
-// DATEI HOCHLADEN: liest .exe, pusht sie auf GitHub
-// =====================================================
-async function uploadFile(input, cheatName, urlFieldId, progId, lblId) {
-  const file = input.files[0];
-  if (!file) return;
-
-  const token = getToken();
-  if (!token) { showStatus("Kein GitHub Token! Bitte oben eintragen.", "err"); return; }
-
-  const lbl  = document.getElementById(lblId);
-  const prog = document.getElementById(progId);
-  prog.style.display = "block";
-  prog.querySelector(".bar").style.width = "10%";
-  lbl.textContent = "Datei wird gelesen...";
-
-  const reader = new FileReader();
-  reader.onload = async function(e) {
-    const b64 = e.target.result.split(",")[1]; // base64 ohne data:... prefix
-    prog.querySelector(".bar").style.width = "30%";
-    lbl.textContent = "Wird auf GitHub hochgeladen...";
-
-    const path = `releases/${cheatName}.exe`;
-    const apiUrl = `${API_BASE}/${path}`;
-
-    // Pruefen ob Datei schon existiert (SHA noetig fuer Update)
-    let sha = null;
-    try {
-      const check = await fetch(apiUrl, {
-        headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
-      });
-      if (check.ok) {
-        const info = await check.json();
-        sha = info.sha;
-      }
-    } catch(_) {}
-
-    prog.querySelector(".bar").style.width = "60%";
-
-    const body = { message: `Upload ${cheatName}.exe via Admin Panel`, content: b64 };
-    if (sha) body.sha = sha;
-
-    try {
-      const res = await fetch(apiUrl, {
-        method: "PUT",
-        headers: {
-          Authorization: `token ${token}`,
-          Accept: "application/vnd.github.v3+json",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(body)
-      });
-
-      prog.querySelector(".bar").style.width = "90%";
-
-      if (res.ok) {
-        // Raw URL automatisch eintragen
-        const rawUrl = `${RAW_BASE}/${path}`;
-        document.getElementById(urlFieldId).value = rawUrl;
-        prog.querySelector(".bar").style.width = "100%";
-        lbl.textContent = "Hochgeladen: " + file.name + " (" + (file.size / 1024).toFixed(0) + " KB)";
-        lbl.style.color = "#4c6";
-        showStatus(cheatName + ".exe erfolgreich hochgeladen! URL wurde auto-eingetragen.", "ok");
-        // Danach direkt cheats.json mitspeichern
-        await saveToGitHub(true);
-      } else {
-        const err = await res.json();
-        lbl.textContent = "Fehler: " + (err.message || "Unbekannt");
-        lbl.style.color = "#f44";
-        showStatus("Upload Fehler: " + (err.message || "Unbekannt"), "err");
-      }
-    } catch(err) {
-      lbl.textContent = "Netzwerkfehler.";
-      lbl.style.color = "#f44";
-    }
-
-    setTimeout(() => { prog.style.display = "none"; }, 2000);
-  };
-
-  reader.readAsDataURL(file);
-}
-
-// =====================================================
-// CHEATS.JSON AUF GITHUB PUSHEN
-// =====================================================
-async function saveToGitHub(silent = false) {
+async function saveToGitHub(silent = false, updatedPrefix = null, updatedUrl = null) {
   const token = getToken();
   if (!token) { showStatus("Kein GitHub Token gesetzt!", "err"); return; }
+
+  if (updatedPrefix && updatedUrl) window["_url_" + updatedPrefix] = updatedUrl;
 
   const btn = document.getElementById("save-btn");
   btn.disabled = true; btn.textContent = "WIRD GEPUSHT...";
 
-  const newJson = {
-    valorant: collect("val"),
-    apex:     collect("apex"),
-    csgo:     collect("csgo"),
-    naraka:   collect("nar")
-  };
+  const newJson = {};
+  CHEATS.forEach(c => { newJson[c.key] = collect(c.prefix); });
 
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(newJson, null, 2))));
   const apiUrl = `${API_BASE}/cheats.json`;
 
   try {
-    const infoRes = await fetch(apiUrl, {
-      headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
-    });
+    const infoRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" } });
     const info = await infoRes.json();
 
     const putRes = await fetch(apiUrl, {
@@ -373,14 +395,12 @@ async function saveToGitHub(silent = false) {
       body: JSON.stringify({ message: "Update cheats.json via Admin Panel", content, sha: info.sha })
     });
 
-    if (putRes.ok) {
-      if (!silent) showStatus("Erfolgreich gepusht! Loader zieht die Aenderungen beim naechsten Start.", "ok");
-    } else {
-      const err = await putRes.json();
-      showStatus("Fehler: " + (err.message || "Unbekannt"), "err");
+    if (!silent) {
+      if (putRes.ok) showStatus("Erfolgreich gepusht! Loader zieht die Aenderungen beim naechsten Start.", "ok");
+      else showStatus("Fehler beim Pushen.", "err");
     }
   } catch(e) {
-    showStatus("Netzwerkfehler: " + e.message, "err");
+    if (!silent) showStatus("Netzwerkfehler: " + e.message, "err");
   }
 
   btn.disabled = false; btn.textContent = "SPEICHERN & AUF GITHUB PUSHEN";
