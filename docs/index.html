@@ -521,112 +521,128 @@ function showStatus(msg,type){
 // MAYA SELF-UPDATER
 // ================================================================
 async function uploadMayaExe() {
-  const fileInput = document.getElementById("maya-file-input");
-  if (!fileInput.files.length) { showStatus("Keine maya.exe ausgewählt!", "err"); return; }
-  const versionInput = parseInt(document.getElementById("maya-version").value);
-  if (!versionInput || versionInput < 1) { showStatus("Version muss eine Zahl >= 1 sein!", "err"); return; }
-
+  if (!_mayaFile) { showStatus("Keine maya.exe ausgewaehlt!", "err"); return; }
+  const version = parseInt(document.getElementById("mup-ver").value);
+  if (!version || version < 1) { showStatus("Versionsnummer ungueltig!", "err"); return; }
   const token = getToken();
   if (!token) { showStatus("Kein GitHub Token!", "err"); return; }
 
-  const file = fileInput.files[0];
-  const btn = document.getElementById("maya-upload-btn");
-  const pl  = document.getElementById("maya-status");
-  btn.disabled = true;
-  pl.textContent = "Lese Datei..."; pl.className = "prog-lbl";
+  const fill = document.getElementById("mup-fill");
+  const lbl  = document.getElementById("mup-lbl");
+  const wrap = document.getElementById("mup-prog-wrap");
+  wrap.style.display = "block";
 
-  const buf  = await file.arrayBuffer();
-  const b64  = btoa(String.fromCharCode(...new Uint8Array(buf)));
-  const exeUrl = `${RAW_BASE}/releases/maya.exe`;
+  const setP = (pct, msg, cls) => {
+    fill.style.width = pct + "%";
+    lbl.textContent  = msg;
+    lbl.style.color  = cls === "ok" ? "#2ecc71" : cls === "err" ? "#e74c3c" : "#888";
+  };
 
-  // 1. maya.exe hochladen
-  pl.textContent = "Lade maya.exe hoch...";
+  setP(5, "Datei wird gelesen...", "");
+
+  const buf = await _mayaFile.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let b64 = "";
+  const CHUNK = 8192;
+  for (let i = 0; i < bytes.length; i += CHUNK)
+    b64 += btoa(String.fromCharCode(...bytes.subarray(i, i + CHUNK)));
+
+  setP(20, "Lade maya.exe auf GitHub hoch...", "");
+
   const exeApi = `${API_BASE}/releases/maya.exe`;
+  const exeUrl = `${RAW_BASE}/releases/maya.exe`;
   let exeSha = null;
-  try { const r = await fetch(exeApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" }}); if(r.ok) exeSha=(await r.json()).sha; } catch(_){}
+  try { const r = await fetch(exeApi, { headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" }}); if(r.ok) exeSha=(await r.json()).sha; } catch(_){}
 
-  const res = await fetch(exeApi, {
-    method:"PUT",
-    headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-    body: JSON.stringify({ message:`Maya Update v${versionInput}`, content: b64, ...(exeSha?{sha:exeSha}:{}) })
+  const exeRes = await fetch(exeApi, {
+    method: "PUT",
+    headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+    body: JSON.stringify({ message:`Maya Update v${version}`, content: b64, ...(exeSha?{sha:exeSha}:{}) })
   });
-  if (!res.ok) { pl.textContent = "Fehler beim Upload!"; pl.className = "prog-lbl err"; btn.disabled=false; return; }
 
-  // 2. version.json hochladen
-  pl.textContent = "Pushe version.json...";
-  const verJson = JSON.stringify({ version: versionInput, url: exeUrl }, null, 2);
+  if (!exeRes.ok) {
+    const e = await exeRes.json().catch(()=>({}));
+    setP(0, "Fehler: " + (e.message||"Upload fehlgeschlagen"), "err");
+    return;
+  }
+
+  setP(80, "Pushe version.json...", "");
+
+  const verJson = JSON.stringify({ version: version, url: exeUrl }, null, 2);
   const verB64  = btoa(unescape(encodeURIComponent(verJson)));
   const verApi  = `${API_BASE}/releases/version.json`;
   let verSha = null;
-  try { const r = await fetch(verApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" }}); if(r.ok) verSha=(await r.json()).sha; } catch(_){}
+  try { const r = await fetch(verApi, { headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" }}); if(r.ok) verSha=(await r.json()).sha; } catch(_){}
 
-  const res2 = await fetch(verApi, {
-    method:"PUT",
-    headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-    body: JSON.stringify({ message:`Maya version.json -> v${versionInput}`, content: verB64, ...(verSha?{sha:verSha}:{}) })
+  const verRes = await fetch(verApi, {
+    method: "PUT",
+    headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+    body: JSON.stringify({ message:`version.json v${version}`, content: verB64, ...(verSha?{sha:verSha}:{}) })
   });
 
-  if (res2.ok) {
-    pl.textContent = `✅ maya.exe v${versionInput} erfolgreich hochgeladen! Alle Loader werden beim nächsten Start automatisch geupdated.`;
-    pl.className = "prog-lbl ok";
-    document.getElementById("maya-current-ver").textContent = versionInput;
+  if (verRes.ok) {
+    setP(100, `maya.exe v${version} hochgeladen! Alle Loader updaten sich beim naechsten Start.`, "ok");
+    showStatus(`maya.exe v${version} erfolgreich gepusht!`, "ok");
   } else {
-    pl.textContent = "Fehler beim Hochladen von version.json!";
-    pl.className = "prog-lbl err";
+    setP(100, "maya.exe ok, aber version.json Fehler!", "err");
   }
-  btn.disabled = false;
 }
 
 // Maya Updater Tab HTML rendern
+let _mayaFile = null;
 function renderMayaUpdaterTab() {
   const container = document.getElementById("tab-maya-update");
-  if (!container) return;
-  container.innerHTML = `
-    <div style="padding:20px;max-width:600px;">
-      <h2 style="color:#e74c3c;margin-bottom:5px;">⬆ Maya Loader Updater</h2>
-      <p style="color:#aaa;margin-bottom:20px;font-size:13px;">
-        Lade hier eine neue <b>maya.exe</b> hoch. Alle User bekommen beim nächsten Start automatisch das Update.
-        <br>Die Versionsnummer im Code muss auch hochgesetzt werden (LOCAL_VERSION in github_updater.h).
-      </p>
+  if (!container || container.innerHTML.trim() !== "") return;
+  container.innerHTML = <div style="padding:30px 20px;max-width:580px;">
+      <h2 style="color:#e74c3c;margin-bottom:6px;font-size:18px;">&#11014; Maya Loader Updater</h2>
+      <p style="color:#555;font-size:13px;margin-bottom:24px;">Neue maya.exe hochladen &mdash; alle User updaten sich automatisch beim naechsten Start.</p>
 
-      <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:20px;margin-bottom:15px;">
-        <label style="color:#ccc;display:block;margin-bottom:8px;">Neue Versionsnummer (muss größer als aktuelle sein):</label>
-        <input id="maya-version" type="number" min="1" value="2"
-          style="width:100%;padding:10px;background:#111;border:1px solid #444;color:#fff;border-radius:5px;font-size:16px;margin-bottom:15px;">
+      <div style="background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;padding:20px;margin-bottom:16px;">
+        <label style="display:block;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">Neue Versionsnummer</label>
+        <input id="mup-ver" type="number" min="2" value="2"
+          style="width:100%;padding:10px 12px;background:#111;border:1px solid #333;color:#fff;border-radius:6px;font-size:15px;outline:none;margin-bottom:6px;"
+          oninput="document.getElementById('mup-hint').textContent='Vergiss nicht LOCAL_VERSION = '+this.value+' in github_updater.h zu setzen!'">
+        <div id="mup-hint" style="color:#444;font-size:12px;margin-bottom:18px;">Vergiss nicht LOCAL_VERSION = 2 in github_updater.h zu setzen!</div>
 
-        <label style="color:#ccc;display:block;margin-bottom:8px;">maya.exe auswählen:</label>
-        <input id="maya-file-input" type="file" accept=".exe"
-          style="display:block;width:100%;padding:10px;background:#111;border:1px solid #444;color:#fff;border-radius:5px;margin-bottom:15px;">
+        <label style="display:block;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">maya.exe auswaehlen</label>
+        <div id="mup-dz" style="border:2px dashed #333;border-radius:7px;padding:28px 20px;text-align:center;cursor:pointer;margin-bottom:16px;position:relative;transition:border-color .2s;"
+          ondragover="event.preventDefault();this.style.borderColor='#e74c3c'"
+          ondragleave="this.style.borderColor='#333'"
+          ondrop="event.preventDefault();this.style.borderColor='#333';_mayaPickFile(event.dataTransfer.files[0])">
+          <input type="file" accept=".exe" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;" onchange="_mayaPickFile(this.files[0])">
+          <div style="font-size:28px;margin-bottom:6px;">&#128230;</div>
+          <div style="color:#555;font-size:13px;">Datei hierher ziehen oder klicken</div>
+          <div id="mup-fname" style="color:#e74c3c;font-size:14px;font-weight:bold;margin-top:6px;">Keine Datei ausgewaehlt</div>
+        </div>
 
-        <button id="maya-upload-btn" onclick="uploadMayaExe()"
-          style="width:100%;padding:12px;background:#e74c3c;color:#fff;border:none;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;">
-          ⬆ HOCHLADEN & PUSHEN
+        <button onclick="uploadMayaExe()"
+          style="width:100%;padding:13px;background:#e74c3c;color:#fff;border:none;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;">
+          &#11014; HOCHLADEN &amp; PUSHEN
         </button>
+
+        <div id="mup-prog-wrap" style="margin-top:14px;display:none;">
+          <div style="background:#111;border-radius:4px;height:5px;overflow:hidden;margin-bottom:7px;">
+            <div id="mup-fill" style="height:100%;width:0%;background:#e74c3c;border-radius:4px;transition:width .4s;"></div>
+          </div>
+          <div id="mup-lbl" style="font-size:13px;color:#888;"></div>
+        </div>
       </div>
 
-      <div id="maya-status" style="margin-top:10px;font-size:13px;"></div>
-
-      <div style="background:#111;border:1px solid #2a2a2a;border-radius:6px;padding:15px;margin-top:15px;">
-        <b style="color:#888;">Wie es funktioniert:</b>
-        <ol style="color:#666;margin:10px 0;padding-left:20px;line-height:1.8;">
-          <li>Du uploadest neue maya.exe + setzt Versionsnummer</li>
-          <li>Admin Panel pusht <code>releases/maya.exe</code> + <code>releases/version.json</code> auf GitHub</li>
-          <li>Beim nächsten Start lädt maya.exe die version.json</li>
-          <li>Ist die Versionsnummer höher → automatischer Download + Neustart</li>
-          <li>User merken nichts außer dass sich der Loader neustartet</li>
+      <div style="background:#111;border:1px solid #1e1e1e;border-radius:7px;padding:14px 18px;">
+        <b style="color:#555;font-size:11px;text-transform:uppercase;letter-spacing:.05em;">Wie es funktioniert</b>
+        <ol style="color:#3a3a3a;margin:10px 0 0 16px;font-size:13px;line-height:2;">
+          <li>Neue maya.exe bauen (mit neuen Cheats drin)</li>
+          <li>Hier hochladen mit Versionsnummer</li>
+          <li>releases/maya.exe + releases/version.json gehen auf GitHub</li>
+          <li>User starten maya.exe &rarr; Update erkannt &rarr; automatischer Neustart</li>
         </ol>
-        <b style="color:#888;">Nicht vergessen:</b>
-        <p style="color:#666;font-size:12px;margin:5px 0;">
-          In <code>github_updater.h</code> die Zeile <code>static constexpr int LOCAL_VERSION = X;</code>
-          auf die gleiche Nummer setzen wie hier, bevor du compilierst!
-        </p>
       </div>
-    </div>
-  `;
+    </div>;
 }
 </script>
 </body>
 </html>
+
 
 
 
