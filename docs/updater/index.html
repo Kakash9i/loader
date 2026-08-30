@@ -209,11 +209,11 @@ async function doUpload() {
   document.getElementById("prog-wrap").style.display = "block";
   setProgress(5, "Datei wird gelesen...", "");
 
-  // Base64 encode in Chunks (verhindert Stack Overflow bei grossen Dateien)
+  // Base64 encode in Chunks (CHUNK muss Vielfaches von 3 sein sonst entstehen ungültige '=' mitten im String)
   const buf   = await selectedFile.arrayBuffer();
   const bytes = new Uint8Array(buf);
   let b64 = "";
-  const CHUNK = 8192;
+  const CHUNK = 8190; // 8190 = 3 * 2730 → kein padding in der Mitte
   for (let i = 0; i < bytes.length; i += CHUNK) {
     b64 += btoa(String.fromCharCode(...bytes.subarray(i, i + CHUNK)));
   }
