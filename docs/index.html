@@ -8,7 +8,6 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #222222; color: #9a9a9a; font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
 
-  /* LOGIN */
   #login-screen { text-align: center; width: 320px; }
   #login-screen h1 { color: #fff; font-size: 20px; letter-spacing: 3px; margin-bottom: 4px; }
   #login-screen p { font-size: 12px; color: #666; margin-bottom: 30px; letter-spacing: 1px; }
@@ -18,55 +17,53 @@
   #login-screen button:hover { background: #005fd4; }
   #login-error { color: #ff4444; font-size: 12px; margin-top: 8px; display: none; }
 
-  /* MAIN PANEL */
-  #main-panel { display: none; width: 900px; padding: 20px; }
-  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #2e2e2e; }
-  .header h1 { color: #fff; font-size: 16px; letter-spacing: 3px; }
-  .header span { font-size: 11px; color: #555; letter-spacing: 1px; }
-  .token-bar { background: #1e1e1e; border: 1px solid #2e2e2e; border-radius: 4px; padding: 10px 14px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  #main-panel { display: none; width: 980px; padding: 20px; }
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; }
+  .header h1 { color: #fff; font-size: 15px; letter-spacing: 3px; }
+  .header span { font-size: 11px; color: #555; }
+
+  .token-bar { background: #1e1e1e; border: 1px solid #2e2e2e; border-radius: 4px; padding: 10px 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
   .token-bar label { font-size: 11px; color: #555; letter-spacing: 1px; white-space: nowrap; }
   .token-bar input { flex: 1; background: transparent; border: none; color: #888; font-size: 12px; outline: none; font-family: monospace; }
   .token-bar button { background: #2a2a2a; border: 1px solid #383838; color: #aaa; padding: 5px 12px; border-radius: 3px; font-size: 11px; cursor: pointer; }
   .token-bar button:hover { background: #333; }
 
-  .cheat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
-  .cheat-card { background: #1b1b1b; border: 1px solid #2e2e2e; border-radius: 6px; padding: 16px; }
-  .cheat-card .game-name { color: #fff; font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-  .cheat-card .game-name .dot { width: 7px; height: 7px; border-radius: 50%; background: #0075ff; }
-  .field { margin-bottom: 10px; }
-  .field label { display: block; font-size: 10px; color: #555; letter-spacing: 1px; margin-bottom: 4px; }
-  .field input { width: 100%; background: #282828; border: 1px solid #333; color: #ccc; padding: 7px 10px; border-radius: 3px; font-size: 12px; outline: none; }
+  .releases-hint { background: #1b1b1b; border: 1px solid #2e2e2e; border-radius: 4px; padding: 12px 16px; margin-bottom: 18px; font-size: 11px; color: #555; line-height: 1.7; }
+  .releases-hint a { color: #0075ff; text-decoration: none; }
+  .releases-hint strong { color: #888; }
+
+  .cheat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .cheat-card { background: #1b1b1b; border: 1px solid #2e2e2e; border-radius: 6px; padding: 14px; }
+  .game-name { color: #fff; font-size: 12px; letter-spacing: 2px; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+  .game-name .dot { width: 6px; height: 6px; border-radius: 50%; background: #0075ff; flex-shrink: 0; }
+  .field { margin-bottom: 9px; }
+  .field label { display: block; font-size: 10px; color: #555; letter-spacing: 1px; margin-bottom: 3px; }
+  .field input { width: 100%; background: #282828; border: 1px solid #333; color: #ccc; padding: 6px 9px; border-radius: 3px; font-size: 12px; outline: none; }
   .field input:focus { border-color: #0075ff; }
-  .loadable-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid #2a2a2a; }
-  .loadable-row label { font-size: 11px; color: #666; letter-spacing: 1px; }
-  .toggle { position: relative; width: 38px; height: 20px; }
+  .loadable-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #2a2a2a; }
+  .loadable-row label.lbl { font-size: 11px; color: #666; letter-spacing: 1px; }
+  .toggle { position: relative; width: 36px; height: 19px; }
   .toggle input { opacity: 0; width: 0; height: 0; }
   .toggle .slider { position: absolute; cursor: pointer; inset: 0; background: #333; border-radius: 20px; transition: .2s; }
-  .toggle .slider:before { content: ''; position: absolute; height: 14px; width: 14px; left: 3px; bottom: 3px; background: #666; border-radius: 50%; transition: .2s; }
+  .toggle .slider:before { content: ''; position: absolute; height: 13px; width: 13px; left: 3px; bottom: 3px; background: #666; border-radius: 50%; transition: .2s; }
   .toggle input:checked + .slider { background: #0075ff; }
-  .toggle input:checked + .slider:before { transform: translateX(18px); background: #fff; }
-
-  .url-field { margin-top: 10px; }
-  .url-field label { display: block; font-size: 10px; color: #555; letter-spacing: 1px; margin-bottom: 4px; }
-  .url-field input { width: 100%; background: #282828; border: 1px solid #333; color: #888; padding: 7px 10px; border-radius: 3px; font-size: 11px; outline: none; font-family: monospace; }
+  .toggle input:checked + .slider:before { transform: translateX(17px); background: #fff; }
+  .url-field { margin-top: 9px; }
+  .url-field label { display: block; font-size: 10px; color: #555; letter-spacing: 1px; margin-bottom: 3px; }
+  .url-field input { width: 100%; background: #282828; border: 1px solid #333; color: #777; padding: 6px 9px; border-radius: 3px; font-size: 10px; outline: none; font-family: monospace; }
   .url-field input:focus { border-color: #0075ff; }
 
   .save-bar { text-align: right; }
-  .save-bar button { background: #0075ff; border: none; color: #fff; padding: 10px 28px; border-radius: 4px; font-size: 12px; letter-spacing: 2px; cursor: pointer; }
+  .save-bar button { background: #0075ff; border: none; color: #fff; padding: 10px 26px; border-radius: 4px; font-size: 12px; letter-spacing: 2px; cursor: pointer; }
   .save-bar button:hover { background: #005fd4; }
-  .save-bar button:disabled { background: #333; color: #666; cursor: not-allowed; }
-  #status-msg { margin-top: 10px; font-size: 12px; text-align: right; height: 16px; }
+  .save-bar button:disabled { background: #333; color: #555; cursor: not-allowed; }
+  #status-msg { margin-top: 8px; font-size: 12px; text-align: right; min-height: 16px; }
   #status-msg.ok { color: #44cc66; }
   #status-msg.err { color: #ff4444; }
-
-  .releases-hint { background: #1b1b1b; border: 1px solid #2e2e2e; border-radius: 4px; padding: 12px 16px; margin-bottom: 20px; font-size: 11px; color: #555; }
-  .releases-hint a { color: #0075ff; text-decoration: none; }
-  .releases-hint a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="login-screen">
   <h1>MAYA</h1>
   <p>ADMIN PANEL</p>
@@ -75,11 +72,10 @@
   <div id="login-error">Falsches Passwort.</div>
 </div>
 
-<!-- MAIN -->
 <div id="main-panel">
   <div class="header">
     <h1>MAYA — ADMIN PANEL</h1>
-    <span id="header-status">Verbunden mit GitHub</span>
+    <span id="hdr-status">Verbunden mit GitHub</span>
   </div>
 
   <div class="token-bar">
@@ -89,55 +85,73 @@
   </div>
 
   <div class="releases-hint">
-    <strong style="color:#888">Cheat .exe hochladen:</strong> Geh auf
-    <a href="https://github.com/Kakash9i/loader/releases/new" target="_blank">github.com/Kakash9i/loader/releases/new</a>
-    → neuen Release erstellen → .exe hochladen → Tag z.B. <code style="color:#aaa">latest</code> benutzen.
-    Die Download-URL dann hier bei jedem Cheat eintragen.
+    <strong>Wie lade ich eine neue .exe hoch?</strong><br>
+    1. Geh auf <a href="https://github.com/Kakash9i/loader/releases/new" target="_blank">github.com/Kakash9i/loader/releases/new</a><br>
+    2. Tag: <code style="color:#aaa">latest</code> (oder eine Versionsnummer) &nbsp;|&nbsp; Lade die .exe als Asset hoch<br>
+    3. Nach dem Publish: Rechtsklick auf die .exe → "Copy link address" → hier unten bei dem jeweiligen Cheat eintragen &amp; speichern<br>
+    <strong>Jeder Cheat hat seine eigene Download-URL</strong> — der Loader erkennt welcher geladen wird anhand des ausgewaehlten Cheats.
   </div>
 
   <div class="cheat-grid">
-    <div class="cheat-card" id="card-0">
+    <!-- VALORANT -->
+    <div class="cheat-card">
       <div class="game-name"><div class="dot"></div>VALORANT</div>
       <div class="field"><label>SUBSCRIPTION</label><input type="text" id="val-sub" /></div>
       <div class="field"><label>VERSION</label><input type="text" id="val-ver" /></div>
       <div class="field"><label>STATUS</label><input type="text" id="val-status" /></div>
       <div class="field"><label>LAST UPDATE</label><input type="text" id="val-last" /></div>
       <div class="loadable-row">
-        <label>LOADABLE</label>
+        <label class="lbl">LOADABLE</label>
         <label class="toggle"><input type="checkbox" id="val-load"><span class="slider"></span></label>
       </div>
-      <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="val-url" /></div>
+      <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="val-url" placeholder="https://github.com/.../valorant.exe" /></div>
     </div>
 
-    <div class="cheat-card" id="card-1">
+    <!-- APEX -->
+    <div class="cheat-card">
       <div class="game-name"><div class="dot"></div>APEX LEGENDS</div>
       <div class="field"><label>SUBSCRIPTION</label><input type="text" id="apex-sub" /></div>
       <div class="field"><label>VERSION</label><input type="text" id="apex-ver" /></div>
       <div class="field"><label>STATUS</label><input type="text" id="apex-status" /></div>
       <div class="field"><label>LAST UPDATE</label><input type="text" id="apex-last" /></div>
       <div class="loadable-row">
-        <label>LOADABLE</label>
+        <label class="lbl">LOADABLE</label>
         <label class="toggle"><input type="checkbox" id="apex-load"><span class="slider"></span></label>
       </div>
-      <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="apex-url" /></div>
+      <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="apex-url" placeholder="https://github.com/.../apex.exe" /></div>
     </div>
 
-    <div class="cheat-card" id="card-2">
+    <!-- CSGO -->
+    <div class="cheat-card">
       <div class="game-name"><div class="dot"></div>CS:GO</div>
       <div class="field"><label>SUBSCRIPTION</label><input type="text" id="csgo-sub" /></div>
       <div class="field"><label>VERSION</label><input type="text" id="csgo-ver" /></div>
       <div class="field"><label>STATUS</label><input type="text" id="csgo-status" /></div>
       <div class="field"><label>LAST UPDATE</label><input type="text" id="csgo-last" /></div>
       <div class="loadable-row">
-        <label>LOADABLE</label>
+        <label class="lbl">LOADABLE</label>
         <label class="toggle"><input type="checkbox" id="csgo-load"><span class="slider"></span></label>
       </div>
-      <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="csgo-url" /></div>
+      <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="csgo-url" placeholder="https://github.com/.../csgo.exe" /></div>
+    </div>
+
+    <!-- NARAKA -->
+    <div class="cheat-card">
+      <div class="game-name"><div class="dot" style="background:#ff6b35"></div>NARAKA BLADEPOINT</div>
+      <div class="field"><label>SUBSCRIPTION</label><input type="text" id="nar-sub" /></div>
+      <div class="field"><label>VERSION</label><input type="text" id="nar-ver" /></div>
+      <div class="field"><label>STATUS</label><input type="text" id="nar-status" /></div>
+      <div class="field"><label>LAST UPDATE</label><input type="text" id="nar-last" /></div>
+      <div class="loadable-row">
+        <label class="lbl">LOADABLE</label>
+        <label class="toggle"><input type="checkbox" id="nar-load"><span class="slider"></span></label>
+      </div>
+      <div class="url-field"><label>DOWNLOAD URL</label><input type="text" id="nar-url" placeholder="https://github.com/.../naraka.exe" /></div>
     </div>
   </div>
 
   <div class="save-bar">
-    <button id="save-btn" onclick="saveToGitHub()">SPEICHERN & AUF GITHUB PUSHEN</button>
+    <button id="save-btn" onclick="saveToGitHub()">SPEICHERN &amp; AUF GITHUB PUSHEN</button>
     <div id="status-msg"></div>
   </div>
 </div>
@@ -150,8 +164,7 @@ const RAW_URL = `https://raw.githubusercontent.com/${REPO}/main/${FILE}`;
 const API_URL = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
 
 function doLogin() {
-  const pw = document.getElementById("pw-input").value;
-  if (pw === PASS) {
+  if (document.getElementById("pw-input").value === PASS) {
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("main-panel").style.display = "block";
     loadToken();
@@ -163,8 +176,7 @@ function doLogin() {
 
 function saveToken() {
   const t = document.getElementById("gh-token").value.trim();
-  if (t) localStorage.setItem("gh_token", t);
-  showStatus("Token gespeichert.", "ok");
+  if (t) { localStorage.setItem("gh_token", t); showStatus("Token gespeichert.", "ok"); }
 }
 
 function loadToken() {
@@ -174,34 +186,35 @@ function loadToken() {
 
 async function loadCheats() {
   try {
-    const r = await fetch(RAW_URL + "?t=" + Date.now());
+    const r = await fetch(RAW_URL + "?nocache=" + Date.now());
     const d = await r.json();
-    fill("val", d.valorant);
+    fill("val",  d.valorant);
     fill("apex", d.apex);
     fill("csgo", d.csgo);
+    fill("nar",  d.naraka);
   } catch(e) {
-    showStatus("Fehler beim Laden der cheats.json", "err");
+    showStatus("Fehler beim Laden der cheats.json: " + e.message, "err");
   }
 }
 
-function fill(prefix, obj) {
-  if (!obj) return;
-  document.getElementById(prefix+"-sub").value = obj.subscription || "";
-  document.getElementById(prefix+"-ver").value = obj.version || "";
-  document.getElementById(prefix+"-status").value = obj.status || "";
-  document.getElementById(prefix+"-last").value = obj.last_update || "";
-  document.getElementById(prefix+"-load").checked = obj.loadable === true;
-  document.getElementById(prefix+"-url").value = obj.download_url || "";
+function fill(p, o) {
+  if (!o) return;
+  document.getElementById(p+"-sub").value    = o.subscription  || "";
+  document.getElementById(p+"-ver").value    = o.version       || "";
+  document.getElementById(p+"-status").value = o.status        || "";
+  document.getElementById(p+"-last").value   = o.last_update   || "";
+  document.getElementById(p+"-load").checked = o.loadable === true;
+  document.getElementById(p+"-url").value    = o.download_url  || "";
 }
 
-function collect(prefix) {
+function collect(p) {
   return {
-    subscription: document.getElementById(prefix+"-sub").value,
-    version: document.getElementById(prefix+"-ver").value,
-    status: document.getElementById(prefix+"-status").value,
-    last_update: document.getElementById(prefix+"-last").value,
-    loadable: document.getElementById(prefix+"-load").checked,
-    download_url: document.getElementById(prefix+"-url").value
+    subscription: document.getElementById(p+"-sub").value,
+    version:      document.getElementById(p+"-ver").value,
+    status:       document.getElementById(p+"-status").value,
+    last_update:  document.getElementById(p+"-last").value,
+    loadable:     document.getElementById(p+"-load").checked,
+    download_url: document.getElementById(p+"-url").value
   };
 }
 
@@ -210,24 +223,24 @@ async function saveToGitHub() {
   if (!token) { showStatus("Kein GitHub Token gesetzt!", "err"); return; }
 
   const btn = document.getElementById("save-btn");
-  btn.disabled = true;
-  btn.textContent = "WIRD GEPUSHT...";
+  btn.disabled = true; btn.textContent = "WIRD GEPUSHT...";
 
   const newJson = {
     valorant: collect("val"),
-    apex: collect("apex"),
-    csgo: collect("csgo")
+    apex:     collect("apex"),
+    csgo:     collect("csgo"),
+    naraka:   collect("nar")
   };
 
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(newJson, null, 2))));
 
   try {
-    // SHA holen
-    const infoRes = await fetch(API_URL, { headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" } });
+    const infoRes = await fetch(API_URL, {
+      headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
+    });
     const info = await infoRes.json();
     const sha = info.sha;
 
-    // Pushen
     const putRes = await fetch(API_URL, {
       method: "PUT",
       headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json", "Content-Type": "application/json" },
@@ -235,24 +248,22 @@ async function saveToGitHub() {
     });
 
     if (putRes.ok) {
-      showStatus("Erfolgreich auf GitHub gepusht! Loader zieht die Infos beim naechsten Start.", "ok");
+      showStatus("Erfolgreich auf GitHub gepusht! Loader zieht die Aenderungen beim naechsten Start.", "ok");
     } else {
       const err = await putRes.json();
-      showStatus("Fehler: " + (err.message || "Unbekannter Fehler"), "err");
+      showStatus("Fehler: " + (err.message || "Unbekannt"), "err");
     }
   } catch(e) {
     showStatus("Netzwerkfehler: " + e.message, "err");
   }
 
-  btn.disabled = false;
-  btn.textContent = "SPEICHERN & AUF GITHUB PUSHEN";
+  btn.disabled = false; btn.textContent = "SPEICHERN & AUF GITHUB PUSHEN";
 }
 
 function showStatus(msg, type) {
   const el = document.getElementById("status-msg");
-  el.textContent = msg;
-  el.className = type;
-  setTimeout(() => { el.textContent = ""; el.className = ""; }, 5000);
+  el.textContent = msg; el.className = type;
+  setTimeout(() => { el.textContent = ""; el.className = ""; }, 6000);
 }
 </script>
 </body>
