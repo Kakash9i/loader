@@ -1,0 +1,26 @@
+{
+  "valorant": {
+    "subscription": "VALID",
+    "version": "1.3.0",
+    "status": "UNDETECTED",
+    "last_update": "30/08/26",
+    "loadable": true,
+    "download_url": "https://github.com/Kakash9i/loader/releases/download/latest/valorant.exe"
+  },
+  "apex": {
+    "subscription": "VALID",
+    "version": "1.2.0",
+    "status": "UNDETECTED",
+    "last_update": "30/08/26",
+    "loadable": true,
+    "download_url": "https://github.com/Kakash9i/loader/releases/download/latest/apex.exe"
+  },
+  "csgo": {
+    "subscription": "VALID",
+    "version": "0.4.0",
+    "status": "UNDETECTED",
+    "last_update": "30/08/26",
+    "loadable": true,
+    "download_url": "https://github.com/Kakash9i/loader/releases/download/latest/csgo.exe"
+  }
+}
