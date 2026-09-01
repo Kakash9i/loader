@@ -4,7 +4,7 @@
     "version": "2.0.9",
     "status": "MAINTENANCE",
     "last_update": "01.09.2026",
-    "loadable": false,
+    "loadable": true,
     "download_url": ""
   },
   "apex": {
@@ -12,7 +12,7 @@
     "version": "---",
     "status": "UNDETECTED",
     "last_update": "UNKNOWN",
-    "loadable": true,
+    "loadable": false,
     "download_url": ""
   },
   "naraka": {
