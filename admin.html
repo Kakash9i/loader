@@ -434,14 +434,11 @@ async function doUpload(prefix, cheatKey) {
     zip.file(f.name, await f.arrayBuffer());
   }
 
-  // run.bat hinzufuegen (Script aus Editor)
+  // run.bat nur hinzufügen wenn explizit Script vorhanden ist
   if(script) {
     zip.file("run.bat", script);
-  } else {
-    // Fallback: erste exe direkt starten
-    const exe = files.find(f=>f.name.endsWith('.exe'));
-    if(exe) zip.file("run.bat", `@echo off\r\nstart "" "%~dp0${exe.name}"\r\n`);
   }
+
 
   pb.style.width = "35%";
   pl.textContent = "Komprimieren...";
