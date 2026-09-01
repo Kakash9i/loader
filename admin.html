@@ -495,10 +495,18 @@ async function doUpload(prefix, cheatKey) {
 
 async function loadCheats() {
   try {
-    const r = await fetch(`${RAW_BASE}/cheats.json?nc=${Date.now()}`);
-    const d = await r.json();
-    CHEATS.forEach(c => fill(c.prefix, d[c.key]));
-    document.getElementById("hdr-status").textContent = "Verbunden mit GitHub";
+    const token = getToken();
+    const r = await fetch(`${API_BASE}/cheats.json?nc=${Date.now()}`, {
+      headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
+    });
+    if (r.ok) {
+      const info = await r.json();
+      const d = JSON.parse(decodeURIComponent(escape(atob(info.content))));
+      CHEATS.forEach(c => fill(c.prefix, d[c.key]));
+      document.getElementById("hdr-status").textContent = "Verbunden mit GitHub";
+    } else {
+      throw new Error("HTTP " + r.status);
+    }
   } catch(e) {
     document.getElementById("hdr-status").textContent = "Fehler";
     showStatus("cheats.json konnte nicht geladen werden.", "err");
