@@ -4,7 +4,7 @@
     "version": "2.0.5",
     "status": "MAINTENANCE",
     "last_update": "01.09.2026",
-    "loadable": false,
+    "loadable": true,
     "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip"
   },
   "apex": {
