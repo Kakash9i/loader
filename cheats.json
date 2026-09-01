@@ -1,26 +1,26 @@
 {
-    "apex":  {
-                 "version":  "---",
-                 "subscription":  "INAKTIV",
-                 "last_update":  "UNKNOWN",
-                 "download_url":  "",
-                 "loadable":  false,
-                 "status":  "UNKNOWN"
-             },
-    "valorant":  {
-                     "version":  "2.0.5",
-                     "subscription":  "AKTIV",
-                     "last_update":  "30.08.2026",
-                     "download_url":  "",
-                     "loadable":  true,
-                     "status":  "UNDETECTED"
-                 },
-    "naraka":  {
-                   "version":  "---",
-                   "subscription":  "INAKTIV",
-                   "last_update":  "UNKNOWN",
-                   "download_url":  "",
-                   "loadable":  false,
-                   "status":  "UNKNOWN"
-               }
+  "valorant": {
+    "subscription": "AKTIV",
+    "version": "2.0.5",
+    "status": "TESTING",
+    "last_update": "30.08.2026",
+    "loadable": true,
+    "download_url": ""
+  },
+  "apex": {
+    "subscription": "INAKTIV",
+    "version": "---",
+    "status": "",
+    "last_update": "UNKNOWN",
+    "loadable": false,
+    "download_url": ""
+  },
+  "naraka": {
+    "subscription": "INAKTIV",
+    "version": "---",
+    "status": "",
+    "last_update": "UNKNOWN",
+    "loadable": false,
+    "download_url": ""
+  }
 }
