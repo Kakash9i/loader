@@ -560,7 +560,7 @@ async function deleteCheatFile(prefix) {
   const apiUrl = `${API_BASE}/${path}`;
 
   try {
-    const infoRes = await fetch(apiUrl, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } });
+    const infoRes = await fetch(`${apiUrl}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } });
     if(infoRes.ok) {
       const info = await infoRes.json();
       await fetch(apiUrl, {
@@ -604,7 +604,7 @@ async function saveAllToGitHub(silent=false) {
   const apiUrl = `${API_BASE}/cheats.json`;
 
   try {
-    const info = await (await fetch(apiUrl, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
+    const info = await (await fetch(`${apiUrl}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
     const res = await fetch(apiUrl, {
       method:"PUT",
       headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
@@ -614,7 +614,7 @@ async function saveAllToGitHub(silent=false) {
     // version.json IMMER automatisch um +1 erhöhen, damit das Update-Fenster bei allen Kunden zuverlässig aufploppt!
     try {
       const verApi = `${API_BASE}/releases/version.json`;
-      const verInfo = await (await fetch(verApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
+      const verInfo = await (await fetch(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
       const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
       const newVersion = (currentVerJson.version || 50) + 1;
 
