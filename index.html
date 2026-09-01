@@ -198,7 +198,9 @@ CHEATS.forEach(c => {
 });
 
 function doLogin() {
-  if (document.getElementById("pw-input").value === PASS) {
+  const val = document.getElementById("pw-input").value;
+  if (val === PASS) {
+    localStorage.setItem("admin_pw", val);
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("main-panel").style.display = "block";
     buildUI();
@@ -209,6 +211,15 @@ function doLogin() {
   }
 }
 
+// Auto-Login beim Laden der Seite
+window.addEventListener("DOMContentLoaded", () => {
+  const savedPw = localStorage.getItem("admin_pw");
+  if (savedPw === PASS) {
+    document.getElementById("pw-input").value = savedPw;
+    doLogin();
+  }
+});
+
 function saveToken() {
   const t = document.getElementById("gh-token").value.trim();
   if (t) { localStorage.setItem("gh_token", t); showStatus("Token gespeichert.", "ok"); }
@@ -217,7 +228,7 @@ function loadToken() {
   const t = localStorage.getItem("gh_token");
   if (t) document.getElementById("gh-token").value = t;
 }
-function getToken() { return localStorage.getItem("gh_token") || ""; }
+function getToken() { return localStorage.getItem("gh_token") || document.getElementById("gh-token").value.trim() || ""; }
 
 function buildUI() {
   const tabs = document.getElementById("tabs");
