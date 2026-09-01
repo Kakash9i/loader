@@ -237,50 +237,33 @@ function buildUI() {
         <div class="field"><label>SUBSCRIPTION</label><input type="text" id="${c.prefix}-sub" /></div>
         <div class="field"><label>VERSION</label><input type="text" id="${c.prefix}-ver" /></div>
         <div class="field"><label>STATUS</label><input type="text" id="${c.prefix}-status" /></div>
-        <div class="field"><label>LAST UPDATE</label><input type="text" id="${c.prefix}-last" /></div>
+        <div class="field"><label>DOWNLOAD URL (OPTIONAL)</label><input type="text" id="${c.prefix}-url" placeholder="https://..." onchange="state['${c.prefix}'].url=this.value" /></div>
         <div class="loadable-row">
-          <span class="lbl">LOADABLE</span>
+          <span class="lbl">LOADABLE (FREIGESCHALTET)</span>
           <label class="toggle"><input type="checkbox" id="${c.prefix}-load"><span class="slider"></span></label>
-        </div>
-        <div style="font-size:10px;color:#555;line-height:1.7">
-          <strong style="color:#777">Wie es funktioniert:</strong><br>
-          1. Dateien reinziehen<br>
-          2. Script pruefen/anpassen<br>
-          3. "Hochladen" klicken<br>
-          4. Loader startet <code style="color:#aaa;background:#2a2a2a;padding:1px 4px;border-radius:2px">run.bat</code> automatisch
         </div>
       </div>
 
-      <!-- RIGHT: Upload + Script -->
+      <!-- RIGHT: Simple Upload -->
       <div class="upload-panel">
         <div>
-          <div class="section-title">DATEIEN HOCHLADEN</div>
+          <div class="section-title">CHEAT FILE HOCHLADEN (.ZIP oder .EXE)</div>
           <div class="drop-zone" id="dz-${c.prefix}"
             onclick="document.getElementById('fi-${c.prefix}').click()"
             ondragover="event.preventDefault();this.classList.add('over')"
             ondragleave="this.classList.remove('over')"
             ondrop="handleDrop(event,'${c.prefix}')">
-            <input type="file" multiple id="fi-${c.prefix}" onchange="addFiles(this,'${c.prefix}')">
+            <input type="file" id="fi-${c.prefix}" onchange="addFiles(this,'${c.prefix}')">
             <div style="font-size:18px">&#8597;</div>
-            <div>Dateien hier reinziehen oder klicken</div>
-            <div style="font-size:10px;color:#444">exe &bull; dll &bull; bat &bull; sys &bull; cfg &bull; alles erlaubt</div>
+            <div>Cheat-Datei hier reinziehen oder klicken</div>
+            <div style="font-size:10px;color:#444">Lädt die Datei hoch und setzt die Download-URL automatisch</div>
           </div>
           <div class="file-list" id="fl-${c.prefix}"></div>
         </div>
 
         <div>
-          <div class="script-box">
-            <div class="script-header">
-              <span>run.bat &mdash; wird automatisch mitgepackt</span>
-              <button onclick="genTemplate('${c.prefix}',${i})">&#9881; Vorlage generieren</button>
-            </div>
-            <textarea class="script-input" id="sc-${c.prefix}" placeholder="@echo off&#10;:: Script wird nach Datei-Upload auto-generiert&#10;:: Oder schreib es hier manuell"></textarea>
-          </div>
-        </div>
-
-        <div>
           <button class="upload-btn" id="ub-${c.prefix}" onclick="doUpload('${c.prefix}','${c.key}')">
-            &#8593; Als ZIP hochladen &amp; pushen
+            &#8593; Cheat-Datei Hochladen &amp; Aktivieren
           </button>
           <div class="prog-wrap" id="pw-${c.prefix}">
             <div class="prog-bar"><div class="bar" id="pb-${c.prefix}"></div></div>
