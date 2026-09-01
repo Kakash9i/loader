@@ -531,6 +531,12 @@ function fill(p, o) {
           <button onclick="deleteCheatFile('${p}')" style="background:#e74c3c;color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:11px;cursor:pointer;">🗑 Löschen</button>
         </div>`;
     }
+  } else {
+    state[p].url = "";
+    const usEl = document.getElementById("us-"+p);
+    if(usEl) usEl.textContent = "";
+    const fl = document.getElementById("fl-"+p);
+    if(fl) fl.innerHTML = "";
   }
 }
 
