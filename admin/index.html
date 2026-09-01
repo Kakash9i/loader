@@ -605,11 +605,16 @@ async function saveAllToGitHub(silent=false) {
   const apiUrl = `${API_BASE}/cheats.json`;
 
   try {
-    const info = await (await fetch(`${apiUrl}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
+    const infoRes = await fetch(`${apiUrl}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } });
+    const info = infoRes.ok ? await infoRes.json() : null;
+
+    const bodyCheats = { message: "Update cheats.json via Admin Panel", content };
+    if (info && info.sha) bodyCheats.sha = info.sha;
+
     const res = await fetch(apiUrl, {
-      method:"PUT",
-      headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-      body: JSON.stringify({ message:"Update cheats.json via Admin Panel", content, sha:info.sha })
+      method: "PUT",
+      headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+      body: JSON.stringify(bodyCheats)
     });
 
     // 500ms Pause damit GitHub den Git-Tree vom 1. Commit verarbeiten kann
@@ -618,17 +623,31 @@ async function saveAllToGitHub(silent=false) {
     // version.json IMMER automatisch um +1 erhöhen, damit das Update-Fenster bei allen Kunden zuverlässig aufploppt!
     try {
       const verApi = `${API_BASE}/releases/version.json`;
-      const verInfo = await (await fetch(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
-      const currentVerJson = JSON.parse(b64ToUtf8(verInfo.content));
-      const newVersion = (currentVerJson.version || 90) + 1;
+      const verRes = await fetch(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } });
+      const verInfo = verRes.ok ? await verRes.json() : null;
 
-      const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
+      let currentVersion = 90;
+      let urlStr = `${RAW_BASE}/releases/maya.exe`;
+
+      if (verInfo && verInfo.content) {
+        try {
+          const parsed = JSON.parse(b64ToUtf8(verInfo.content));
+          if (parsed.version) currentVersion = parsed.version;
+          if (parsed.url) urlStr = parsed.url;
+        } catch(e) {}
+      }
+
+      const newVersion = currentVersion + 1;
+      const newVerJson = JSON.stringify({ version: newVersion, url: urlStr }, null, 2);
       const verB64 = utf8ToB64(newVerJson);
+
+      const bodyVer = { message: `Auto bump version.json to v${newVersion}`, content: verB64 };
+      if (verInfo && verInfo.sha) bodyVer.sha = verInfo.sha;
 
       await fetch(verApi, {
         method: "PUT",
         headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-        body: JSON.stringify({ message: `Auto bump version.json to v${newVersion}`, content: verB64, sha: verInfo.sha })
+        body: JSON.stringify(bodyVer)
       });
     } catch(e_ver) {
       console.error("Version bump error:", e_ver);
