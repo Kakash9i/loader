@@ -12,7 +12,7 @@
     "version": "---",
     "status": "TESTING",
     "last_update": "UNKNOWN",
-    "loadable": false,
+    "loadable": true,
     "download_url": ""
   },
   "tft_helper": {
