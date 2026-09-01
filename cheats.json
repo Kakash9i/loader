@@ -2,17 +2,17 @@
   "valorant": {
     "subscription": "AKTIV",
     "version": "2.0.9",
-    "status": "UNDETECTED",
+    "status": "MAINTENANCE",
     "last_update": "01.09.2026",
-    "loadable": true,
+    "loadable": false,
     "download_url": ""
   },
   "apex": {
     "subscription": "INAKTIV",
     "version": "---",
-    "status": "MAINTENANCE",
+    "status": "UNDETECTED",
     "last_update": "UNKNOWN",
-    "loadable": false,
+    "loadable": true,
     "download_url": ""
   },
   "naraka": {
