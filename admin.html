@@ -611,29 +611,12 @@ async function saveAllToGitHub(silent=false) {
       body: JSON.stringify({ message:"Update cheats.json via Admin Panel", content, sha:info.sha })
     });
 
-    // version.json IMMER automatisch um +1 erhöhen, damit das Update-Fenster bei allen Kunden zuverlässig aufploppt!
-    try {
-      const verApi = `${API_BASE}/releases/version.json`;
-      const verInfo = await (await fetch(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
-      const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
-      const newVersion = (currentVerJson.version || 50) + 1;
-
-      const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
-      const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
-
-      await fetch(verApi, {
-        method: "PUT",
-        headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-        body: JSON.stringify({ message: `Auto bump version.json to v${newVersion}`, content: verB64, sha: verInfo.sha })
-      });
-    } catch(e_ver) {}
-
     if(!silent) {
       if(res.ok) {
-        showStatus("Gepusht! Kunden erhalten beim nächsten Start das Update.", "ok");
+        showStatus("Gepusht! Änderungen live auf GitHub gespeichert.", "ok");
       } else {
         const errJson = await res.json().catch(()=>({}));
-        showStatus("Fehler beim Pushen: " + (errJson.message || "401 Unauthorized / Token ungültig"), "err");
+        showStatus("Fehler beim Pushen: " + (errJson.message || "Fehler beim Speichern"), "err");
       }
     }
   } catch(e) {
