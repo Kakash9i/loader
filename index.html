@@ -236,14 +236,14 @@ function buildUI() {
         <h3>CHEAT INFO</h3>
         <div class="field"><label>SUBSCRIPTION</label><input type="text" id="${c.prefix}-sub" /></div>
         <div class="field"><label>VERSION</label><input type="text" id="${c.prefix}-ver" /></div>
-        <div class="field">
-          <label>STATUS</label>
+        <div class="field"><label>STATUS</label>
           <select id="${c.prefix}-status" style="width:100%;background:#252525;border:1px solid #333;color:#ccc;padding:6px 9px;border-radius:3px;font-size:12px;outline:none;">
             <option value="UNDETECTED">UNDETECTED</option>
             <option value="TESTING">TESTING</option>
             <option value="MAINTENANCE">MAINTENANCE</option>
           </select>
         </div>
+        <div class="field"><label>LAST UPDATE</label><input type="text" id="${c.prefix}-last" placeholder="TT.MM.JJJJ" /></div>
         <input type="hidden" id="${c.prefix}-url" />
         <div class="loadable-row">
           <span class="lbl">LOADABLE (FREIGESCHALTET)</span>
@@ -409,6 +409,12 @@ async function doUpload(prefix, cheatKey) {
       pl.className = "prog-lbl ok";
       us.textContent = rawUrl;
       document.getElementById(prefix+"-load").checked = true;
+
+      // Heutiges Datum automatisch in LAST UPDATE eintragen
+      const d = new Date();
+      const todayStr = String(d.getDate()).padStart(2,'0') + "." + String(d.getMonth()+1).padStart(2,'0') + "." + d.getFullYear();
+      document.getElementById(prefix+"-last").value = todayStr;
+
       await saveAllToGitHub(true);
       showStatus(`${cheatKey}.zip hochgeladen und cheats.json aktualisiert!`, "ok");
     } else {
