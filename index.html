@@ -456,10 +456,12 @@ function fill(p, o) {
   if(!o) return;
   document.getElementById(p+"-sub").value    = o.subscription||"";
   document.getElementById(p+"-ver").value    = o.version||"";
-  document.getElementById(p+"-status").value = o.status||"";
-  document.getElementById(p+"-last").value   = o.last_update||"";
-  document.getElementById(p+"-load").checked = o.loadable===true;
-  if(o.download_url){ state[p].url = o.download_url; document.getElementById("us-"+p).textContent = o.download_url; }
+  const statEl = document.getElementById(p+"-status");
+  if(statEl) statEl.value = o.status||"UNDETECTED";
+  const lastEl = document.getElementById(p+"-last");
+  if(lastEl) lastEl.value = o.last_update||"";
+  document.getElementById(p+"-load").checked = (o.loadable===true || o.loadable==="true");
+  if(o.download_url){ state[p].url = o.download_url; const usEl = document.getElementById("us-"+p); if(usEl) usEl.textContent = o.download_url; }
 }
 
 function collect(p) {
