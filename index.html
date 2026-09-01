@@ -601,7 +601,7 @@ async function saveAllToGitHub(silent=false) {
 
   const json = {};
   CHEATS.forEach(c => { json[c.key] = collect(c.prefix); });
-  const content = btoa(unescape(encodeURIComponent(JSON.stringify(json,null,2))));
+  const content = utf8ToB64(JSON.stringify(json,null,2));
   const apiUrl = `${API_BASE}/cheats.json`;
 
   try {
@@ -616,19 +616,20 @@ async function saveAllToGitHub(silent=false) {
     try {
       const verApi = `${API_BASE}/releases/version.json`;
       const verInfo = await (await fetch(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
-      const cleanB64 = (verInfo.content || "").replace(/[\r\n\s]/g, "");
-      const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(cleanB64))));
+      const currentVerJson = JSON.parse(b64ToUtf8(verInfo.content));
       const newVersion = (currentVerJson.version || 90) + 1;
 
       const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
-      const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
+      const verB64 = utf8ToB64(newVerJson);
 
       await fetch(verApi, {
         method: "PUT",
         headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
         body: JSON.stringify({ message: `Auto bump version.json to v${newVersion}`, content: verB64, sha: verInfo.sha })
       });
-    } catch(e_ver) {}
+    } catch(e_ver) {
+      console.error("Version bump error:", e_ver);
+    }
 
     if(!silent) {
       if(res.ok) {
