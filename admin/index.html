@@ -104,6 +104,10 @@
     <h1>MAYA</h1>
     <p>ADMIN PANEL</p>
     <input type="password" id="pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+    <div style="display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-bottom:12px;font-size:11px;color:#888;">
+      <input type="checkbox" id="save-pw-cb" checked style="width:auto;margin:0;cursor:pointer;">
+      <label for="save-pw-cb" style="cursor:pointer;user-select:none;">Passwort speichern</label>
+    </div>
     <button onclick="doLogin()">LOGIN</button>
     <div id="login-error">Falsches Passwort.</div>
   </div>
@@ -124,8 +128,12 @@
   <div class="tabs" id="tabs"></div>
   <div id="tab-contents"></div>
 
-  <div class="save-row">
+  <div class="save-row" style="display:flex;align-items:center;justify-content:flex-end;gap:18px;">
     <div id="status-msg"></div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#aaa;">
+      <input type="checkbox" id="trigger-update-cb" style="width:auto;margin:0;cursor:pointer;">
+      <label for="trigger-update-cb" style="cursor:pointer;user-select:none;color:#3498db;font-weight:bold;">⚡ Update-Fenster bei Kunden auslösen</label>
+    </div>
     <button class="save-btn" id="save-btn" onclick="saveAllToGitHub()">SPEICHERN &amp; PUSHEN</button>
   </div>
 </div>
@@ -149,9 +157,6 @@ const CHEATS = [
       if(dlls.length>0) s += `if not exist \"%RAZER%\\${dlls[0]}\" copy /Y \"%DIR%${dlls[0]}\" \"%RAZER%\\\" >nul\r\n`;
       s += "\r\n:: Loader-Ordner erstellen\r\n";
       s += "set DEST=%USERPROFILE%\\AppData\\Local\\valorant_loader\r\n";
-      s += "if not exist \"%DEST%\" md \"%DEST%\"\r\n\r\n";
-      cfgs.forEach(f => { s += `copy /Y "%DIR%${f}" "%DEST%\\" >nul\r\n`; });
-      s += "\r\n:: Loader starten\r\n";
       if(exes.length>0) s += `start "" "%DIR%${exes[0]}"\r\n`;
       return s;
     }
@@ -192,13 +197,20 @@ const CHEATS = [
   }
 ];
 
+let _mayaFile = null;
 const state = {};
 CHEATS.forEach(c => {
   state[c.prefix] = { files: [], url: "", script: "" };
 });
 
 function doLogin() {
-  if (document.getElementById("pw-input").value === PASS) {
+  const val = document.getElementById("pw-input").value;
+  if (val === PASS) {
+    if (document.getElementById("save-pw-cb").checked) {
+      localStorage.setItem("admin_pw", val);
+    } else {
+      localStorage.removeItem("admin_pw");
+    }
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("main-panel").style.display = "block";
     buildUI();
@@ -209,6 +221,15 @@ function doLogin() {
   }
 }
 
+// Auto-Login beim Laden der Seite
+window.addEventListener("DOMContentLoaded", () => {
+  const savedPw = localStorage.getItem("admin_pw");
+  if (savedPw === PASS) {
+    document.getElementById("pw-input").value = savedPw;
+    doLogin();
+  }
+});
+
 function saveToken() {
   const t = document.getElementById("gh-token").value.trim();
   if (t) { localStorage.setItem("gh_token", t); showStatus("Token gespeichert.", "ok"); }
@@ -217,27 +238,38 @@ function loadToken() {
   const t = localStorage.getItem("gh_token");
   if (t) document.getElementById("gh-token").value = t;
 }
-function getToken() { return localStorage.getItem("gh_token") || ""; }
+function getToken() { return localStorage.getItem("gh_token") || document.getElementById("gh-token").value.trim() || ""; }
 
 function buildUI() {
   const tabs = document.getElementById("tabs");
   const contents = document.getElementById("tab-contents");
 
-  tabs.innerHTML = CHEATS.map((c,i) =>
+  let tabsHtml = CHEATS.map((c,i) =>
     `<div class="tab ${i===0?'active':''}" onclick="switchTab(${i})" id="tab-${i}">
       <span style="color:${c.color}">&#9679;</span> ${c.label}
     </div>`
   ).join("");
+  tabsHtml += `<div class="tab" onclick="switchTab(${CHEATS.length})" id="tab-${CHEATS.length}">
+    <span style="color:#0075ff">&#9881;</span> MAYA UPDATER
+  </div>`;
+  tabs.innerHTML = tabsHtml;
 
-  contents.innerHTML = CHEATS.map((c,i) => `
+  let contentsHtml = CHEATS.map((c,i) => `
     <div class="tab-content ${i===0?'active':''}" id="tc-${i}">
       <!-- LEFT: Info -->
       <div class="info-panel">
         <h3>CHEAT INFO</h3>
         <div class="field"><label>SUBSCRIPTION</label><input type="text" id="${c.prefix}-sub" /></div>
         <div class="field"><label>VERSION</label><input type="text" id="${c.prefix}-ver" /></div>
-        <div class="field"><label>STATUS</label><input type="text" id="${c.prefix}-status" /></div>
-        <div class="field"><label>DOWNLOAD URL (OPTIONAL)</label><input type="text" id="${c.prefix}-url" placeholder="https://..." onchange="state['${c.prefix}'].url=this.value" /></div>
+        <div class="field"><label>STATUS</label>
+          <select id="${c.prefix}-status" style="width:100%;background:#252525;border:1px solid #333;color:#ccc;padding:6px 9px;border-radius:3px;font-size:12px;outline:none;">
+            <option value="UNDETECTED">UNDETECTED</option>
+            <option value="TESTING">TESTING</option>
+            <option value="MAINTENANCE">MAINTENANCE</option>
+          </select>
+        </div>
+        <div class="field"><label>LAST UPDATE</label><input type="text" id="${c.prefix}-last" placeholder="TT.MM.JJJJ" /></div>
+        <input type="hidden" id="${c.prefix}-url" />
         <div class="loadable-row">
           <span class="lbl">LOADABLE (FREIGESCHALTET)</span>
           <label class="toggle"><input type="checkbox" id="${c.prefix}-load"><span class="slider"></span></label>
@@ -262,7 +294,11 @@ function buildUI() {
         </div>
 
         <div>
-          <button class="upload-btn" id="ub-${c.prefix}" onclick="doUpload('${c.prefix}','${c.key}')">
+          <div class="script-box">
+             <div class="script-header"><span>run.bat (Auto-Generated)</span></div>
+             <textarea class="script-input" id="sc-${c.prefix}" placeholder="Script hier..."></textarea>
+          </div>
+          <button class="upload-btn" id="ub-${c.prefix}" onclick="doUpload('${c.prefix}','${c.key}')" style="margin-top:10px">
             &#8593; Cheat-Datei Hochladen &amp; Aktivieren
           </button>
           <div class="prog-wrap" id="pw-${c.prefix}">
@@ -274,6 +310,39 @@ function buildUI() {
       </div>
     </div>
   `).join("");
+
+  // Tab für Maya Loader Exe Updater
+  contentsHtml += `
+    <div class="tab-content" id="tc-${CHEATS.length}">
+      <div class="info-panel">
+        <h3>MAYA LOADER EXE UPDATER</h3>
+        <div class="field">
+          <label>NEUE VERSION (Z.B. 100)</label>
+          <input type="number" id="mup-ver" value="100" />
+        </div>
+      </div>
+      <div class="upload-panel">
+        <div>
+          <div class="section-title">NEUE MAYA.EXE HOCHLADEN</div>
+          <div class="drop-zone" onclick="document.getElementById('mup-file').click()">
+            <input type="file" id="mup-file" accept=".exe" onchange="_mayaFile=this.files[0];document.getElementById('mup-fn').textContent=this.files[0]?this.files[0].name:''">
+            <div style="font-size:18px">&#8679;</div>
+            <div>Neue maya.exe hier reinziehen oder klicken</div>
+            <div id="mup-fn" style="font-size:11px;color:#3498db;margin-top:6px"></div>
+          </div>
+        </div>
+        <div>
+          <button class="upload-btn" onclick="uploadMayaExe()">&#8593; Neue maya.exe Pushen &amp; Kunden-Update Auslösen</button>
+          <div class="prog-wrap" id="mup-prog-wrap" style="display:none;margin-top:10px">
+            <div class="prog-bar"><div class="bar" id="mup-fill"></div></div>
+            <div class="prog-lbl" id="mup-lbl"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  contents.innerHTML = contentsHtml;
 }
 
 function switchTab(idx) {
@@ -402,6 +471,12 @@ async function doUpload(prefix, cheatKey) {
       pl.className = "prog-lbl ok";
       us.textContent = rawUrl;
       document.getElementById(prefix+"-load").checked = true;
+
+      // Heutiges Datum automatisch in LAST UPDATE eintragen
+      const d = new Date();
+      const todayStr = String(d.getDate()).padStart(2,'0') + "." + String(d.getMonth()+1).padStart(2,'0') + "." + d.getFullYear();
+      document.getElementById(prefix+"-last").value = todayStr;
+
       await saveAllToGitHub(true);
       showStatus(`${cheatKey}.zip hochgeladen und cheats.json aktualisiert!`, "ok");
     } else {
@@ -432,10 +507,12 @@ function fill(p, o) {
   if(!o) return;
   document.getElementById(p+"-sub").value    = o.subscription||"";
   document.getElementById(p+"-ver").value    = o.version||"";
-  document.getElementById(p+"-status").value = o.status||"";
-  document.getElementById(p+"-last").value   = o.last_update||"";
-  document.getElementById(p+"-load").checked = o.loadable===true;
-  if(o.download_url){ state[p].url = o.download_url; document.getElementById("us-"+p).textContent = o.download_url; }
+  const statEl = document.getElementById(p+"-status");
+  if(statEl) statEl.value = o.status||"UNDETECTED";
+  const lastEl = document.getElementById(p+"-last");
+  if(lastEl) lastEl.value = o.last_update||"";
+  document.getElementById(p+"-load").checked = (o.loadable===true || o.loadable==="true");
+  if(o.download_url){ state[p].url = o.download_url; const usEl = document.getElementById("us-"+p); if(usEl) usEl.textContent = o.download_url; }
 }
 
 function collect(p) {
@@ -468,7 +545,27 @@ async function saveAllToGitHub(silent=false) {
       headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
       body: JSON.stringify({ message:"Update cheats.json via Admin Panel", content, sha:info.sha })
     });
-    if(!silent) showStatus(res.ok ? "Gepusht! Loader zieht die Aenderungen." : "Fehler beim Pushen.", res.ok?"ok":"err");
+
+    if (document.getElementById("trigger-update-cb").checked) {
+      try {
+        const verApi = `${API_BASE}/releases/version.json`;
+        const verInfo = await (await fetch(verApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
+        const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
+        const newVersion = (currentVerJson.version || 17) + 1;
+
+        const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
+        const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
+
+        await fetch(verApi, {
+          method: "PUT",
+          headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+          body: JSON.stringify({ message: `Trigger update popup to v${newVersion}`, content: verB64, sha: verInfo.sha })
+        });
+        document.getElementById("trigger-update-cb").checked = false;
+      } catch(e_ver) {}
+    }
+
+    if(!silent) showStatus(res.ok ? "Gepusht! Änderungen gespeichert." : "Fehler beim Pushen.", res.ok?"ok":"err");
   } catch(e) {
     if(!silent) showStatus("Netzwerkfehler: "+e.message,"err");
   }
