@@ -2,9 +2,9 @@
   "valorant": {
     "subscription": "AKTIV",
     "version": "2.0.8",
-    "status": "UNDETECTED",
+    "status": "MAINTENANCE",
     "last_update": "01.09.2026",
-    "loadable": true,
+    "loadable": false,
     "download_url": ""
   },
   "apex": {
