@@ -10,7 +10,7 @@
   "apex": {
     "subscription": "INAKTIV",
     "version": "---",
-    "status": "UNDETECTED",
+    "status": "MAINTENANCE",
     "last_update": "UNKNOWN",
     "loadable": false,
     "download_url": ""
@@ -18,7 +18,7 @@
   "naraka": {
     "subscription": "INAKTIV",
     "version": "---",
-    "status": "UNDETECTED",
+    "status": "MAINTENANCE",
     "last_update": "UNKNOWN",
     "loadable": false,
     "download_url": ""
