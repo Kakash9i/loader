@@ -4,8 +4,8 @@
     "version": "2.0.9",
     "status": "UNDETECTED",
     "last_update": "01.09.2026",
-    "loadable": true,
-    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip"
+    "loadable": false,
+    "download_url": ""
   },
   "apex": {
     "subscription": "INAKTIV",
