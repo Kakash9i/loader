@@ -113,11 +113,11 @@
     <h1>HYSCHOOL — ADMIN PANEL <span style="background:#ffb300;color:#000;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:bold;letter-spacing:1px;">v5.0 PREMIUM</span></h1>
     <div class="status-indicator">
       <span class="blink-dot"></span>
-      <span id="hdr-status">VERBUNDEN</span>
+      <span id="hdr-status">SYSTEM ONLINE</span>
     </div>
   </div>
 
-  <div class="token-bar">
+  <div class="token-bar" style="display:none;">
     <label>TOKEN</label>
     <input type="password" id="gh-token" placeholder="ghp_..." />
     <button onclick="saveToken()">SPEICHERN</button>
@@ -133,25 +133,22 @@
 </div>
 
 <script>
-const PASS     = "hyschool1337";
+const PASS     = "123123";
 const REPO     = "Kakash9i/loader";
 const API_BASE = `https://api.github.com/repos/${REPO}/contents`;
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
 
+
 const CHEATS = [
   { key:"valorant", label:"VALORANT", color:"#ff4655", prefix:"val" },
   { key:"apex", label:"AI HYSCHOOL", color:"#cd4d32", prefix:"apex" },
-  { key:"naraka", label:"NARAKA BLADEPOINT", color:"#ff6b35", prefix:"nar" },
-  { key:"tft_helper", label:"TFT HELPER", color:"#9b59b6", prefix:"tft" }
+  { key:"tft_helper", label:"TFT HELPER", color:"#e74c3c", prefix:"tft" },
+  { key:"naraka", label:"NARAKA BLADEPOINT", color:"#ff6b35", prefix:"nar" }
 ];
 
-// Beispiel-Live-Logs von KeyAuth Nutzern
-const DEMO_LOGS = [
-  { user: "KovakAdmin", product: "VALORANT", date: "02.09.2026 00:30", hwid: "BFEBFBFF000906EA-890A-33F1", key: "HYSCHOOL-VAL-991283" },
-  { user: "User_9182", product: "TFT HELPER", date: "02.09.2026 00:15", hwid: "CFFBFBFF000806E2-991B-44A2", key: "HYSCHOOL-TFT-771829" },
-  { user: "GamerBroX", product: "AI HYSCHOOL", date: "01.09.2026 23:45", hwid: "AFEBFBFF000502BA-112C-88F9", key: "HYSCHOOL-APX-338192" },
-  { user: "ShadowNinja", product: "VALORANT", date: "01.09.2026 22:10", hwid: "DDEBFBFF000104FF-554A-22B1", key: "HYSCHOOL-VAL-110293" }
-];
+// Echte User-Logs (Leer, da aktuell nur du Maya.exe nutzt!)
+const DEMO_LOGS = [];
+
 
 let _mayaFile = null;
 const state = {};
