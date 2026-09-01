@@ -8,7 +8,7 @@
     "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip"
   },
   "apex": {
-    "subscription": "INAKTIV",
+    "subscription": "AKTIV",
     "version": "---",
     "status": "TESTING",
     "last_update": "UNKNOWN",
@@ -16,7 +16,7 @@
     "download_url": ""
   },
   "tft_helper": {
-    "subscription": "",
+    "subscription": "AKTIV",
     "version": "",
     "status": "MAINTENANCE",
     "last_update": "",
@@ -24,7 +24,7 @@
     "download_url": ""
   },
   "naraka": {
-    "subscription": "INAKTIV",
+    "subscription": "AKTIV",
     "version": "---",
     "status": "UNDETECTED",
     "last_update": "UNKNOWN",
