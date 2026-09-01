@@ -516,7 +516,56 @@ function fill(p, o) {
   const lastEl = document.getElementById(p+"-last");
   if(lastEl) lastEl.value = o.last_update||"";
   document.getElementById(p+"-load").checked = (o.loadable===true || o.loadable==="true");
-  if(o.download_url){ state[p].url = o.download_url; const usEl = document.getElementById("us-"+p); if(usEl) usEl.textContent = o.download_url; }
+  if(o.download_url){
+    state[p].url = o.download_url;
+    const usEl = document.getElementById("us-"+p);
+    if(usEl) usEl.textContent = o.download_url;
+
+    // Hochgeladene Datei in der Liste mit Löschen-Button anzeigen
+    const fileName = o.download_url.split('/').pop() || `${p}.zip`;
+    const fl = document.getElementById("fl-"+p);
+    if(fl) {
+      fl.innerHTML = `
+        <div class="file-item" style="background:#222;border:1px solid #3498db;padding:8px;margin-bottom:8px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <span style="color:#3498db;font-weight:bold;">📦 Aktive GitHub Datei:</span> ${fileName}
+          </div>
+          <button onclick="deleteCheatFile('${p}')" style="background:#e74c3c;color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:11px;cursor:pointer;">🗑 Löschen</button>
+        </div>`;
+    }
+  }
+}
+
+async function deleteCheatFile(prefix) {
+  const cheat = CHEATS.find(c => c.prefix === prefix);
+  if(!cheat) return;
+  const token = getToken();
+  if(!token) { showStatus("Kein GitHub Token!", "err"); return; }
+
+  if(!confirm(`Moechtest du die Datei ${cheat.key}.zip wirklich komplett von GitHub loeschen?`)) return;
+
+  const path   = `releases/${cheat.key}.zip`;
+  const apiUrl = `${API_BASE}/${path}`;
+
+  try {
+    const infoRes = await fetch(apiUrl, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } });
+    if(infoRes.ok) {
+      const info = await infoRes.json();
+      await fetch(apiUrl, {
+        method: "DELETE",
+        headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+        body: JSON.stringify({ message: `Delete ${cheat.key}.zip via Admin Panel`, sha: info.sha })
+      });
+    }
+    state[prefix].url = "";
+    document.getElementById("us-"+prefix).textContent = "";
+    document.getElementById(prefix+"-load").checked = false;
+    document.getElementById("fl-"+prefix).innerHTML = "";
+    await saveAllToGitHub(false);
+    showStatus(`${cheat.key}.zip erfolgreich von GitHub geloescht!`, "ok");
+  } catch(e) {
+    showStatus("Fehler beim Loeschen von GitHub: " + e.message, "err");
+  }
 }
 
 function collect(p) {
@@ -550,26 +599,24 @@ async function saveAllToGitHub(silent=false) {
       body: JSON.stringify({ message:"Update cheats.json via Admin Panel", content, sha:info.sha })
     });
 
-    if (document.getElementById("trigger-update-cb").checked) {
-      try {
-        const verApi = `${API_BASE}/releases/version.json`;
-        const verInfo = await (await fetch(verApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
-        const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
-        const newVersion = (currentVerJson.version || 17) + 1;
+    // version.json IMMER automatisch um +1 erhöhen, damit das Update-Fenster bei allen Kunden zuverlässig aufploppt!
+    try {
+      const verApi = `${API_BASE}/releases/version.json`;
+      const verInfo = await (await fetch(verApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
+      const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
+      const newVersion = (currentVerJson.version || 50) + 1;
 
-        const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
-        const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
+      const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
+      const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
 
-        await fetch(verApi, {
-          method: "PUT",
-          headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-          body: JSON.stringify({ message: `Trigger update popup to v${newVersion}`, content: verB64, sha: verInfo.sha })
-        });
-        document.getElementById("trigger-update-cb").checked = false;
-      } catch(e_ver) {}
-    }
+      await fetch(verApi, {
+        method: "PUT",
+        headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+        body: JSON.stringify({ message: `Auto bump version.json to v${newVersion}`, content: verB64, sha: verInfo.sha })
+      });
+    } catch(e_ver) {}
 
-    if(!silent) showStatus(res.ok ? "Gepusht! Änderungen gespeichert." : "Fehler beim Pushen.", res.ok?"ok":"err");
+    if(!silent) showStatus(res.ok ? "Gepusht! Kunden erhalten beim nächsten Start das Update." : "Fehler beim Pushen.", res.ok?"ok":"err");
   } catch(e) {
     if(!silent) showStatus("Netzwerkfehler: "+e.message,"err");
   }
