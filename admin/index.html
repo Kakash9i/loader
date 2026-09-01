@@ -501,7 +501,8 @@ async function loadCheats() {
     });
     if (r.ok) {
       const info = await r.json();
-      const d = JSON.parse(decodeURIComponent(escape(atob(info.content))));
+      const cleanB64 = (info.content || "").replace(/[\r\n\s]/g, "");
+      const d = JSON.parse(decodeURIComponent(escape(atob(cleanB64))));
       CHEATS.forEach(c => fill(c.prefix, d[c.key]));
       document.getElementById("hdr-status").textContent = "Verbunden mit GitHub";
     } else {
@@ -615,8 +616,9 @@ async function saveAllToGitHub(silent=false) {
     try {
       const verApi = `${API_BASE}/releases/version.json`;
       const verInfo = await (await fetch(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
-      const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
-      const newVersion = (currentVerJson.version || 80) + 1;
+      const cleanB64 = (verInfo.content || "").replace(/[\r\n\s]/g, "");
+      const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(cleanB64))));
+      const newVersion = (currentVerJson.version || 90) + 1;
 
       const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
       const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
