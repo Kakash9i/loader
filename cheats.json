@@ -4,7 +4,7 @@
     "version": "2.0.9",
     "status": "UNDETECTED",
     "last_update": "01.09.2026",
-    "loadable": false,
+    "loadable": true,
     "download_url": ""
   },
   "apex": {
