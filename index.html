@@ -612,6 +612,9 @@ async function saveAllToGitHub(silent=false) {
       body: JSON.stringify({ message:"Update cheats.json via Admin Panel", content, sha:info.sha })
     });
 
+    // 500ms Pause damit GitHub den Git-Tree vom 1. Commit verarbeiten kann
+    await new Promise(r => setTimeout(r, 500));
+
     // version.json IMMER automatisch um +1 erhöhen, damit das Update-Fenster bei allen Kunden zuverlässig aufploppt!
     try {
       const verApi = `${API_BASE}/releases/version.json`;
@@ -641,9 +644,9 @@ async function saveAllToGitHub(silent=false) {
     }
   } catch(e) {
     if(!silent) showStatus("Netzwerkfehler: "+e.message,"err");
+  } finally {
+    btn.disabled=false; btn.textContent="SPEICHERN & PUSHEN";
   }
-
-  btn.disabled=false; btn.textContent="SPEICHERN & PUSHEN";
 }
 
 function showStatus(msg,type){
