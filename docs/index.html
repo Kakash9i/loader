@@ -104,6 +104,10 @@
     <h1>MAYA</h1>
     <p>ADMIN PANEL</p>
     <input type="password" id="pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+    <div style="display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-bottom:12px;font-size:11px;color:#888;">
+      <input type="checkbox" id="save-pw-cb" checked style="width:auto;margin:0;cursor:pointer;">
+      <label for="save-pw-cb" style="cursor:pointer;user-select:none;">Passwort speichern</label>
+    </div>
     <button onclick="doLogin()">LOGIN</button>
     <div id="login-error">Falsches Passwort.</div>
   </div>
@@ -200,7 +204,11 @@ CHEATS.forEach(c => {
 function doLogin() {
   const val = document.getElementById("pw-input").value;
   if (val === PASS) {
-    localStorage.setItem("admin_pw", val);
+    if (document.getElementById("save-pw-cb").checked) {
+      localStorage.setItem("admin_pw", val);
+    } else {
+      localStorage.removeItem("admin_pw");
+    }
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("main-panel").style.display = "block";
     buildUI();
