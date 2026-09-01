@@ -407,9 +407,12 @@ function genTemplate(prefix, cheatIdx) {
 
 async function doUpload(prefix, cheatKey) {
   const files = state[prefix].files;
-  const script = document.getElementById("sc-"+prefix).value.trim();
+  const scriptEl = document.getElementById("sc-"+prefix);
+  const script = scriptEl ? scriptEl.value.trim() : "";
 
-  if(files.length===0 && !script) { showStatus("Keine Dateien und kein Script vorhanden!", "err"); return; }
+  if(files.length===0 && !script) { alert("Bitte ziehe deine Cheat-Datei (.exe oder .zip) in das Feld rein!"); return; }
+
+
   const token = getToken();
   if(!token) { showStatus("Kein GitHub Token!", "err"); return; }
 
