@@ -595,74 +595,75 @@ function collect(p) {
   };
 }
 
-async function fetchWithTimeout(url, opts={}, timeoutMs=5000) {
-  const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { ...opts, signal: controller.signal });
-    clearTimeout(id);
-    return res;
-  } catch(e) {
-    clearTimeout(id);
-    throw e;
-  }
+function fetchWithTimeout(url, opts={}, timeoutMs=4000) {
+  return Promise.race([
+    fetch(url, opts),
+    new Promise((_, reject) => setTimeout(() => reject(new Error("Zeitueberschreitung (4s)")), timeoutMs))
+  ]);
 }
 
 async function saveAllToGitHub(silent=false) {
   const token = getToken();
-  if(!token){ showStatus("Kein Token!", "err"); return; }
+  if(!token){ alert("Kein GitHub Token vorhanden!"); return; }
 
   const btn = document.getElementById("save-btn");
-  btn.disabled=true; btn.textContent="PUSHT...";
-
-  const json = {};
-  CHEATS.forEach(c => { json[c.key] = collect(c.prefix); });
-  const content = utf8ToB64(JSON.stringify(json,null,2));
-  const apiUrl = `${API_BASE}/cheats.json`;
-  const verApi = `${API_BASE}/releases/version.json`;
+  if(btn) { btn.disabled = true; btn.textContent = "PUSHT..."; }
 
   try {
-    const [infoRes, verRes] = await Promise.all([
-      fetchWithTimeout(`${apiUrl}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } }).catch(()=>null),
-      fetchWithTimeout(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } }).catch(()=>null)
-    ]);
+    const json = {};
+    CHEATS.forEach(c => { json[c.key] = collect(c.prefix); });
+    const content = utf8ToB64(JSON.stringify(json,null,2));
+    const apiUrl = `${API_BASE}/cheats.json`;
+    const verApi = `${API_BASE}/releases/version.json`;
 
-    const info = (infoRes && infoRes.ok) ? await infoRes.json().catch(()=>null) : null;
-    const verInfo = (verRes && verRes.ok) ? await verRes.json().catch(()=>null) : null;
+    // 1. cheats.json info holen
+    let info = null;
+    try {
+      const r = await fetchWithTimeout(`${apiUrl}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } });
+      if(r.ok) info = await r.json();
+    } catch(e) {}
 
     const bodyCheats = { message: "Update cheats.json via Admin Panel", content };
     if (info && info.sha) bodyCheats.sha = info.sha;
 
-    let currentVersion = 90;
-    let urlStr = `${RAW_BASE}/releases/maya.exe`;
-
-    if (verInfo && verInfo.content) {
-      try {
-        const parsed = JSON.parse(b64ToUtf8(verInfo.content));
-        if (parsed.version) currentVersion = parsed.version;
-        if (parsed.url) urlStr = parsed.url;
-      } catch(e) {}
-    }
-
-    const newVersion = currentVersion + 1;
-    const newVerJson = JSON.stringify({ version: newVersion, url: urlStr }, null, 2);
-    const verB64 = utf8ToB64(newVerJson);
-
-    const bodyVer = { message: `Auto bump version.json to v${newVersion}`, content: verB64 };
-    if (verInfo && verInfo.sha) bodyVer.sha = verInfo.sha;
-
+    // 2. cheats.json pushen
     const res = await fetchWithTimeout(apiUrl, {
       method: "PUT",
       headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
       body: JSON.stringify(bodyCheats)
     });
 
-    await new Promise(r => setTimeout(r, 150));
-    await fetchWithTimeout(verApi, {
-      method: "PUT",
-      headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-      body: JSON.stringify(bodyVer)
-    }).catch(()=>null);
+    // 3. version.json holen & um +1 erhöhen
+    let newVersion = 90;
+    try {
+      let verInfo = null;
+      const vr = await fetchWithTimeout(`${verApi}?nc=${Date.now()}`, { cache:"no-store", headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } });
+      if(vr.ok) verInfo = await vr.json();
+
+      let currentVersion = 90;
+      let urlStr = `${RAW_BASE}/releases/maya.exe`;
+
+      if (verInfo && verInfo.content) {
+        try {
+          const parsed = JSON.parse(b64ToUtf8(verInfo.content));
+          if (parsed.version) currentVersion = parsed.version;
+          if (parsed.url) urlStr = parsed.url;
+        } catch(e) {}
+      }
+
+      newVersion = currentVersion + 1;
+      const newVerJson = JSON.stringify({ version: newVersion, url: urlStr }, null, 2);
+      const verB64 = utf8ToB64(newVerJson);
+
+      const bodyVer = { message: `Auto bump version.json to v${newVersion}`, content: verB64 };
+      if (verInfo && verInfo.sha) bodyVer.sha = verInfo.sha;
+
+      await fetchWithTimeout(verApi, {
+        method: "PUT",
+        headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+        body: JSON.stringify(bodyVer)
+      });
+    } catch(e_ver) {}
 
     if(!silent) {
       if(res.ok) {
@@ -676,15 +677,15 @@ async function saveAllToGitHub(silent=false) {
       }
     }
   } catch(e) {
-    const errTxt = (e.name === 'AbortError' ? 'Zeitüberschreitung' : e.message);
     if(!silent) {
-      showStatus("Netzwerkfehler: "+errTxt, "err");
-      alert("NETZWERKFEHLER:\n\n" + errTxt);
+      showStatus("Netzwerkfehler: " + e.message, "err");
+      alert("NETZWERKFEHLER:\n\n" + e.message);
     }
   } finally {
-    btn.disabled=false; btn.textContent="SPEICHERN & PUSHEN";
+    if(btn) { btn.disabled = false; btn.textContent = "SPEICHERN & PUSHEN"; }
   }
 }
+
 
 
 
