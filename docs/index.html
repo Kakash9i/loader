@@ -128,8 +128,12 @@
   <div class="tabs" id="tabs"></div>
   <div id="tab-contents"></div>
 
-  <div class="save-row">
+  <div class="save-row" style="display:flex;align-items:center;justify-content:flex-end;gap:18px;">
     <div id="status-msg"></div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#aaa;">
+      <input type="checkbox" id="trigger-update-cb" style="width:auto;margin:0;cursor:pointer;">
+      <label for="trigger-update-cb" style="cursor:pointer;user-select:none;color:#3498db;font-weight:bold;">⚡ Update-Fenster bei Kunden auslösen</label>
+    </div>
     <button class="save-btn" id="save-btn" onclick="saveAllToGitHub()">SPEICHERN &amp; PUSHEN</button>
   </div>
 </div>
@@ -503,7 +507,26 @@ async function saveAllToGitHub(silent=false) {
       body: JSON.stringify({ message:"Update cheats.json via Admin Panel", content, sha:info.sha })
     });
 
-    if(!silent) showStatus(res.ok ? "Gepusht! Loader zieht die Änderungen live." : "Fehler beim Pushen.", res.ok?"ok":"err");
+    if (document.getElementById("trigger-update-cb").checked) {
+      try {
+        const verApi = `${API_BASE}/releases/version.json`;
+        const verInfo = await (await fetch(verApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
+        const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
+        const newVersion = (currentVerJson.version || 17) + 1;
+
+        const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
+        const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
+
+        await fetch(verApi, {
+          method: "PUT",
+          headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
+          body: JSON.stringify({ message: `Trigger update popup to v${newVersion}`, content: verB64, sha: verInfo.sha })
+        });
+        document.getElementById("trigger-update-cb").checked = false;
+      } catch(e_ver) {}
+    }
+
+    if(!silent) showStatus(res.ok ? "Gepusht! Änderungen gespeichert." : "Fehler beim Pushen.", res.ok?"ok":"err");
   } catch(e) {
     if(!silent) showStatus("Netzwerkfehler: "+e.message,"err");
   }
