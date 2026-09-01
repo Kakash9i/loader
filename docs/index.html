@@ -608,7 +608,14 @@ async function saveAllToGitHub(silent=false) {
       });
     } catch(e_ver) {}
 
-    if(!silent) showStatus(res.ok ? "Gepusht! Kunden erhalten beim nächsten Start das Update." : "Fehler beim Pushen.", res.ok?"ok":"err");
+    if(!silent) {
+      if(res.ok) {
+        showStatus("Gepusht! Kunden erhalten beim nächsten Start das Update.", "ok");
+      } else {
+        const errJson = await res.json().catch(()=>({}));
+        showStatus("Fehler beim Pushen: " + (errJson.message || "401 Unauthorized / Token ungültig"), "err");
+      }
+    }
   } catch(e) {
     if(!silent) showStatus("Netzwerkfehler: "+e.message,"err");
   }
