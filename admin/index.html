@@ -667,17 +667,25 @@ async function saveAllToGitHub(silent=false) {
     if(!silent) {
       if(res.ok) {
         showStatus(`Gepusht! Version v${newVersion} live auf GitHub gespeichert.`, "ok");
+        alert(`ERFOLGREICH GEPUSHT!\n\nVersion ${newVersion} wurde live auf GitHub gespeichert.\nStarte jetzt Maya auf deinem PC!`);
       } else {
         const errJson = await res.json().catch(()=>({}));
-        showStatus("Fehler beim Pushen: " + (errJson.message || "Fehler beim Speichern"), "err");
+        const errMsg = errJson.message || "Fehler beim Speichern";
+        showStatus("Fehler beim Pushen: " + errMsg, "err");
+        alert("FEHLER BEIM PUSHEN:\n\n" + errMsg);
       }
     }
   } catch(e) {
-    if(!silent) showStatus("Netzwerkfehler: "+(e.name === 'AbortError' ? 'Zeitüberschreitung' : e.message),"err");
+    const errTxt = (e.name === 'AbortError' ? 'Zeitüberschreitung' : e.message);
+    if(!silent) {
+      showStatus("Netzwerkfehler: "+errTxt, "err");
+      alert("NETZWERKFEHLER:\n\n" + errTxt);
+    }
   } finally {
     btn.disabled=false; btn.textContent="SPEICHERN & PUSHEN";
   }
 }
+
 
 
 function showStatus(msg,type){
