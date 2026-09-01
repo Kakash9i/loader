@@ -503,24 +503,7 @@ async function saveAllToGitHub(silent=false) {
       body: JSON.stringify({ message:"Update cheats.json via Admin Panel", content, sha:info.sha })
     });
 
-    // AUTOMATISCH version.json BUMPEN (+1), damit Kunden das Update-Fenster sehen!
-    try {
-      const verApi = `${API_BASE}/releases/version.json`;
-      const verInfo = await (await fetch(verApi, { headers:{ Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json" } })).json();
-      const currentVerJson = JSON.parse(decodeURIComponent(escape(atob(verInfo.content))));
-      const newVersion = (currentVerJson.version || 16) + 1;
-
-      const newVerJson = JSON.stringify({ version: newVersion, url: currentVerJson.url || `${RAW_BASE}/releases/maya.exe` }, null, 2);
-      const verB64 = btoa(unescape(encodeURIComponent(newVerJson)));
-
-      await fetch(verApi, {
-        method: "PUT",
-        headers: { Authorization:`token ${token}`, Accept:"application/vnd.github.v3+json", "Content-Type":"application/json" },
-        body: JSON.stringify({ message: `Auto bump version.json to v${newVersion}`, content: verB64, sha: verInfo.sha })
-      });
-    } catch(e_ver) {}
-
-    if(!silent) showStatus(res.ok ? "Gepusht! Update-Fenster wird bei Kunden beim nächsten Start angezeigt." : "Fehler beim Pushen.", res.ok?"ok":"err");
+    if(!silent) showStatus(res.ok ? "Gepusht! Loader zieht die Änderungen live." : "Fehler beim Pushen.", res.ok?"ok":"err");
   } catch(e) {
     if(!silent) showStatus("Netzwerkfehler: "+e.message,"err");
   }
