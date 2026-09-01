@@ -128,12 +128,8 @@
   <div class="tabs" id="tabs"></div>
   <div id="tab-contents"></div>
 
-  <div class="save-row" style="display:flex;align-items:center;justify-content:flex-end;gap:18px;">
+  <div class="save-row">
     <div id="status-msg"></div>
-    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#aaa;">
-      <input type="checkbox" id="trigger-update-cb" style="width:auto;margin:0;cursor:pointer;">
-      <label for="trigger-update-cb" style="cursor:pointer;user-select:none;color:#3498db;font-weight:bold;">⚡ Update-Fenster bei Kunden auslösen</label>
-    </div>
     <button class="save-btn" id="save-btn" onclick="saveAllToGitHub()">SPEICHERN &amp; PUSHEN</button>
   </div>
 </div>
@@ -298,11 +294,7 @@ function buildUI() {
         </div>
 
         <div>
-          <div class="script-box">
-             <div class="script-header"><span>run.bat (Auto-Generated)</span></div>
-             <textarea class="script-input" id="sc-${c.prefix}" placeholder="Script hier..."></textarea>
-          </div>
-          <button class="upload-btn" id="ub-${c.prefix}" onclick="doUpload('${c.prefix}','${c.key}')" style="margin-top:10px">
+          <button class="upload-btn" id="ub-${c.prefix}" onclick="doUpload('${c.prefix}','${c.key}')">
             &#8593; Cheat-Datei Hochladen &amp; Aktivieren
           </button>
           <div class="prog-wrap" id="pw-${c.prefix}">
