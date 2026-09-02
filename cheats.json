@@ -12,7 +12,7 @@
     "version": "---",
     "status": "TESTING",
     "last_update": "UNKNOWN",
-    "loadable": false,
+    "loadable": true,
     "download_url": ""
   },
   "tft_helper": {
@@ -20,7 +20,7 @@
     "version": "",
     "status": "MAINTENANCE",
     "last_update": "",
-    "loadable": false,
+    "loadable": true,
     "download_url": ""
   },
   "naraka": {
@@ -28,7 +28,7 @@
     "version": "---",
     "status": "UNDETECTED",
     "last_update": "UNKNOWN",
-    "loadable": false,
+    "loadable": true,
     "download_url": ""
   },
   "coc": {
