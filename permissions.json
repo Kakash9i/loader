@@ -5,5 +5,12 @@
     "tft_helper": false,
     "naraka": false,
     "coc": false
+  },
+  "0Rh9cG-fPtrYt-AdgX5Q-TbivSe-DuV6jK-bAIApD": {
+    "valorant": false,
+    "apex": false,
+    "tft_helper": true,
+    "naraka": true,
+    "coc": true
   }
 }
