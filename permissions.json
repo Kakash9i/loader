@@ -1,9 +1,9 @@
 {
   "Paco": {
     "valorant": false,
-    "apex": false,
-    "tft_helper": false,
-    "naraka": false,
-    "coc": false
+    "apex": true,
+    "tft_helper": true,
+    "naraka": true,
+    "coc": true
   }
 }
