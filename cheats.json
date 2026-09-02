@@ -30,5 +30,13 @@
     "last_update": "UNKNOWN",
     "loadable": false,
     "download_url": ""
+  },
+  "coc": {
+    "subscription": "AKTIV",
+    "version": "",
+    "status": "TESTING",
+    "last_update": "",
+    "loadable": false,
+    "download_url": ""
   }
 }
