@@ -35,8 +35,8 @@
     "subscription": "AKTIV",
     "version": "",
     "status": "UNDETECTED",
-    "last_update": "",
-    "loadable": false,
-    "download_url": ""
+    "last_update": "02.09.2026",
+    "loadable": true,
+    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/coc.zip"
   }
 }
