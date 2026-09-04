@@ -1,5 +1,20 @@
 [
   {
+    "key": "HYS-VAL-1D-GF6G-VJUC",
+    "product": "valorant",
+    "product_name": "VALORANT",
+    "duration": "1",
+    "duration_label": "1 Tag (Trial)",
+    "used": false,
+    "paused": false,
+    "used_by": "Sergen",
+    "hwid": "",
+    "created_at": "4.9.2026, 21:58:56",
+    "first_used_at": "",
+    "expires_at": "",
+    "note": "Sergen"
+  },
+  {
     "key": "HYS-APE-30D-PPT3-015P",
     "product": "valorant",
     "product_name": "VALORANT",
