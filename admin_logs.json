@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:33:12",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_CREATED",
+    "target": "HYS-VAL-1Y-YELM-9JJN",
+    "details": "1x Key (VALORANT, 365 Tage (1 Jahr)) generiert für Note: '---'"
+  },
+  {
     "time": "4.9.2026, 21:32:37",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
