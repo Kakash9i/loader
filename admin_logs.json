@@ -1,55 +1,6 @@
 [
   {
-    "time": "4.9.2026, 23:23:22",
-    "user": "Admin (Inhaber)",
-    "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Supporter) aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 23:23:18",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 23:23:11",
-    "user": "Sergen (Supporter)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-GF6G-VJUC",
-    "details": "Produkt: ALL CHEATS, Dauer: 1 Tag (Trial), Ablauf: '18.09.2026 23:22', Status: active"
-  },
-  {
-    "time": "4.9.2026, 23:23:06",
-    "user": "Sergen (Supporter)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-GF6G-VJUC",
-    "details": "Produkt: ALL CHEATS, Dauer: 1 Tag (Trial), Ablauf: '11.09.2026 23:22', Status: active"
-  },
-  {
-    "time": "4.9.2026, 23:22:54",
-    "user": "Sergen (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Sergen (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 23:22:49",
-    "user": "Admin (Inhaber)",
-    "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Supporter) aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 23:22:36",
-    "user": "Admin (Inhaber)",
-    "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Supporter) aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 23:22:30",
+    "time": "4.9.2026, 23:26:11",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
