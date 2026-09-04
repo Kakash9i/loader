@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:33:35",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-1Y-YELM-9JJN",
+    "details": "Produkt: VALORANT, Dauer: 365 Tage (1 Jahr), Ablauf: 'Unbenutzt', Status: unused"
+  },
+  {
     "time": "4.9.2026, 21:33:12",
     "user": "Admin (Inhaber)",
     "action": "KEY_CREATED",
