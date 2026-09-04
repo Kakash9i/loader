@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:17:29",
+    "user": "Sergen (Moderator)",
+    "action": "KEY_PAUSED",
+    "target": "HYS-ALL-LIFE-TWEA-QWRU",
+    "details": "Key Status geändert auf Pausiert"
+  },
+  {
     "time": "4.9.2026, 21:16:51",
     "user": "Sergen (Moderator)",
     "action": "LOGIN",
