@@ -1,5 +1,20 @@
 [
   {
+    "key": "HYS-VAL-1Y-U0P6-6PKO",
+    "product": "valorant",
+    "product_name": "VALORANT",
+    "duration": "365",
+    "duration_label": "365 Tage (1 Jahr)",
+    "used": false,
+    "paused": false,
+    "used_by": "nigga",
+    "hwid": "",
+    "created_at": "4.9.2026, 21:06:59",
+    "first_used_at": "",
+    "expires_at": "",
+    "note": "nigga"
+  },
+  {
     "key": "HYS-ALL-7D-AL9L-6R0G",
     "product": "ALL",
     "product_name": "ALL CHEATS (MASTER)",
