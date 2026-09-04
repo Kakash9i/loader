@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "msg_1788558959785_w9na",
+    "user": "Admin",
+    "role": "Inhaber",
+    "is_admin": true,
+    "text": "Hey",
+    "time": "23:55 (04.09.)",
+    "timestamp": 1788558959785
+  }
+]
