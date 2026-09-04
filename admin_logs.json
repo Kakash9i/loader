@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 00:04:48",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-1D-HZ1K-NV9D",
+    "details": "Produkt: VALORANT, Dauer: 14 Tage, Ablauf: '19.09.2026 00:04', Status: active"
+  },
+  {
     "time": "5.9.2026, 00:04:37",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
