@@ -22,7 +22,7 @@
     "duration": "14",
     "duration_label": "14 Tage",
     "used": false,
-    "paused": false,
+    "paused": true,
     "used_by": "Sergen1",
     "created_by": "Admin",
     "hwid": "",
