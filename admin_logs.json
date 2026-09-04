@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:43:49",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-APE-30D-PPT3-015P",
+    "details": "Produkt: VALORANT, Dauer: Lifetime, Ablauf: 'LIFETIME', Status: active"
+  },
+  {
     "time": "4.9.2026, 21:43:09",
     "user": "Admin (Inhaber)",
     "action": "STAFF_EDITED",
