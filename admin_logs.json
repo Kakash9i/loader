@@ -1,58 +1,9 @@
 [
   {
-    "time": "5.9.2026, 00:05:33",
-    "user": "Sergen (Supporter)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-HZ1K-NV9D",
-    "details": "Produkt: VALORANT, Dauer: 14 Tage, Ablauf: 'LIFETIME', Status: active"
-  },
-  {
-    "time": "5.9.2026, 00:05:21",
+    "time": "5.9.2026, 00:05:39",
     "user": "Sergen (Supporter)",
     "action": "LOGIN",
     "target": "-",
     "details": "Sergen (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "5.9.2026, 00:05:16",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-HS9E-FOKL",
-    "details": "Produkt: VALORANT, Dauer: Lifetime, Ablauf: 'LIFETIME', Status: active"
-  },
-  {
-    "time": "5.9.2026, 00:05:06",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-HS9E-FOKL",
-    "details": "Produkt: VALORANT, Dauer: 14 Tage, Ablauf: '18.09.2026 22:21', Status: active"
-  },
-  {
-    "time": "5.9.2026, 00:04:48",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-HZ1K-NV9D",
-    "details": "Produkt: VALORANT, Dauer: 14 Tage, Ablauf: '19.09.2026 00:04', Status: active"
-  },
-  {
-    "time": "5.9.2026, 00:04:37",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "5.9.2026, 00:03:56",
-    "user": "Sergen (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Sergen (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "5.9.2026, 00:02:08",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
   }
 ]
