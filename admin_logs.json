@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 23:56:35",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_DELETED",
+    "target": "HYS-ALL-1D-360M-88W8",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "4.9.2026, 23:56:31",
     "user": "Admin (Inhaber)",
     "action": "KEY_CREATED",
