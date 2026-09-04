@@ -7,5 +7,14 @@
     "text": "HEY",
     "time": "22:10 (04.09.)",
     "timestamp": 1788552647607
+  },
+  {
+    "id": "msg_1788556214390_bf8h",
+    "user": "Sergen",
+    "role": "Supporter",
+    "is_admin": false,
+    "text": "Hey",
+    "time": "23:10 (04.09.)",
+    "timestamp": 1788556214390
   }
 ]
