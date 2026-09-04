@@ -4,39 +4,39 @@
     "version": "2.0.9",
     "status": "UNDETECTED",
     "last_update": "04.09.2026",
-    "loadable": true,
-    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip"
+    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip",
+    "loadable": true
   },
   "apex": {
     "subscription": "AKTIV",
     "version": "---",
     "status": "TESTING",
     "last_update": "UNKNOWN",
-    "loadable": true,
-    "download_url": ""
+    "download_url": "",
+    "loadable": true
   },
   "tft_helper": {
     "subscription": "AKTIV",
     "version": "",
     "status": "MAINTENANCE",
     "last_update": "",
-    "loadable": false,
-    "download_url": ""
+    "download_url": "",
+    "loadable": true
   },
   "naraka": {
     "subscription": "AKTIV",
     "version": "---",
     "status": "TESTING",
     "last_update": "UNKNOWN",
-    "loadable": false,
-    "download_url": ""
+    "download_url": "",
+    "loadable": true
   },
   "coc": {
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "TESTING",
     "last_update": "04.09.2026",
-    "loadable": false,
-    "download_url": ""
+    "download_url": "",
+    "loadable": true
   }
 }
