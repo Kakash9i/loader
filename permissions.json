@@ -1,1 +1,9 @@
-{}
+{
+  "HYS-VAL-1Y-YELM-9JJN": {
+    "valorant": true,
+    "apex": false,
+    "tft_helper": false,
+    "naraka": false,
+    "coc": false
+  }
+}
