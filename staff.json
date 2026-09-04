@@ -4,7 +4,8 @@
     "password": "123123",
     "role": "Supporter",
     "permissions": {
-      "can_generate_keys": false,
+      "can_generate_keys": true,
+      "max_duration": "1",
       "can_edit_keys": false,
       "can_reset_hwid": false,
       "can_pause_keys": true,
