@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 00:19:35",
+    "user": "Sergen (Supporter)",
+    "action": "KEY_CREATED",
+    "target": "HYS-VAL-1D-HP16-FDXZ",
+    "details": "1x Key (VALORANT, 1 Tag (Trial)) generiert für Note: 'Sergen'"
+  },
+  {
     "time": "5.9.2026, 00:19:19",
     "user": "Sergen (Supporter)",
     "action": "KEY_DELETED",
