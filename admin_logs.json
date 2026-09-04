@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 01:52:28",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_CREATED",
+    "target": "HYS-ALL-1D-UQ04-M0R9",
+    "details": "1x Key (ALL CHEATS, 1 Tag (Trial)) generiert für Note: 'aa'"
+  },
+  {
     "time": "5.9.2026, 01:50:55",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
