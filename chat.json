@@ -7,5 +7,14 @@
     "text": "Hey",
     "time": "23:55 (04.09.)",
     "timestamp": 1788558959785
+  },
+  {
+    "id": "msg_1788560015270_elxg",
+    "user": "Admin",
+    "role": "Inhaber",
+    "is_admin": true,
+    "text": "hi",
+    "time": "00:13 (05.09.)",
+    "timestamp": 1788560015270
   }
 ]
