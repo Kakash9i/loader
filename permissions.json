@@ -1,8 +1,8 @@
 {
   "HYS-APE-30D-PPT3-015P": {
     "valorant": true,
-    "apex": false,
-    "tft_helper": false,
+    "apex": true,
+    "tft_helper": true,
     "naraka": false,
     "coc": false
   }
