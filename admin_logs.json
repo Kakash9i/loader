@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:45:04",
+    "user": "Sergen (Moderator)",
+    "action": "KEY_UNPAUSED",
+    "target": "HYS-APE-30D-PPT3-015P",
+    "details": "Key Status geändert auf Aktiv"
+  },
+  {
     "time": "4.9.2026, 21:44:43",
     "user": "Sergen (Moderator)",
     "action": "KEY_PAUSED",
