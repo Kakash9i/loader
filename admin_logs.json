@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "time": "4.9.2026, 22:01:55",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_DELETED",
+    "target": "HYS-APE-30D-PPT3-015P",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  }
+]
