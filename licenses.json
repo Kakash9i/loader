@@ -6,7 +6,7 @@
     "duration": "3",
     "duration_label": "3 Tage",
     "used": true,
-    "paused": true,
+    "paused": false,
     "used_by": "Sergen",
     "created_by": "Admin",
     "hwid": "0636375f-21cd-49b2-87cf-de76aec7a2ad",
