@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Sergen",
+    "password": "123123",
+    "role": "Moderator",
+    "permissions": {
+      "can_generate_keys": false,
+      "can_edit_keys": false,
+      "can_reset_hwid": true,
+      "can_pause_keys": true,
+      "can_delete_keys": false,
+      "can_manage_cheats": false,
+      "can_view_logs": false,
+      "can_manage_staff": false
+    }
+  }
+]
