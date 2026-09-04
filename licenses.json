@@ -5,13 +5,13 @@
     "product_name": "VALORANT",
     "duration": "365",
     "duration_label": "365 Tage (1 Jahr)",
-    "used": false,
+    "used": true,
     "paused": false,
     "used_by": "nigga",
-    "hwid": "",
+    "hwid": "0636375f-21cd-49b2-87cf-de76aec7a2ad",
     "created_at": "4.9.2026, 21:06:59",
-    "first_used_at": "",
-    "expires_at": "",
+    "first_used_at": "04.09.2026, 21:07:11",
+    "expires_at": "04.09.2027 21:07",
     "note": "nigga"
   },
   {
