@@ -7,5 +7,14 @@
     "text": "hey",
     "time": "00:16 (05.09.)",
     "timestamp": 1788560166140
+  },
+  {
+    "id": "msg_1788563990048_izho",
+    "user": "Admin",
+    "role": "Inhaber",
+    "is_admin": true,
+    "text": "hey",
+    "time": "01:19 (05.09.)",
+    "timestamp": 1788563990049
   }
 ]
