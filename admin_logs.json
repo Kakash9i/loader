@@ -1,37 +1,9 @@
 [
   {
-    "time": "4.9.2026, 21:17:31",
-    "user": "Sergen (Moderator)",
-    "action": "KEY_UNPAUSED",
-    "target": "HYS-ALL-LIFE-TWEA-QWRU",
-    "details": "Key Status geändert auf Aktiv"
-  },
-  {
-    "time": "4.9.2026, 21:17:29",
-    "user": "Sergen (Moderator)",
-    "action": "KEY_PAUSED",
-    "target": "HYS-ALL-LIFE-TWEA-QWRU",
-    "details": "Key Status geändert auf Pausiert"
-  },
-  {
-    "time": "4.9.2026, 21:16:51",
+    "time": "4.9.2026, 21:18:08",
     "user": "Sergen (Moderator)",
     "action": "LOGIN",
     "target": "-",
     "details": "Sergen (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 21:16:12",
-    "user": "Sergen (Moderator)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Sergen (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 21:15:46",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
   }
 ]
