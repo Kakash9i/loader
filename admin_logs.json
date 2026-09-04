@@ -1,34 +1,6 @@
 [
   {
-    "time": "4.9.2026, 21:54:23",
-    "user": "Admin (Inhaber)",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 21:54:10",
-    "user": "Admin (Inhaber)",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 21:52:37",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 21:52:25",
-    "user": "Sergen (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Sergen (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 21:52:19",
+    "time": "4.9.2026, 21:56:04",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
