@@ -2,7 +2,7 @@
   {
     "name": "Sergen",
     "password": "123123",
-    "role": "Moderator",
+    "role": "Supporter",
     "permissions": {
       "can_generate_keys": false,
       "can_edit_keys": false,
