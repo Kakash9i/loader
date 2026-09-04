@@ -1,34 +1,6 @@
 [
   {
-    "time": "4.9.2026, 22:14:24",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 22:14:16",
-    "user": "Sergen (Supporter)",
-    "action": "KEY_DELETED",
-    "target": "HYS-ALL-1D-9939-TWBW",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "4.9.2026, 22:13:56",
-    "user": "Sergen (Supporter)",
-    "action": "KEY_CREATED",
-    "target": "HYS-ALL-1D-9939-TWBW",
-    "details": "1x Key (ALL CHEATS, 1 Tag (Trial)) generiert für Note: '---'"
-  },
-  {
-    "time": "4.9.2026, 22:13:49",
-    "user": "Sergen (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Sergen (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 22:13:23",
+    "time": "4.9.2026, 22:15:34",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
