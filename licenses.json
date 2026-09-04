@@ -1,21 +1,5 @@
 [
   {
-    "key": "HYS-VAL-14D-XOTZ-IQVF",
-    "product": "valorant",
-    "product_name": "VALORANT",
-    "duration": "14",
-    "duration_label": "14 Tage",
-    "used": false,
-    "paused": false,
-    "used_by": "Sergen1",
-    "created_by": "Admin",
-    "hwid": "",
-    "created_at": "5.9.2026, 00:20:26",
-    "first_used_at": "",
-    "expires_at": "",
-    "note": "Sergen1"
-  },
-  {
     "key": "HYS-VAL-1D-HS9E-FOKL",
     "product": "valorant",
     "product_name": "VALORANT",
