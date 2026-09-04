@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 23:11:18",
+    "user": "Admin (Inhaber)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "Admin (Inhaber) hat sich eingeloggt"
+  },
+  {
     "time": "4.9.2026, 23:11:04",
     "user": "Sergen (Supporter)",
     "action": "KEY_EDITED",
