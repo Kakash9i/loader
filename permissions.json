@@ -3,7 +3,7 @@
     "valorant": true,
     "apex": true,
     "tft_helper": true,
-    "naraka": false,
-    "coc": false
+    "naraka": true,
+    "coc": true
   }
 }
