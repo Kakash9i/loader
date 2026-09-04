@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:43:09",
+    "user": "Admin (Inhaber)",
+    "action": "STAFF_EDITED",
+    "target": "Sergen",
+    "details": "Mitarbeiter 'Sergen' (Supporter) aktualisiert"
+  },
+  {
     "time": "4.9.2026, 21:42:06",
     "user": "Admin (Inhaber)",
     "action": "KEY_EDITED",
