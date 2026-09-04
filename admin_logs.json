@@ -1,20 +1,6 @@
 [
   {
-    "time": "4.9.2026, 22:21:52",
-    "user": "Admin (Inhaber)",
-    "action": "HWID_RESET",
-    "target": "HYS-VAL-1D-HS9E-FOKL",
-    "details": "HWID Bindung gelöscht (vorher: 0636375f-21cd-49b2-87cf-de76aec7a2ad)"
-  },
-  {
-    "time": "4.9.2026, 22:21:18",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-HS9E-FOKL",
-    "details": "Produkt: VALORANT, Dauer: Lifetime, Ablauf: 'LIFETIME', Status: active"
-  },
-  {
-    "time": "4.9.2026, 22:20:28",
+    "time": "4.9.2026, 22:22:09",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
