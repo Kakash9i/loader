@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 00:41:47",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_CREATED",
+    "target": "HYS-ALL-3D-FUQP-3BJS",
+    "details": "1x Key (ALL CHEATS, 3 Tage) generiert für Note: 'Sergen'"
+  },
+  {
     "time": "5.9.2026, 00:41:10",
     "user": "Admin (Inhaber)",
     "action": "KEY_DELETED",
