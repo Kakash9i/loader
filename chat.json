@@ -16,5 +16,14 @@
     "text": "Hey",
     "time": "23:10 (04.09.)",
     "timestamp": 1788556214390
+  },
+  {
+    "id": "msg_1788558187768_apda",
+    "user": "Admin",
+    "role": "Inhaber",
+    "is_admin": true,
+    "text": "kacke",
+    "time": "23:43 (04.09.)",
+    "timestamp": 1788558187768
   }
 ]
