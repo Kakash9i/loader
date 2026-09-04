@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:37:55",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_DELETED",
+    "target": "HYS-VAL-1Y-YELM-9JJN",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "4.9.2026, 21:37:25",
     "user": "Admin (Inhaber)",
     "action": "KEY_DELETED",
