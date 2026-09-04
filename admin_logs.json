@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:32:23",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_DELETED",
+    "target": "HYS-ALL-LIFE-AHC7-DFDT",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "4.9.2026, 21:28:08",
     "user": "Admin (Inhaber)",
     "action": "KEY_EDITED",
