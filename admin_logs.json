@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 01:32:24",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_PAUSED",
+    "target": "HYS-VAL-14D-XOTZ-IQVF",
+    "details": "Key Status geändert auf Pausiert"
+  },
+  {
     "time": "5.9.2026, 01:31:49",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
