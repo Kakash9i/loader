@@ -6,7 +6,7 @@
     "permissions": {
       "can_generate_keys": false,
       "can_edit_keys": false,
-      "can_reset_hwid": true,
+      "can_reset_hwid": false,
       "can_pause_keys": true,
       "can_delete_keys": false,
       "can_manage_cheats": false,
