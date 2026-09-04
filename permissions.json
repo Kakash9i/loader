@@ -1,4 +1,11 @@
 {
+  "HYS-VAL-1D-45CT-M3DH": {
+    "valorant": true,
+    "apex": false,
+    "tft_helper": false,
+    "naraka": false,
+    "coc": false
+  },
   "HYS-ALL-1D-360M-88W8": {
     "valorant": true,
     "apex": true,
