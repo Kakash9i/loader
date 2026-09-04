@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:38:42",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_DELETED",
+    "target": "HYS-VAL-30D-46C4-2GMS",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "4.9.2026, 21:38:19",
     "user": "Admin (Inhaber)",
     "action": "KEY_CREATED",
