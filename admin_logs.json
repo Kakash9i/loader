@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 00:19:14",
+    "user": "Sergen (Supporter)",
+    "action": "KEY_DELETED",
+    "target": "HYS-VAL-1D-GF6G-VJUC",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "5.9.2026, 00:18:53",
     "user": "Sergen (Supporter)",
     "action": "LOGIN",
