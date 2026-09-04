@@ -5,12 +5,12 @@
     "product_name": "ALL CHEATS (MASTER)",
     "duration": "30",
     "duration_label": "30 Tage (1 Monat)",
-    "used": false,
+    "used": true,
     "used_by": "Paco",
-    "hwid": "",
+    "hwid": "0636375f-21cd-49b2-87cf-de76aec7a2ad",
     "created_at": "4.9.2026, 20:02:48",
-    "first_used_at": "",
-    "expires_at": "",
+    "first_used_at": "04.09.2026, 20:06:58",
+    "expires_at": "04.10.2026 20:06",
     "note": "Paco"
   }
 ]
