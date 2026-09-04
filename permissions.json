@@ -1,7 +1,7 @@
 {
   "HYS-VAL-1D-HS9E-FOKL": {
     "valorant": true,
-    "apex": true,
+    "apex": false,
     "tft_helper": false,
     "naraka": false,
     "coc": false
