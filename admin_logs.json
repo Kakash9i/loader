@@ -1,48 +1,6 @@
 [
   {
-    "time": "4.9.2026, 23:57:34",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_DELETED",
-    "target": "HYS-VAL-30D-XO9G-7AJM",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "4.9.2026, 23:57:27",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_CREATED",
-    "target": "HYS-ALL-30D-CV39-70JY",
-    "details": "1x Key (ALL CHEATS, 30 Tage (1 Monat)) generiert für Note: 'nigg'"
-  },
-  {
-    "time": "4.9.2026, 23:57:26",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_CREATED",
-    "target": "HYS-VAL-30D-XO9G-7AJM",
-    "details": "1x Key (VALORANT, 30 Tage (1 Monat)) generiert für Note: 'nigg'"
-  },
-  {
-    "time": "4.9.2026, 23:57:20",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_DELETED",
-    "target": "HYS-ALL-30D-CV39-70JY",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "4.9.2026, 23:57:08",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_DELETED",
-    "target": "HYS-VAL-1D-45CT-M3DH",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "4.9.2026, 23:56:54",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_DELETED",
-    "target": "HYS-ALL-1D-360M-88W8",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "4.9.2026, 23:56:46",
+    "time": "4.9.2026, 23:57:38",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
