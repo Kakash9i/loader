@@ -1,30 +1,9 @@
 [
   {
-    "time": "5.9.2026, 01:52:34",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_DELETED",
-    "target": "HYS-ALL-1D-UQ04-M0R9",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "5.9.2026, 01:52:28",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_CREATED",
-    "target": "HYS-ALL-1D-UQ04-M0R9",
-    "details": "1x Key (ALL CHEATS, 1 Tag (Trial)) generiert für Note: 'aa'"
-  },
-  {
-    "time": "5.9.2026, 01:50:55",
+    "time": "5.9.2026, 01:54:13",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
     "details": "Admin (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "5.9.2026, 01:49:58",
-    "user": "Sergen (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Sergen (Supporter) hat sich eingeloggt"
   }
 ]
