@@ -5,13 +5,13 @@
     "product_name": "VALORANT",
     "duration": "30",
     "duration_label": "30 Tage (1 Monat)",
-    "used": false,
+    "used": true,
     "paused": false,
     "used_by": "nigga",
-    "hwid": "",
+    "hwid": "0636375f-21cd-49b2-87cf-de76aec7a2ad",
     "created_at": "4.9.2026, 21:23:15",
-    "first_used_at": "",
-    "expires_at": "",
+    "first_used_at": "04.09.2026, 21:24:04",
+    "expires_at": "04.10.2026 21:24",
     "note": "nigga"
   },
   {
