@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 00:20:29",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_CREATED",
+    "target": "HYS-VAL-14D-XOTZ-IQVF",
+    "details": "1x Key (VALORANT, 14 Tage) generiert für Note: 'Sergen1'"
+  },
+  {
     "time": "5.9.2026, 00:20:14",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
