@@ -1,4 +1,11 @@
 {
+  "HYS-ALL-LIFE-AHC7-DFDT": {
+    "valorant": true,
+    "apex": true,
+    "tft_helper": true,
+    "naraka": true,
+    "coc": true
+  },
   "HYS-VAL-1Y-U0P6-6PKO": {
     "valorant": true,
     "apex": true,
