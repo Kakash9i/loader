@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 23:53:57",
+    "user": "Admin (Inhaber)",
+    "action": "DELETE_ALL_USER_LOGS",
+    "target": "-",
+    "details": "Alle Benutzer-Logs unwiderruflich gelöscht"
+  },
+  {
     "time": "4.9.2026, 23:53:17",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
