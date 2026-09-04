@@ -12,7 +12,7 @@
       "edit_allow_product": true,
       "edit_allow_status": true,
       "edit_allow_note": true,
-      "edit_scope": "all",
+      "edit_scope": "own",
       "can_pause_keys": true,
       "max_pause_duration": "7",
       "can_reset_hwid": true,
