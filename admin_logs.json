@@ -1,5 +1,19 @@
 [
   {
+    "time": "4.9.2026, 23:51:32",
+    "user": "Admin (Inhaber)",
+    "action": "CHEAT_CONFIG",
+    "target": "cheats.json",
+    "details": "Cheat-Konfigurationen und Status aktualisiert"
+  },
+  {
+    "time": "4.9.2026, 23:51:27",
+    "user": "Admin (Inhaber)",
+    "action": "CHEAT_FILE_DELETED",
+    "target": "87o7epfp_repaired_protected.exe",
+    "details": "Cheat-Datei '87o7epfp_repaired_protected.exe' für apex restlos gelöscht"
+  },
+  {
     "time": "4.9.2026, 23:51:26",
     "user": "Admin (Inhaber)",
     "action": "CHEAT_CONFIG",
