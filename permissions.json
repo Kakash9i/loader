@@ -1,19 +1,12 @@
 {
-  "HYS-VAL-1D-HZ1K-NV9D": {
+  "HYS-VAL-1D-HP16-FDXZ": {
     "valorant": true,
-    "apex": true,
-    "tft_helper": true,
-    "naraka": true,
-    "coc": true
+    "apex": false,
+    "tft_helper": false,
+    "naraka": false,
+    "coc": false
   },
   "HYS-VAL-1D-HS9E-FOKL": {
-    "valorant": true,
-    "apex": true,
-    "tft_helper": true,
-    "naraka": true,
-    "coc": true
-  },
-  "HYS-VAL-1D-GF6G-VJUC": {
     "valorant": true,
     "apex": true,
     "tft_helper": true,
