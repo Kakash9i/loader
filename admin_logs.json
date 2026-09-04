@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:42:06",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-APE-30D-PPT3-015P",
+    "details": "Produkt: VALORANT, Dauer: 30 Tage (1 Monat), Ablauf: '04.10.2026 21:40', Status: active"
+  },
+  {
     "time": "4.9.2026, 21:41:58",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
