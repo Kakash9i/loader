@@ -1,5 +1,12 @@
 [
   {
+    "time": "4.9.2026, 21:38:49",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_CREATED",
+    "target": "HYS-APE-30D-PPT3-015P",
+    "details": "1x Key (AI HYSCHOOL, 30 Tage (1 Monat)) generiert für Note: 'nigga'"
+  },
+  {
     "time": "4.9.2026, 21:38:42",
     "user": "Admin (Inhaber)",
     "action": "KEY_DELETED",
