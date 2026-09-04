@@ -1,27 +1,6 @@
 [
   {
-    "time": "4.9.2026, 23:47:31",
-    "user": "Admin (Inhaber)",
-    "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Supporter) aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 23:46:45",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-1D-GF6G-VJUC",
-    "details": "Produkt: ALL CHEATS, Dauer: 3 Tage, Ablauf: '07.09.2026 21:59', Status: active"
-  },
-  {
-    "time": "4.9.2026, 23:46:36",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 23:46:31",
+    "time": "4.9.2026, 23:48:12",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
