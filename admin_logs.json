@@ -1,58 +1,9 @@
 [
   {
-    "time": "4.9.2026, 21:45:04",
-    "user": "Sergen (Moderator)",
-    "action": "KEY_UNPAUSED",
-    "target": "HYS-APE-30D-PPT3-015P",
-    "details": "Key Status geändert auf Aktiv"
-  },
-  {
-    "time": "4.9.2026, 21:44:43",
-    "user": "Sergen (Moderator)",
-    "action": "KEY_PAUSED",
-    "target": "HYS-APE-30D-PPT3-015P",
-    "details": "Key Status geändert auf Pausiert"
-  },
-  {
-    "time": "4.9.2026, 21:44:27",
+    "time": "4.9.2026, 21:45:58",
     "user": "Sergen (Moderator)",
     "action": "LOGIN",
     "target": "-",
     "details": "Sergen (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "4.9.2026, 21:44:16",
-    "user": "Admin (Inhaber)",
-    "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Supporter) aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 21:43:49",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-APE-30D-PPT3-015P",
-    "details": "Produkt: VALORANT, Dauer: Lifetime, Ablauf: 'LIFETIME', Status: active"
-  },
-  {
-    "time": "4.9.2026, 21:43:09",
-    "user": "Admin (Inhaber)",
-    "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Supporter) aktualisiert"
-  },
-  {
-    "time": "4.9.2026, 21:42:06",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-APE-30D-PPT3-015P",
-    "details": "Produkt: VALORANT, Dauer: 30 Tage (1 Monat), Ablauf: '04.10.2026 21:40', Status: active"
-  },
-  {
-    "time": "4.9.2026, 21:41:58",
-    "user": "Admin (Inhaber)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
   }
 ]
