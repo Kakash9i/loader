@@ -1,5 +1,14 @@
 [
   {
+    "id": "audit_1788581419977",
+    "timestamp": "5.9.2026 06:10:19",
+    "admin": "Admin",
+    "role": "Inhaber",
+    "action": "LOGIN",
+    "target": "Admin Panel",
+    "details": "Erfolgreich angemeldet"
+  },
+  {
     "id": "audit_1788581278181",
     "timestamp": "5.9.2026 06:07:58",
     "admin": "Admin",
