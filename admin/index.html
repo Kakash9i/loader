@@ -6908,7 +6908,7 @@ function renderActiveAdminTicket() {
   } else if(t.status === 'claimed') {
     actHtml += `<button onclick="closeSupportTicket('${t.id}')" style="background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.4);color:#f43f5e;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">&#128274; SCHLIESSEN</button>`;
   }
-  actHtml += `<button onclick="deleteSupportTicket('${t.id}')" style="background:#141724;border:1px solid #28344e;color:#64748b;padding:6px 10px;border-radius:6px;font-size:11px;cursor:pointer;">&#128465;</button>`;
+  // Delete button removed from header bar as requested
   if(actionsEl) actionsEl.innerHTML = actHtml;
 
   // Render Messages with modern speech bubble design
@@ -7043,19 +7043,25 @@ async function closeSupportTicket(ticketId) {
   showToast('Ticket geschlossen (bleibt 24h im Team-Archiv)!', 'ok');
 }
 
+function canDeleteTickets() {
+  const role = ((CURRENT_USER && CURRENT_USER.role) || '').toLowerCase();
+  const name = ((CURRENT_USER && CURRENT_USER.name) || '').toLowerCase();
+  return (CURRENT_USER && CURRENT_USER.is_admin) || name === 'admin' || name === 'kovak' || role === 'inhaber' || role === 'admin' || role === 'co-admin' || role === 'co admin' || role === 'moderator' || role === 'mod';
+}
+
 async function deleteSupportTicket(ticketId) {
-  if(!CURRENT_USER.is_admin) {
-    alert('Nur der Inhaber darf Tickets löschen!');
+  if(!canDeleteTickets()) {
+    alert('Zugriff verweigert: Nur Admin, Co-Admin und Moderatoren dürfen Tickets löschen!');
     return;
   }
-  if(!confirm('Ticket wirklich unwiderruflich löschen?')) return;
+  if(!confirm('Möchtest du dieses Ticket wirklich unwiderruflich löschen?')) return;
 
   ALL_SUPPORT_TICKETS = ALL_SUPPORT_TICKETS.filter(x => x.id !== ticketId);
   ACTIVE_ADMIN_TICKET_ID = null;
   renderActiveAdminTicket();
   renderAdminTicketsList();
   await saveTicketsToGitHub(`Ticket gelöscht von ${CURRENT_USER.name}`);
-  showToast('Ticket gelöscht!', 'ok');
+  showToast('Ticket erfolgreich gelöscht!', 'ok');
 }
 
 async function sendTicketMessageAdmin() {
