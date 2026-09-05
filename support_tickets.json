@@ -214,10 +214,10 @@
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
     "topic": "HWID Reset",
     "description": "asfsaf",
-    "status": "closed",
+    "status": "in_progress",
     "assignedTo": "ADMIN",
     "createdAt": "2026-09-05T20:51:46.731Z",
-    "closedAt": "2026-09-05T20:58:10.333Z",
+    "closedAt": null,
     "messages": [
       {
         "sender": "marc",
@@ -288,6 +288,13 @@
         "text": "[Info: Ticket wurde geschlossen und wird nach 24h gelöscht]",
         "time": "22:58",
         "timestamp": 1788641890334
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "[Info: Ticket wurde von ADMIN wiedereröffnet]",
+        "time": "23:10",
+        "timestamp": 1788642643813
       }
     ]
   }
