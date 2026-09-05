@@ -30,6 +30,13 @@
         "text": "[Info: ADMIN hat das Support Ticket übernommen]",
         "time": "23:13",
         "timestamp": 1788642802340
+      },
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "hey",
+        "time": "23:13",
+        "timestamp": 1788642810748
       }
     ]
   }
