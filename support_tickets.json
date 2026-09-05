@@ -5,10 +5,10 @@
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
     "topic": "Loader & Crash",
     "description": "safa",
-    "status": "in_progress",
+    "status": "closed",
     "assignedTo": "Admin",
     "createdAt": "2026-09-05T09:10:35.369Z",
-    "closedAt": null,
+    "closedAt": "2026-09-05T09:11:41.765Z",
     "messages": [
       {
         "sender": "marc",
@@ -58,6 +58,13 @@
         "text": "Dein Anliegen wurde erfolgreich gelöst. Dieses Ticket wird nun geschlossen und für 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!",
         "time": "11:11",
         "timestamp": 1788599491669
+      },
+      {
+        "sender": "Admin",
+        "role": "Inhaber",
+        "text": "[Info: Ticket wurde geschlossen und wird nach 24h gelöscht]",
+        "time": "11:11",
+        "timestamp": 1788599501766
       }
     ]
   },
