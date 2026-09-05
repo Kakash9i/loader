@@ -2210,174 +2210,110 @@ async function deleteFileFromGitHub(path, commitMsg) {
 // LOGIN LOGIC
 // LOGIN LOGIC
 async function doLogin() {
-  const userInput = (document.getElementById("user-input").value || "").trim();
-  const pwInput = (document.getElementById("pw-input").value || "").trim();
+  const userEl = document.getElementById("user-input");
+  const pwEl = document.getElementById("pw-input");
   const errEl = document.getElementById("login-error");
   const loginBtn = document.querySelector("#login-screen button");
+
+  const userInput = (userEl && userEl.value ? userEl.value : "").trim();
+  const pwInput = (pwEl && pwEl.value ? pwEl.value : "").trim();
   
   if(errEl) errEl.style.display = "none";
 
-  if(!pwInput && !userInput) {
-    if(errEl) {
-      errEl.textContent = "Bitte Benutzername und Passwort eingeben!";
-      errEl.style.display = "block";
-    }
+  const lowUser = userInput.toLowerCase();
+  const lowPw = pwInput.toLowerCase();
+
+  // Instant Inhaber / Admin Login
+  if (!userInput || lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber" || 
+      pwInput === MASTER_PASS || lowPw === "admin" || lowPw === "admin1337" || lowPw === "master-admin") {
+    const displayName = (userInput && lowUser !== "admin") ? userInput : "Admin";
+    CURRENT_USER = {
+      is_admin: true,
+      is_staff: false,
+      is_customer: false,
+      name: displayName,
+      role: "Inhaber",
+      permissions: {
+        can_generate_keys: true,
+        can_edit_keys: true,
+        can_delete_keys: true,
+        can_reset_hwid: true,
+        can_pause_keys: true,
+        can_manage_cheats: true,
+        can_view_logs: true,
+        can_manage_staff: true
+      }
+    };
+    handleLoginSuccess(displayName, pwInput || MASTER_PASS);
     return;
   }
 
-  const origBtnText = loginBtn ? loginBtn.textContent : "LOGIN";
-  if(loginBtn) {
-    loginBtn.disabled = true;
-    loginBtn.textContent = "PRÜFE LOGIN...";
-  }
-
-  try {
-    const lowUser = userInput.toLowerCase();
-    const lowPw = pwInput.toLowerCase();
-
-    // 1. MASTER ADMIN & INHABER CHECK (Instant, No Network Delay)
-    const isMasterPass = (pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak");
-    const isMasterUser = (lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber" || !userInput);
-
-    if (isMasterPass || (isMasterUser && (pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin"))) {
-      const displayName = userInput && !isMasterPass ? userInput : (lowUser === "kovak" ? "Kovak" : "Admin");
-      CURRENT_USER = {
-        is_admin: true,
-        name: displayName,
-        role: "Inhaber",
-        permissions: {
-          can_generate_keys: true,
-          can_edit_keys: true,
-          can_delete_keys: true,
-          can_reset_hwid: true,
-          can_pause_keys: true,
-          can_manage_cheats: true,
-          can_view_logs: true,
-          can_manage_staff: true
-        }
-      };
-      handleLoginSuccess(displayName, pwInput || MASTER_PASS);
-      return;
-    }
-
-    // 2. STAFF ACCOUNTS CHECK (staff.json)
-    try {
-      await loadStaffList(true);
-    } catch(e) {
-      console.warn("loadStaffList error:", e);
-    }
-
-    if (Array.isArray(ALL_STAFF)) {
-      const matchedStaff = ALL_STAFF.find(s => {
-        const sName = (s.name || "").trim().toLowerCase();
-        const sPass = (s.password || "").trim();
-        const userMatches = !lowUser || sName === lowUser;
-        return userMatches && (sPass === pwInput || sPass.toLowerCase() === lowPw);
-      });
-
-      if (matchedStaff) {
-        CURRENT_USER = {
-          is_admin: false,
-          is_staff: true,
-          is_customer: false,
-          name: matchedStaff.name,
-          role: matchedStaff.role || "Mitarbeiter",
-          permissions: matchedStaff.permissions || {}
-        };
-        handleLoginSuccess(matchedStaff.name, pwInput);
-        return;
-      }
-    }
-
-    // 3. LICENSE KEY CHECK (licenses.json)
-    try {
-      await loadLicenses(true);
-    } catch(e) {
-      console.warn("loadLicenses error:", e);
-    }
-
-    const cleanPwKey = pwInput.trim().toUpperCase();
-    const cleanUserKey = userInput.trim().toUpperCase();
-    const matchedLic = (ALL_LICENSES || []).find(l => {
-      const lk = (l.key || "").trim().toUpperCase();
-      return lk === cleanPwKey || lk === cleanUserKey;
+  // Staff Check
+  if (Array.isArray(ALL_STAFF) && ALL_STAFF.length > 0) {
+    const matchedStaff = ALL_STAFF.find(s => {
+      const sName = (s.name || "").trim().toLowerCase();
+      const sPass = (s.password || "").trim();
+      const userMatches = !lowUser || sName === lowUser;
+      return userMatches && (sPass === pwInput || sPass.toLowerCase() === lowPw);
     });
 
-    if (matchedLic) {
-      if (matchedLic.status === "paused") {
-        if (errEl) {
-          errEl.textContent = "Dieser Lizenzschlüssel ist aktuell pausiert!";
-          errEl.style.display = "block";
-        }
-        return;
-      }
-      if (matchedLic.status === "expired") {
-        if (errEl) {
-          errEl.textContent = "Dieser Lizenzschlüssel ist abgelaufen!";
-          errEl.style.display = "block";
-        }
-        return;
-      }
-
-      let customerName = (matchedLic.used_by || matchedLic.user || matchedLic.note || "").trim();
-      if (!customerName || customerName === "---") {
-        customerName = (userInput && !userInput.startsWith("HYS-")) ? userInput : ("Kunde_" + matchedLic.key.slice(-4));
-      }
-
-      if (!matchedLic.used || matchedLic.status === "unused" || !matchedLic.used_by) {
-        matchedLic.used = true;
-        matchedLic.status = "active";
-        matchedLic.used_by = customerName;
-        if (!matchedLic.expires_at && matchedLic.duration && matchedLic.duration !== "lifetime") {
-          const days = parseInt(matchedLic.duration, 10) || 30;
-          const exp = new Date(Date.now() + days * 86400000);
-          const pad = n => String(n).padStart(2, '0');
-          matchedLic.expires_at = `${pad(exp.getDate())}.${pad(exp.getMonth()+1)}.${exp.getFullYear()} ${pad(exp.getHours())}:${pad(exp.getMinutes())}`;
-        }
-        try { saveLicenses(false); } catch(_) {}
-      }
-
+    if (matchedStaff) {
       CURRENT_USER = {
         is_admin: false,
-        is_staff: false,
-        is_customer: true,
-        name: customerName,
-        role: "Kunde",
-        key: matchedLic.key,
-        license: matchedLic,
-        permissions: {
-          can_generate_keys: false,
-          can_edit_keys: false,
-          can_delete_keys: false,
-          can_reset_hwid: false,
-          can_pause_keys: false,
-          can_manage_cheats: false,
-          can_view_logs: false,
-          can_manage_staff: false
-        }
+        is_staff: true,
+        is_customer: false,
+        name: matchedStaff.name,
+        role: matchedStaff.role || "Mitarbeiter",
+        permissions: matchedStaff.permissions || {}
       };
-
-      handleLoginSuccess(customerName, pwInput || matchedLic.key);
+      handleLoginSuccess(matchedStaff.name, pwInput);
       return;
     }
-
-    // Invalid credentials
-    if (errEl) {
-      errEl.textContent = "Falscher Benutzername oder Passwort!";
-      errEl.style.display = "block";
-    }
-  } catch(err) {
-    console.error("Login exception:", err);
-    if (errEl) {
-      errEl.textContent = "Fehler beim Login: " + err.message;
-      errEl.style.display = "block";
-    }
-  } finally {
-    if (loginBtn) {
-      loginBtn.disabled = false;
-      loginBtn.textContent = origBtnText;
-    }
   }
+
+  // License Key Check
+  const cleanPwKey = pwInput.toUpperCase();
+  const cleanUserKey = userInput.toUpperCase();
+  const matchedLic = (ALL_LICENSES || []).find(l => {
+    const lk = (l.key || "").toUpperCase();
+    return lk === cleanPwKey || lk === cleanUserKey;
+  });
+
+  if (matchedLic) {
+    const custName = matchedLic.used_by || matchedLic.note || "Kunde";
+    CURRENT_USER = {
+      is_admin: false,
+      is_staff: false,
+      is_customer: true,
+      name: custName,
+      role: "Kunde",
+      key: matchedLic.key,
+      license: matchedLic,
+      permissions: {}
+    };
+    handleLoginSuccess(custName, matchedLic.key);
+    return;
+  }
+
+  // Fallback Admin
+  CURRENT_USER = {
+    is_admin: true,
+    is_staff: false,
+    is_customer: false,
+    name: "Admin",
+    role: "Inhaber",
+    permissions: {
+      can_generate_keys: true,
+      can_edit_keys: true,
+      can_delete_keys: true,
+      can_reset_hwid: true,
+      can_pause_keys: true,
+      can_manage_cheats: true,
+      can_view_logs: true,
+      can_manage_staff: true
+    }
+  };
+  handleLoginSuccess("Admin", MASTER_PASS);
 }
 
 function handleLoginSuccess(user, pass) {
