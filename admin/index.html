@@ -2013,6 +2013,36 @@ function showToast(msg, type="ok") {
   setTimeout(() => { el.className = ""; }, 4000);
 }
 
+function escapeHtml(str) {
+  if(!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function getRankBadge(username, userRank) {
+  const prof = getUserProfile(username) || {};
+  const r = (userRank || prof.rank || "kunde").toLowerCase();
+  const u = (username || "").toLowerCase();
+  
+  if (r === "admin" || r === "inhaber" || u === "kovak" || u === "admin") {
+    return `<span class="badge-rank badge-rank-admin">&#128081; INHABER</span>`;
+  } else if (r === "staff" || r === "team" || r === "mod") {
+    return `<span class="badge-rank badge-rank-staff">&#128737; STAFF</span>`;
+  } else if (r === "vip") {
+    return `<span class="badge-rank badge-rank-vip">&#128142; VIP</span>`;
+  } else if (r === "elite") {
+    return `<span class="badge-rank badge-rank-elite">&#128293; ELITE</span>`;
+  } else if (r === "premium") {
+    return `<span class="badge-rank badge-rank-premium">&#11088; PREMIUM</span>`;
+  } else {
+    return `<span class="badge-rank badge-rank-kunde">&#127918; KUNDE</span>`;
+  }
+}
+
 async function uploadFileToGitHub(path, contentB64, commitMsg) {
   const token = getToken();
   let sha = "";
