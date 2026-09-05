@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -4325,23 +4325,64 @@ function openEditLicModal(key) {
 
   document.getElementById("edit-lic-key-display").textContent = key;
   
-  // 1. CHEAT PRODUCT PERMISSION
+  // 1. CHEAT PRODUCT PERMISSION & ROBUST AUTO-SELECTION
   const prodSelect = document.getElementById("edit-lic-product");
   if(prodSelect) {
-    prodSelect.value = lic.product || "ALL";
+    let pVal = lic.product || "";
+    if(!pVal || pVal === "ALL" || (lic.key && lic.key.startsWith("HYS-ALL-")) || (lic.product_name && lic.product_name.includes("ALL")) || (lic.product_name && lic.product_name.includes("+"))) {
+      pVal = "ALL";
+    } else {
+      const lower = pVal.toLowerCase();
+      if(lower.includes("val")) pVal = "valorant";
+      else if(lower.includes("apex") || lower.includes("ai")) pVal = "apex";
+      else if(lower.includes("tft")) pVal = "tft_helper";
+      else if(lower.includes("naraka")) pVal = "naraka";
+      else if(lower.includes("coc") || lower.includes("clash")) pVal = "coc";
+    }
+    prodSelect.value = pVal;
     const canEditProd = isAdmin || perms.edit_allow_product;
     prodSelect.disabled = !canEditProd;
     prodSelect.title = canEditProd ? "" : "Keine Berechtigung zum Ändern des Cheat-Produkts.";
   }
 
-  // 2. DURATION PERMISSION & MAX DURATION FILTER
+  // 2. DURATION PERMISSION & ROBUST SELECTION (NEVER BLANK)
   const durSelect = document.getElementById("edit-lic-duration");
   const expInput = document.getElementById("edit-lic-expires");
   const pillBtns = document.querySelectorAll(".edit-lic-modal-box .quick-pill-btn");
   const canEditDur = isAdmin || perms.edit_allow_duration !== false;
 
   if(durSelect) {
-    durSelect.value = lic.duration || "30";
+    // Reset standard options
+    durSelect.innerHTML = `
+      <option value="1">1 Tag (Trial)</option>
+      <option value="3">3 Tage</option>
+      <option value="7">7 Tage (Woche)</option>
+      <option value="14">14 Tage</option>
+      <option value="30">30 Tage (1 Monat)</option>
+      <option value="90">90 Tage (3 Monate)</option>
+      <option value="365">365 Tage (1 Jahr)</option>
+      <option value="lifetime">Lifetime (Unbegrenzt)</option>
+    `;
+
+    let dVal = String(lic.duration || "").toLowerCase();
+    if(lic.expires_at && lic.expires_at.toUpperCase() === "LIFETIME") {
+      dVal = "lifetime";
+    } else if(!dVal || dVal === "undefined") {
+      dVal = "30";
+    }
+
+    // If key has custom days (like 46, 20, etc.), add dynamic option so it's never empty
+    if(dVal !== "lifetime") {
+      const numDays = parseInt(dVal, 10);
+      if(!isNaN(numDays) && ![1, 3, 7, 14, 30, 90, 365].includes(numDays)) {
+        const opt = document.createElement("option");
+        opt.value = String(numDays);
+        opt.textContent = `${numDays} Tage (Aktiv)`;
+        durSelect.appendChild(opt);
+      }
+    }
+
+    durSelect.value = dVal;
     durSelect.disabled = !canEditDur;
 
     // Filter duration options based on edit_max_duration
