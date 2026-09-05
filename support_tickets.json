@@ -1,5 +1,25 @@
 [
   {
+    "id": "TICK-MTOXCBHS",
+    "customerName": "marc",
+    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
+    "topic": "HWID Reset",
+    "description": "cxc v",
+    "status": "open",
+    "assignedTo": null,
+    "createdAt": "2026-09-05T21:58:08.176Z",
+    "closedAt": null,
+    "messages": [
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "[Ticket Erstellt: HWID Reset]\ncxc v",
+        "time": "23:58",
+        "timestamp": 1788645488176
+      }
+    ]
+  },
+  {
     "id": "TICK-MTOWSAI6",
     "customerName": "marc",
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
