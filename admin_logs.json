@@ -1,5 +1,40 @@
 [
   {
+    "time": "5.9.2026, 02:15:27",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_DELETED",
+    "target": "HYS-VAL-14D-ULTA-22D1",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
+    "time": "5.9.2026, 02:14:45",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-14D-ULTA-22D1",
+    "details": "Produkt: VALORANT, Dauer: 14 Tage, Ablauf: '19.09.2026 02:08', Status: active"
+  },
+  {
+    "time": "5.9.2026, 02:14:18",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-14D-ULTA-22D1",
+    "details": "Produkt: VALORANT, Dauer: 30 Tage (1 Monat), Ablauf: '05.10.2026 02:08', Status: active"
+  },
+  {
+    "time": "5.9.2026, 02:14:11",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-14D-ULTA-22D1",
+    "details": "Produkt: VALORANT, Dauer: 309 Tage, Ablauf: '11.07.2027 02:13', Status: active"
+  },
+  {
+    "time": "5.9.2026, 02:13:20",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-14D-ULTA-22D1",
+    "details": "Produkt: VALORANT, Dauer: 30 Tage (1 Monat), Ablauf: '05.10.2026 02:13', Status: active"
+  },
+  {
     "time": "5.9.2026, 02:13:14",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
