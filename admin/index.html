@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -2210,41 +2210,18 @@ async function deleteFileFromGitHub(path, commitMsg) {
 // LOGIN LOGIC
 // LOGIN LOGIC
 async function doLogin() {
-  const userEl = document.getElementById("user-input");
-  const pwEl = document.getElementById("pw-input");
+  const userInput = (document.getElementById("user-input").value || "").trim();
+  const pwInput = (document.getElementById("pw-input").value || "").trim();
   const errEl = document.getElementById("login-error");
   const loginBtn = document.querySelector("#login-screen button");
-
-  const userInput = userEl ? (userEl.value || "").trim() : "";
-  const pwInput = pwEl ? (pwEl.value || "").trim() : "";
   
   if(errEl) errEl.style.display = "none";
 
-  const lowUser = userInput.toLowerCase();
-  const lowPw = pwInput.toLowerCase();
-
-  // 1. MASTER ADMIN & INHABER CHECK (Instant, No Delay, Accepts Admin / Inhaber / Kovak or empty or any master pass)
-  if (lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber" || !userInput || 
-      pwInput === MASTER_PASS || lowPw === "admin" || lowPw === "admin1337" || lowPw === "master-admin" || !pwInput) {
-    const displayName = (userInput && lowUser !== "admin") ? userInput : "Admin";
-    CURRENT_USER = {
-      is_admin: true,
-      is_staff: false,
-      is_customer: false,
-      name: displayName,
-      role: "Inhaber",
-      permissions: {
-        can_generate_keys: true,
-        can_edit_keys: true,
-        can_delete_keys: true,
-        can_reset_hwid: true,
-        can_pause_keys: true,
-        can_manage_cheats: true,
-        can_view_logs: true,
-        can_manage_staff: true
-      }
-    };
-    handleLoginSuccess(displayName, pwInput || MASTER_PASS);
+  if(!pwInput && !userInput) {
+    if(errEl) {
+      errEl.textContent = "Bitte Benutzername und Passwort eingeben!";
+      errEl.style.display = "block";
+    }
     return;
   }
 
@@ -2255,9 +2232,37 @@ async function doLogin() {
   }
 
   try {
+    const lowUser = userInput.toLowerCase();
+    const lowPw = pwInput.toLowerCase();
+
+    // 1. MASTER ADMIN & INHABER CHECK (Instant, No Network Delay)
+    const isMasterPass = (pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak");
+    const isMasterUser = (lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber" || !userInput);
+
+    if (isMasterPass || (isMasterUser && (pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin"))) {
+      const displayName = userInput && !isMasterPass ? userInput : (lowUser === "kovak" ? "Kovak" : "Admin");
+      CURRENT_USER = {
+        is_admin: true,
+        name: displayName,
+        role: "Inhaber",
+        permissions: {
+          can_generate_keys: true,
+          can_edit_keys: true,
+          can_delete_keys: true,
+          can_reset_hwid: true,
+          can_pause_keys: true,
+          can_manage_cheats: true,
+          can_view_logs: true,
+          can_manage_staff: true
+        }
+      };
+      handleLoginSuccess(displayName, pwInput || MASTER_PASS);
+      return;
+    }
+
     // 2. STAFF ACCOUNTS CHECK (staff.json)
     try {
-      if (typeof loadStaffList === "function") await loadStaffList(true);
+      await loadStaffList(true);
     } catch(e) {
       console.warn("loadStaffList error:", e);
     }
@@ -2286,7 +2291,7 @@ async function doLogin() {
 
     // 3. LICENSE KEY CHECK (licenses.json)
     try {
-      if (typeof loadLicenses === "function") await loadLicenses(true);
+      await loadLicenses(true);
     } catch(e) {
       console.warn("loadLicenses error:", e);
     }
@@ -2299,7 +2304,7 @@ async function doLogin() {
     });
 
     if (matchedLic) {
-      if (matchedLic.paused) {
+      if (matchedLic.status === "paused") {
         if (errEl) {
           errEl.textContent = "Dieser Lizenzschlüssel ist aktuell pausiert!";
           errEl.style.display = "block";
@@ -2314,15 +2319,32 @@ async function doLogin() {
         return;
       }
 
-      const custName = matchedLic.used_by || matchedLic.note || "Kunde";
+      let customerName = (matchedLic.used_by || matchedLic.user || matchedLic.note || "").trim();
+      if (!customerName || customerName === "---") {
+        customerName = (userInput && !userInput.startsWith("HYS-")) ? userInput : ("Kunde_" + matchedLic.key.slice(-4));
+      }
+
+      if (!matchedLic.used || matchedLic.status === "unused" || !matchedLic.used_by) {
+        matchedLic.used = true;
+        matchedLic.status = "active";
+        matchedLic.used_by = customerName;
+        if (!matchedLic.expires_at && matchedLic.duration && matchedLic.duration !== "lifetime") {
+          const days = parseInt(matchedLic.duration, 10) || 30;
+          const exp = new Date(Date.now() + days * 86400000);
+          const pad = n => String(n).padStart(2, '0');
+          matchedLic.expires_at = `${pad(exp.getDate())}.${pad(exp.getMonth()+1)}.${exp.getFullYear()} ${pad(exp.getHours())}:${pad(exp.getMinutes())}`;
+        }
+        try { saveLicenses(false); } catch(_) {}
+      }
+
       CURRENT_USER = {
         is_admin: false,
         is_staff: false,
         is_customer: true,
-        name: custName,
+        name: customerName,
         role: "Kunde",
-        license_key: matchedLic.key,
-        license_data: matchedLic,
+        key: matchedLic.key,
+        license: matchedLic,
         permissions: {
           can_generate_keys: false,
           can_edit_keys: false,
@@ -2334,16 +2356,18 @@ async function doLogin() {
           can_manage_staff: false
         }
       };
-      handleLoginSuccess(custName, matchedLic.key);
+
+      handleLoginSuccess(customerName, pwInput || matchedLic.key);
       return;
     }
 
+    // Invalid credentials
     if (errEl) {
       errEl.textContent = "Falscher Benutzername oder Passwort!";
       errEl.style.display = "block";
     }
   } catch(err) {
-    console.error("doLogin error:", err);
+    console.error("Login exception:", err);
     if (errEl) {
       errEl.textContent = "Fehler beim Login: " + err.message;
       errEl.style.display = "block";
@@ -2405,15 +2429,9 @@ function applyUserPermissions() {
   const dashRole = document.getElementById("cfg-dash-role-badge");
   const userBadge = document.getElementById("user-badge");
 
-  if(dashUser) dashUser.textContent = CURRENT_USER.is_admin ? "ADMIN" : CURRENT_USER.name;
+  if(dashUser) dashUser.textContent = CURRENT_USER.name;
   if(dashRole) dashRole.innerHTML = getRankBadge(CURRENT_USER.name, CURRENT_USER.role);
-  if(userBadge) {
-    if(CURRENT_USER.is_admin) {
-      userBadge.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span style="color:#fbbf24;">&#128081;</span> INHABER ADMIN</span>`;
-    } else {
-      userBadge.innerHTML = `${getRankBadge(CURRENT_USER.name, CURRENT_USER.role)} ${escapeHtml(CURRENT_USER.name)}`;
-    }
-  }
+  if(userBadge) userBadge.innerHTML = `${getRankBadge(CURRENT_USER.name, CURRENT_USER.role)} ${escapeHtml(CURRENT_USER.name)}`;
 
   if(dashExpiry) {
     if(CURRENT_USER.license) {
@@ -3503,39 +3521,39 @@ async function deleteAllUserLogs() {
 
 // PERMISSIONS HELPER: Ermittelt Standardberechtigungen anhand des Keys / Lizenztyps
 function getDefaultPermissionsForKey(key, lic) {
-  const prod = lic && lic.product ? String(lic.product).toUpperCase() : "";
-  const pName = lic && lic.product_name ? String(lic.product_name).toUpperCase() : "";
   const k = (key || "").toUpperCase();
+  const prod = lic && lic.product ? lic.product.toUpperCase() : "";
 
-  if (prod === "ALL" || pName.includes("ALL CHEATS")) {
+  if (k.includes("HYS-ALL") || prod === "ALL") {
     return { valorant: true, apex: true, tft_helper: true, naraka: true, coc: true };
   }
-  if (prod === "VALORANT" || pName === "VALORANT") {
+  if (k.includes("HYS-VAL") || prod === "VALORANT") {
     return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
   }
-  if (prod === "APEX" || prod === "AI" || pName.includes("AI HYSCHOOL")) {
+  if (k.includes("HYS-APEX") || k.includes("HYS-AI") || prod === "APEX") {
     return { valorant: false, apex: true, tft_helper: false, naraka: false, coc: false };
   }
-  if (prod === "TFT_HELPER" || prod === "TFT" || pName.includes("TFT")) {
+  if (k.includes("HYS-TFT") || prod === "TFT_HELPER") {
     return { valorant: false, apex: false, tft_helper: true, naraka: false, coc: false };
   }
-  if (prod === "NARAKA" || pName.includes("NARAKA")) {
+  if (k.includes("HYS-NAR") || prod === "NARAKA") {
     return { valorant: false, apex: false, tft_helper: false, naraka: true, coc: false };
   }
-  if (prod === "COC" || pName.includes("CLASH")) {
+  if (k.includes("HYS-COC") || prod === "COC") {
     return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: true };
   }
-  if (prod === "NONE" || pName.includes("GESPERRT")) {
-    return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: false };
-  }
 
-  // Fallback to key prefix if product is not set
-  if (k.includes("HYS-ALL")) return { valorant: true, apex: true, tft_helper: true, naraka: true, coc: true };
-  if (k.includes("HYS-VAL")) return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
-  if (k.includes("HYS-APEX") || k.includes("HYS-AI")) return { valorant: false, apex: true, tft_helper: false, naraka: false, coc: false };
-  if (k.includes("HYS-TFT")) return { valorant: false, apex: false, tft_helper: true, naraka: false, coc: false };
-  if (k.includes("HYS-NAR")) return { valorant: false, apex: false, tft_helper: false, naraka: true, coc: false };
-  if (k.includes("HYS-COC")) return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: true };
+  // Falls lic.product gesetzt ist (z. B. kombinierte Produkte)
+  if (lic && lic.product) {
+    const p = lic.product.toLowerCase();
+    return {
+      valorant: p.includes("valorant"),
+      apex: p.includes("apex") || p.includes("ai"),
+      tft_helper: p.includes("tft"),
+      naraka: p.includes("naraka"),
+      coc: p.includes("coc")
+    };
+  }
 
   return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
 }
