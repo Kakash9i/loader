@@ -62,7 +62,7 @@
   #login-error { color: #f43f5e; font-size: 12px; margin-top: 12px; display: none; font-weight: 700; }
 
   /* MAIN PANEL */
-  #main-panel { display: none; padding: 24px 36px; max-width: 1220px; width: 100%; margin: 0 auto; }
+  #main-panel { display: none; padding: 24px 36px; max-width: 1440px; width: 100%; margin: 0 auto; }
   
   .header { 
     display: flex; 
@@ -1455,10 +1455,10 @@
                 </label>
               </th>
               <th style="width:25%;">LIZENZ-SCHLÜSSEL &amp; AKTIVE CHEATS</th>
-              <th style="width:16%;">BENUTZER &amp; NOTIZ</th>
-              <th style="width:18%;">STATUS &amp; ABLAUF</th>
-              <th style="width:17%;text-align:center;">HWID-BINDUNG</th>
-              <th style="width:22%;text-align:right;padding-right:12px;">SCHNELL-AKTIONEN</th>
+              <th style="width:14%;">BENUTZER &amp; NOTIZ</th>
+              <th style="width:15%;">STATUS &amp; ABLAUF</th>
+              <th style="width:16%;text-align:center;">HWID-BINDUNG</th>
+              <th style="width:27%;text-align:center;">SCHNELL-AKTIONEN</th>
             </tr>
           </thead>
           <tbody id="licenses-table-body">
@@ -4326,7 +4326,7 @@ function renderLicensesTable(list) {
         </td>
 
         <td style="vertical-align:middle;">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;">
             <div class="tag-key-box" onclick="navigator.clipboard.writeText('${lic.key}');showToast('Key kopiert: ${lic.key}','ok');" title="Klicken zum Kopieren">
               <span>${lic.key}</span> 
               <span style="font-size:11px;color:#64748b;">📋</span>
