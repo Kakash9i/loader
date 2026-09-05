@@ -1,9 +1,23 @@
 [
   {
-    "time": "5.9.2026, 03:25:46",
-    "user": "Sergen (Co-Admin)",
+    "time": "5.9.2026, 03:25:49",
+    "user": "Admin (Inhaber)",
+    "action": "STAFF_EDITED",
+    "target": "Sergen",
+    "details": "Mitarbeiter 'Sergen' (Co-Admin) aktualisiert"
+  },
+  {
+    "time": "5.9.2026, 03:25:40",
+    "user": "Admin (Inhaber)",
+    "action": "STAFF_EDITED",
+    "target": "Sergen",
+    "details": "Mitarbeiter 'Sergen' (Co-Admin) aktualisiert"
+  },
+  {
+    "time": "5.9.2026, 03:22:50",
+    "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
-    "details": "Sergen (Co-Admin) hat sich eingeloggt"
+    "details": "Admin (Inhaber) hat sich eingeloggt"
   }
 ]
