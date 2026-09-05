@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "tkt_1788587193266",
+    "customer": "ADMIN",
+    "customerKey": "HYS-VAL-1D-HS9E-FOKL",
+    "topic": "Geht nicht",
+    "game": "VALORANT",
+    "description": "wieso gehts nicht",
+    "status": "open",
+    "claimedBy": null,
+    "claimedByRank": null,
+    "createdAt": "05.09.2026 07:46",
+    "closedAt": null,
+    "messages": []
+  }
+]
