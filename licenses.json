@@ -1,33 +1,33 @@
 [
-    {
-        "key":  "HYS-VAL-14D-ULTA-22D1",
-        "product":  "valorant",
-        "product_name":  "VALORANT",
-        "duration":  "30",
-        "duration_label":  "30 Tage (1 Monat)",
-        "used":  true,
-        "paused":  false,
-        "used_by":  "Kazi",
-        "created_by":  "Admin",
-        "hwid":  "",
-        "created_at":  "5.9.2026, 02:08:27",
-        "first_used_at":  "5.9.2026, 02:08:42",
-        "expires_at":  "05.10.2026 02:08",
-        "note":  "Kazi"
-    },
-    {
-        "key":  "HYS-VAL-1D-HS9E-FOKL",
-        "product":  "ALL",
-        "product_name":  "ALL CHEATS",
-        "duration":  "lifetime",
-        "duration_label":  "Lifetime",
-        "used":  true,
-        "paused":  false,
-        "used_by":  "ADMIN",
-        "hwid":  "85be8c75-4cb7-4b5b-a05c-2ea3f6949755",
-        "created_at":  "4.9.2026, 22:02:00",
-        "first_used_at":  "05.09.2026, 00:32:13",
-        "expires_at":  "LIFETIME",
-        "note":  "ADMIN"
-    }
+  {
+    "key": "HYS-VAL-14D-ULTA-22D1",
+    "product": "valorant",
+    "product_name": "VALORANT",
+    "duration": "30",
+    "duration_label": "30 Tage (1 Monat)",
+    "used": true,
+    "paused": false,
+    "used_by": "Kazi",
+    "created_by": "Admin",
+    "hwid": "",
+    "created_at": "5.9.2026, 02:08:27",
+    "first_used_at": "5.9.2026, 02:08:42",
+    "expires_at": "05.10.2026 02:13",
+    "note": "Kazi"
+  },
+  {
+    "key": "HYS-VAL-1D-HS9E-FOKL",
+    "product": "ALL",
+    "product_name": "ALL CHEATS",
+    "duration": "lifetime",
+    "duration_label": "Lifetime",
+    "used": true,
+    "paused": false,
+    "used_by": "ADMIN",
+    "hwid": "85be8c75-4cb7-4b5b-a05c-2ea3f6949755",
+    "created_at": "4.9.2026, 22:02:00",
+    "first_used_at": "05.09.2026, 00:32:13",
+    "expires_at": "LIFETIME",
+    "note": "ADMIN"
+  }
 ]
