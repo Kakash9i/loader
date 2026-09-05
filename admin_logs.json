@@ -1,10 +1,10 @@
 [
   {
-    "time": "5.9.2026, 16:57:44",
+    "time": "5.9.2026, 16:57:56",
     "user": "ADMIN INHABER",
-    "action": "STAFF_DELETED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' entfernt"
+    "action": "KEY_UNPAUSED",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "Key Status geändert auf Aktiv"
   },
   {
     "time": "5.9.2026, 16:57:05",
