@@ -35,15 +35,15 @@
     "key": "HYS-VAL-1D-HS9E-FOKL",
     "product": "ALL",
     "product_name": "ALL CHEATS",
-    "duration": "lifetime",
-    "duration_label": "Lifetime",
+    "duration": "90",
+    "duration_label": "90 Tage (3 Monate)",
     "used": true,
     "paused": false,
     "used_by": "ADMIN",
     "hwid": "0636375f-21cd-49b2-87cf-de76aec7a2ad",
     "created_at": "4.9.2026, 22:02:00",
     "first_used_at": "05.09.2026, 02:36:39",
-    "expires_at": "LIFETIME",
+    "expires_at": "04.12.2026 02:36",
     "note": "ADMIN"
   }
 ]
