@@ -6,11 +6,20 @@
     "topic": "Geht nicht",
     "game": "VALORANT",
     "description": "wieso gehts nicht",
-    "status": "open",
-    "claimedBy": null,
-    "claimedByRank": null,
+    "status": "claimed",
+    "claimedBy": "Admin",
+    "claimedByRank": "Inhaber",
     "createdAt": "05.09.2026 07:46",
     "closedAt": null,
-    "messages": []
+    "messages": [
+      {
+        "id": "tmsg_1788587211653",
+        "user": "Admin",
+        "rank": "Inhaber",
+        "is_staff": true,
+        "text": "Hallo ADMIN! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?",
+        "time": "07:46"
+      }
+    ]
   }
 ]
