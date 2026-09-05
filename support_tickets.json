@@ -51,6 +51,13 @@
         "text": "Bitte stelle sicher, dass du deinen Windows Defender bzw. Antivirus deaktiviert oder eine Ausnahme für den Loader-Ordner hinzugefügt hast.",
         "time": "11:11",
         "timestamp": 1788599487906
+      },
+      {
+        "sender": "Admin",
+        "role": "Inhaber",
+        "text": "Deine Cloud-Configs findest du im Tab \"Meine Configs\". Dort kannst du sie direkt herunterladen oder mit einem Klick in den Cheat-Ordner laden.",
+        "time": "11:11",
+        "timestamp": 1788599489720
       }
     ]
   },
