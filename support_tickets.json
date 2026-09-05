@@ -5,10 +5,10 @@
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
     "topic": "HWID Reset",
     "description": "sdgsd",
-    "status": "closed",
+    "status": "in_progress",
     "assignedTo": "ADMIN",
     "createdAt": "2026-09-05T21:42:33.774Z",
-    "closedAt": "2026-09-05T21:57:03.851Z",
+    "closedAt": null,
     "messages": [
       {
         "sender": "marc",
@@ -37,6 +37,13 @@
         "text": "[Info: Ticket wurde geschlossen und wird nach 24h gelöscht]",
         "time": "23:57",
         "timestamp": 1788645423851
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "[Info: Ticket wurde von ADMIN wiedereröffnet]",
+        "time": "23:57",
+        "timestamp": 1788645474317
       }
     ]
   },
