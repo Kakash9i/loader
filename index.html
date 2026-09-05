@@ -1160,7 +1160,7 @@
             </div>
             <div style="display:flex;gap:10px;align-items:center;">
                 <button onclick="loadCustomerTickets(true)" style="background:#161c2c;border:1px solid #232b40;color:#94a3b8;padding:8px 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">ðŸ”„ Aktualisieren</button>
-                <button onclick="openCreateTicketModal()" style="background:linear-gradient(135deg,#e5a93c,#c68924);border:none;color:#0b0c10;padding:8px 16px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 15px rgba(229,169,60,0.25);">âž• Neues Ticket erstellen</button>
+                <button onclick="openCreateTicketModal()" style="background:linear-gradient(135deg,#e5a93c,#c68924);border:none;color:#0b0c10;padding:8px 16px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 15px rgba(229,169,60,0.25);">&#10133; Neues Ticket erstellen</button>
             </div>
         </div>
 
@@ -1173,7 +1173,7 @@
             <div id="customer-active-ticket-room" style="display:none;flex:1;flex-direction:column;">
                 <div style="background:#161c2c;border-bottom:1px solid #232b40;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;">
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <button onclick="backToTicketList()" style="background:#0d111a;border:1px solid #232b40;color:#94a3b8;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">â¬… ZurÃ¼ck</button>
+                        <button onclick="backToTicketList()" style="background:#0d111a;border:1px solid #232b40;color:#94a3b8;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">â¬… Zur&#252;ck</button>
                         <div>
                             <span id="cust-ticket-title" style="font-size:13px;font-weight:800;color:#e5a93c;">#TICKET</span>
                             <span id="cust-ticket-status-badge" style="margin-left:8px;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700;background:#38bdf822;color:#38bdf8;">OFFEN</span>
@@ -2742,7 +2742,7 @@ async function loadCustomerTickets(notify = false) {
                     </div>
                     <div style="text-align:right;">
                         <div style="font-size:10px;color:#64748b;">${new Date(t.createdAt).toLocaleDateString()} ${new Date(t.createdAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>
-                        <span style="font-size:11px;color:#e5a93c;font-weight:700;">Ã–ffnen âž”</span>
+                        <span style="font-size:11px;color:#e5a93c;font-weight:700;">&#214;ffnen âž”</span>
                     </div>
                 </div>
             `;
