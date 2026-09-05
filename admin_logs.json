@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 09:39:09",
+    "user": "Kovak (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "Produkt: VALORANT, Dauer: 46 Tage, Ablauf: '21.10.2026 03:19', Status: active"
+  },
+  {
     "time": "5.9.2026, 09:38:04",
     "user": "Kovak (Inhaber)",
     "action": "LOGIN",
