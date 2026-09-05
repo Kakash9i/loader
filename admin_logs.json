@@ -1,5 +1,33 @@
 [
   {
+    "time": "5.9.2026, 02:54:45",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "Produkt: VALORANT, Dauer: 44 Tage, Ablauf: '19.10.2026 02:54', Status: active"
+  },
+  {
+    "time": "5.9.2026, 02:54:42",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "Produkt: VALORANT, Dauer: 42 Tage, Ablauf: '17.10.2026 02:54', Status: active"
+  },
+  {
+    "time": "5.9.2026, 02:54:39",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "Produkt: VALORANT, Dauer: 35 Tage, Ablauf: '10.10.2026 02:54', Status: active"
+  },
+  {
+    "time": "5.9.2026, 02:54:32",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "Produkt: VALORANT, Dauer: 21 Tage, Ablauf: '26.09.2026 02:54', Status: active"
+  },
+  {
     "time": "5.9.2026, 02:52:13",
     "user": "Admin (Inhaber)",
     "action": "DELETE_USER_LOG",
