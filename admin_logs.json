@@ -1,23 +1,16 @@
 [
   {
-    "time": "5.9.2026, 03:25:49",
-    "user": "Admin (Inhaber)",
+    "time": "5.9.2026, 03:27:34",
+    "user": "Sergen (Co-Admin)",
     "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Co-Admin) aktualisiert"
+    "target": "Senator Crane",
+    "details": "Mitarbeiter 'Senator Crane' (Co-Admin) aktualisiert"
   },
   {
-    "time": "5.9.2026, 03:25:40",
-    "user": "Admin (Inhaber)",
-    "action": "STAFF_EDITED",
-    "target": "Sergen",
-    "details": "Mitarbeiter 'Sergen' (Co-Admin) aktualisiert"
-  },
-  {
-    "time": "5.9.2026, 03:22:50",
-    "user": "Admin (Inhaber)",
+    "time": "5.9.2026, 03:25:46",
+    "user": "Sergen (Co-Admin)",
     "action": "LOGIN",
     "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
+    "details": "Sergen (Co-Admin) hat sich eingeloggt"
   }
 ]
