@@ -2,8 +2,7 @@
   "ADMIN": {
     "username": "ADMIN",
     "rank": [
-      "co-admin",
-      "premium"
+      "co-admin"
     ]
   }
 }
