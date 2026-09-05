@@ -2326,6 +2326,11 @@ function handleLoginSuccess(user, pass) {
     }
   } catch(e) { console.error("loadCheats err:", e); }
 
+  try { loadProfiles(); } catch(e) { console.error("loadProfiles err:", e); }
+  try { loadUserConfigs(); } catch(e) { console.error("loadUserConfigs err:", e); }
+  try { loadHighlights(); } catch(e) { console.error("loadHighlights err:", e); }
+  try { buildPresetAvatarGrid(); } catch(e) { console.error("buildPresetAvatarGrid err:", e); }
+
   let initialTab = 0;
   if(CURRENT_USER.is_customer) {
     initialTab = 7;
@@ -5939,7 +5944,7 @@ async function uploadUserConfig() {
   else reader.readAsArrayBuffer(file);
 }
 
-async function loadUserConfigs(silent = false, manualToast = false) {
+async function loadUserConfigs(silent = false, notify = false) {
   const tbody = document.getElementById("configs-table-body");
 
   if (ALL_CONFIGS.length === 0) {
@@ -5956,44 +5961,17 @@ async function loadUserConfigs(silent = false, manualToast = false) {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#e5a93c;padding:28px;">Lade Cloud-Configs...</td></tr>`;
   }
 
-  const token = getToken();
-  let remoteConfigs = null;
-  let loaded = false;
-
   try {
-    const res = await fetch(`${API_BASE}/configs.json?nc=${Date.now()}`, {
-      cache: "no-store",
-      headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
-    });
-    if (res.ok) {
-      const info = await res.json();
-      if (info && info.content) {
-        remoteConfigs = JSON.parse(b64_to_utf8(info.content));
-        loaded = true;
-      }
-    } else if (res.status === 404) {
-      remoteConfigs = [];
-      loaded = true;
+    const data = await fetchGitHubRaw("configs.json");
+    if (Array.isArray(data)) {
+      ALL_CONFIGS = data;
+      try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch (_) {}
     }
-  } catch (_) {}
-
-  if (!loaded) {
-    try {
-      const rawRes = await fetch(`${RAW_BASE}/configs.json?nc=${Date.now()}`, { cache: "no-store" });
-      if (rawRes.ok) {
-        remoteConfigs = await rawRes.json();
-        loaded = true;
-      }
-    } catch (_) {}
-  }
-
-  if (loaded && Array.isArray(remoteConfigs)) {
-    ALL_CONFIGS = remoteConfigs;
-    try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch (_) {}
     filterUserConfigs();
-    if (manualToast) showToast("Cloud-Configs aktualisiert!", "ok");
-  } else if (!silent && ALL_CONFIGS.length === 0) {
-    if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:28px;">Noch keine Cloud-Configs hochgeladen.</td></tr>`;
+    if (notify) showToast("Cloud-Configs aktualisiert!", "ok");
+  } catch (e) {
+    if (!silent) console.error("Load Configs Err:", e);
+    filterUserConfigs();
   }
 }
 
