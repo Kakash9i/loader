@@ -892,21 +892,22 @@ function renderCustTicketView() {
   if(topicEl) topicEl.textContent = activeTicket.topic || 'Support Ticket';
   if(gameTag) gameTag.textContent = `(${activeTicket.game || 'Allgemein'})`;
 
-  // Render Messages
+  // Render Messages with modern speech bubble design
   const wrap = document.getElementById('cust-ticket-messages-wrap');
   if(!wrap) return;
 
   let msgsHtml = `
     <!-- INITIAL PROBLEM CARD -->
-    <div style="background:#0f1422;border:1px solid #e5a93c;border-radius:10px;padding:14px 16px;margin-bottom:8px;box-shadow:0 0 15px rgba(229,169,60,0.15);">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+    <div style="background:linear-gradient(135deg, #121726 0%, #0a0d16 100%);border:1px solid rgba(229,169,60,0.5);border-radius:12px;padding:14px 18px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,0.5),0 0 15px rgba(229,169,60,0.12);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:6px;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="color:#e5a93c;font-size:13px;">&#128172;</span>
-          <b style="color:#f8fafc;font-size:12px;">Deine Problembeschreibung</b>
+          <span style="color:#e5a93c;font-size:14px;">&#128172;</span>
+          <b style="color:#f8fafc;font-size:12.5px;letter-spacing:0.3px;">Deine Problembeschreibung</b>
+          <span style="font-size:10px;background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);padding:1px 6px;border-radius:4px;font-weight:800;">${escapeHtml(activeTicket.game || 'Allgemein')}</span>
         </div>
-        <span style="color:#64748b;font-size:10px;">${activeTicket.createdAt || ''}</span>
+        <span style="color:#64748b;font-size:10.5px;font-family:'JetBrains Mono',monospace;">${activeTicket.createdAt || ''}</span>
       </div>
-      <p style="color:#cbd5e1;font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap;">${escapeHtml(activeTicket.description || 'Keine Beschreibung angegeben.')}</p>
+      <p style="color:#cbd5e1;font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap;padding-top:4px;">${escapeHtml(activeTicket.description || 'Keine Beschreibung angegeben.')}</p>
     </div>
   `;
 
@@ -914,8 +915,8 @@ function renderCustTicketView() {
   msgsHtml += msgs.map(m => {
     if(m.is_system) {
       return `
-        <div style="background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;padding:10px 14px;margin:8px 0;text-align:center;font-size:11.5px;color:#fca5a5;font-weight:700;">
-          ${escapeHtml(m.text)}
+        <div style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.3);border-radius:8px;padding:8px 14px;margin:6px 0;text-align:center;font-size:11.5px;color:#fca5a5;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <span>&#9888;</span> <span>${escapeHtml(m.text)}</span>
         </div>
       `;
     }
@@ -925,17 +926,17 @@ function renderCustTicketView() {
     const avatar = getAvatarUrl(m.user);
 
     return `
-      <div style="display:flex;gap:12px;align-items:flex-start;${isMe ? 'flex-direction:row-reverse;' : ''}">
-        <div style="width:34px;height:34px;border-radius:8px;border:1px solid ${isStaff ? '#e5a93c' : '#28344e'};overflow:hidden;flex-shrink:0;">
+      <div style="display:flex;gap:10px;align-items:flex-end;${isMe ? 'flex-direction:row-reverse;' : ''}margin-bottom:6px;">
+        <div style="width:32px;height:32px;border-radius:8px;border:1.5px solid ${isStaff ? '#e5a93c' : '#28344e'};overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.4);">
           <img src="${avatar}" style="width:100%;height:100%;object-fit:cover;">
         </div>
-        <div style="max-width:75%;">
+        <div style="display:flex;flex-direction:column;align-items:${isMe ? 'flex-end' : 'flex-start'};max-width:70%;">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;${isMe ? 'flex-direction:row-reverse;' : ''}">
-            <b style="color:#fff;font-size:11.5px;">${escapeHtml(m.user)}</b>
+            <b style="color:#ffffff;font-size:11px;font-weight:800;">${escapeHtml(m.user)}</b>
             ${getRankBadge(m.user, m.rank)}
-            <span style="font-size:10px;color:#64748b;">${m.time || ''}</span>
+            <span style="font-size:9.5px;color:#64748b;font-family:'JetBrains Mono',monospace;">${m.time || ''}</span>
           </div>
-          <div style="background:${isMe ? 'linear-gradient(135deg, rgba(229,169,60,0.2) 0%, rgba(245,158,11,0.1) 100%)' : '#111524'};border:1px solid ${isMe ? 'rgba(229,169,60,0.4)' : '#1e283e'};color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.4;white-space:pre-wrap;">
+          <div style="display:inline-block;width:fit-content;max-width:100%;background:${isMe ? 'linear-gradient(145deg, #111624 0%, #0a0d17 100%)' : 'linear-gradient(145deg, #1e180d 0%, #131008 100%)'};border:1px solid ${isMe ? '#1e2940' : 'rgba(229,169,60,0.45)'};color:#f8fafc;padding:9px 14px;border-radius:${isMe ? '14px 2px 14px 14px' : '2px 14px 14px 14px'};font-size:12px;line-height:1.45;word-break:break-word;white-space:pre-wrap;box-shadow:0 4px 14px rgba(0,0,0,0.35);">
             ${escapeHtml(m.text)}
           </div>
         </div>
