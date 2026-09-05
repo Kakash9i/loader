@@ -25,7 +25,7 @@
   {
     "name": "Sergen",
     "password": "123",
-    "role": "Reseller",
+    "role": "Moderator",
     "permissions": {
       "can_generate_keys": true,
       "max_duration": "30",
