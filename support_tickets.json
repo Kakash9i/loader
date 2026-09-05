@@ -51,6 +51,13 @@
         "text": "[Info: ADMIN hat das Support Ticket übernommen]",
         "time": "23:00",
         "timestamp": 1788642046553
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "[Info: ADMIN hat das Support Ticket übernommen]",
+        "time": "23:01",
+        "timestamp": 1788642061862
       }
     ]
   },
