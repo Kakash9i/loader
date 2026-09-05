@@ -12,7 +12,6 @@
     "username": "ADMIN",
     "rank": [
       "admin",
-      "co-admin",
       "developer"
     ],
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=ADMIN",
