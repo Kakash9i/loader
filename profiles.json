@@ -4,7 +4,10 @@
     "rank": [
       "co-admin",
       "developer",
+      "moderator",
       "elite",
+      "vip",
+      "donator",
       "premium"
     ]
   }
