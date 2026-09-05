@@ -1,20 +1,6 @@
 [
   {
-    "time": "5.9.2026, 02:49:06",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-UABB-8GXX",
-    "details": "Produkt: VALORANT, Dauer:  Tage, Ablauf: 'Unbenutzt', Status: unused"
-  },
-  {
-    "time": "5.9.2026, 02:49:03",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-14D-NTDU-REOQ",
-    "details": "Produkt: VALORANT, Dauer:  Tage, Ablauf: 'Unbenutzt', Status: unused"
-  },
-  {
-    "time": "5.9.2026, 02:48:39",
+    "time": "5.9.2026, 02:50:05",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
