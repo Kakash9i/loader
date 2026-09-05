@@ -15,7 +15,7 @@
   },
   "HYS-ALL-14D-UABB-8GXX": {
     "valorant": true,
-    "apex": false,
+    "apex": true,
     "tft_helper": false,
     "naraka": false,
     "coc": false
