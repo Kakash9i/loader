@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 12:19:11",
+    "user": "ADMIN INHABER",
+    "action": "CONFIG_EDITED",
+    "target": "a.css",
+    "details": "Config \"alll\" wurde bearbeitet von ADMIN"
+  },
+  {
     "time": "5.9.2026, 12:18:08",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
