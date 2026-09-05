@@ -14,6 +14,7 @@
       "admin",
       "co-admin",
       "developer",
+      "moderator",
       "premium"
     ],
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=ADMIN",
