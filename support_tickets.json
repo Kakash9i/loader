@@ -5,8 +5,8 @@
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
     "topic": "HWID Reset",
     "description": "asfsaf",
-    "status": "open",
-    "assignedTo": null,
+    "status": "in_progress",
+    "assignedTo": "ADMIN",
     "createdAt": "2026-09-05T20:51:46.731Z",
     "closedAt": null,
     "messages": [
@@ -16,6 +16,13 @@
         "text": "[Ticket Erstellt: HWID Reset]\nasfsaf",
         "time": "22:51",
         "timestamp": 1788641506732
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "[Info: ADMIN hat das Support Ticket übernommen]",
+        "time": "22:55",
+        "timestamp": 1788641752939
       }
     ]
   },
