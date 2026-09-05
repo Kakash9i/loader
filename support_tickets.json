@@ -113,6 +113,13 @@
         "text": "[Info: Ticket wurde von ADMIN wiedereröffnet]",
         "time": "11:24",
         "timestamp": 1788600243083
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "sadsad",
+        "time": "11:24",
+        "timestamp": 1788600244858
       }
     ]
   }
