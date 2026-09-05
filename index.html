@@ -1108,6 +1108,18 @@
       </div>
     </div>
 
+    <!-- SUBTABS: COMMUNITY CHAT VS 1-ON-1 SUPPORT TICKET -->
+    <div style="display:flex;gap:12px;margin-bottom:16px;border-bottom:1px solid #1a2234;padding-bottom:12px;align-items:center;">
+        <button id="chat-subtab-btn-comm" onclick="switchChatSubtab('community')" style="background:linear-gradient(135deg,#e5a93c,#c68924);color:#0b0c10;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
+            <span>ðŸ’¬</span> Community Chat
+        </button>
+        <button id="chat-subtab-btn-supp" onclick="switchChatSubtab('support')" style="background:#111622;color:#94a3b8;border:1px solid #232b40;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
+            <span>ðŸŽ«</span> Support Tickets (1-on-1)
+        </button>
+    </div>
+
+    <!-- COMMUNITY CHAT PANEL -->
+    <div id="community-chat-panel" style="display:block;">
     <!-- CHAT BOX CONTAINER -->
     <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;height:560px;max-width:100%;box-shadow:0 12px 36px rgba(0,0,0,0.6);overflow:hidden;">
       <!-- CHAT HEADER BAR -->
@@ -1133,6 +1145,83 @@
         </button>
       </div>
     </div>
+    </div> <!-- End of community-chat-panel -->
+
+    <!-- SUPPORT TICKETS PANEL (1-ON-1) -->
+    <div id="customer-support-panel" style="display:none;background:#0d111a;border:1px solid #1e2638;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.5);min-height:560px;flex-direction:column;">
+        <!-- TICKET TOP BAR -->
+        <div style="background:#111622;border-bottom:1px solid #1e2638;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:20px;">ðŸŽ«</span>
+                <div>
+                    <div style="font-size:13px;font-weight:800;color:#f8fafc;letter-spacing:0.5px;">DEINE SUPPORT TICKETS</div>
+                    <div style="font-size:11px;color:#64748b;">1-on-1 Direktsupport mit Moderation &amp; Team (Tickets mind. 24h gespeichert)</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+                <button onclick="loadCustomerTickets(true)" style="background:#161c2c;border:1px solid #232b40;color:#94a3b8;padding:8px 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">ðŸ”„ Aktualisieren</button>
+                <button onclick="openCreateTicketModal()" style="background:linear-gradient(135deg,#e5a93c,#c68924);border:none;color:#0b0c10;padding:8px 16px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 15px rgba(229,169,60,0.25);">âž• Neues Ticket erstellen</button>
+            </div>
+        </div>
+
+        <!-- TICKET CONTENT VIEW: ACTIVE TICKET OR LIST -->
+        <div id="customer-ticket-view" style="flex:1;display:flex;flex-direction:column;">
+            <div id="customer-ticket-list" style="flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;">
+                <div style="text-align:center;color:#64748b;padding:40px;font-size:12px;">Lade deine Tickets...</div>
+            </div>
+
+            <div id="customer-active-ticket-room" style="display:none;flex:1;flex-direction:column;">
+                <div style="background:#161c2c;border-bottom:1px solid #232b40;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <button onclick="backToTicketList()" style="background:#0d111a;border:1px solid #232b40;color:#94a3b8;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">â¬… ZurÃ¼ck</button>
+                        <div>
+                            <span id="cust-ticket-title" style="font-size:13px;font-weight:800;color:#e5a93c;">#TICKET</span>
+                            <span id="cust-ticket-status-badge" style="margin-left:8px;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700;background:#38bdf822;color:#38bdf8;">OFFEN</span>
+                        </div>
+                    </div>
+                    <div id="cust-ticket-assigned-info" style="font-size:11px;color:#94a3b8;">Mitarbeiter: <i>Wartet auf Annahme...</i></div>
+                </div>
+
+                <div id="cust-ticket-messages" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top, #111420 0%, #0a0c13 100%);min-height:340px;max-height:450px;">
+                </div>
+
+                <div style="padding:14px 20px;background:#0f131d;border-top:1px solid #1e2638;display:flex;gap:10px;">
+                    <input type="text" id="cust-ticket-input" placeholder="Schreibe eine Nachricht im Support Ticket... (Enter)" onkeydown="if(event.key==='Enter')sendCustTicketMsg()" style="flex:1;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:12px 18px;border-radius:8px;font-size:12px;outline:none;" />
+                    <button onclick="sendCustTicketMsg()" style="background:linear-gradient(135deg,#e5a93c,#c68924);border:none;color:#0b0c10;padding:12px 24px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;">Senden</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- CREATE TICKET MODAL -->
+  <div id="modal-create-ticket" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+      <div style="background:#0f131d;border:1px solid #232b40;border-radius:14px;width:480px;max-width:90%;box-shadow:0 20px 50px rgba(0,0,0,0.8);overflow:hidden;">
+          <div style="background:#141926;padding:16px 20px;border-bottom:1px solid #232b40;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;font-weight:800;color:#e5a93c;">ðŸŽ« NEUES SUPPORT TICKET ERSTELLEN</span>
+              <button onclick="closeCreateTicketModal()" style="background:none;border:none;color:#64748b;font-size:18px;cursor:pointer;">&times;</button>
+          </div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+              <div>
+                  <label style="font-size:11px;font-weight:700;color:#94a3b8;display:block;margin-bottom:6px;">KATEGORIE / THEMA</label>
+                  <select id="new-ticket-category" style="width:100%;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:12px;outline:none;">
+                      <option value="Freischaltung / Key">ðŸ”‘ Freischaltung / Key Probleme</option>
+                      <option value="HWID Reset">ðŸ”„ HWID Reset Anfrage</option>
+                      <option value="Loader &amp; Crash">ðŸ’¥ Loader Crash / Injection Fehler</option>
+                      <option value="Config &amp; Settings">ðŸ“ Config &amp; Einstellungen</option>
+                      <option value="Sonstiges">â“ Sonstige Frage / Hilfe</option>
+                  </select>
+              </div>
+              <div>
+                  <label style="font-size:11px;font-weight:700;color:#94a3b8;display:block;margin-bottom:6px;">BESCHREIBUNG DEINES PROBLEMS</label>
+                  <textarea id="new-ticket-desc" rows="4" placeholder="Beschreibe detailliert was genau nicht funktioniert..." style="width:100%;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:12px;outline:none;resize:none;"></textarea>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+                  <button onclick="closeCreateTicketModal()" style="background:#161c2c;border:1px solid #232b40;color:#94a3b8;padding:10px 18px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">Abbrechen</button>
+                  <button onclick="submitNewTicket()" style="background:linear-gradient(135deg,#e5a93c,#c68924);border:none;color:#0b0c10;padding:10px 22px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;">Ticket Absenden</button>
+              </div>
+          </div>
+      </div>
   </div>
 
 </div>
@@ -2511,6 +2600,271 @@ setInterval(() => {
   if(c1 && c1.classList.contains("active")) loadHighlights(true);
 }, 5000);
 
+
+// ==================== SUPPORT TICKET SYSTEM FOR CUSTOMERS ====================
+let _activeCustTicketId = null;
+let _custTicketPoll = null;
+
+function switchChatSubtab(tab) {
+    const btnComm = document.getElementById('chat-subtab-btn-comm');
+    const btnSupp = document.getElementById('chat-subtab-btn-supp');
+    const panelComm = document.getElementById('community-chat-panel');
+    const panelSupp = document.getElementById('customer-support-panel');
+
+    if (tab === 'community') {
+        if(btnComm) { btnComm.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)'; btnComm.style.color = '#0b0c10'; }
+        if(btnSupp) { btnSupp.style.background = '#111622'; btnSupp.style.color = '#94a3b8'; }
+        if(panelComm) panelComm.style.display = 'block';
+        if(panelSupp) panelSupp.style.display = 'none';
+        if (_custTicketPoll) { clearInterval(_custTicketPoll); _custTicketPoll = null; }
+    } else {
+        if(btnSupp) { btnSupp.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)'; btnSupp.style.color = '#0b0c10'; }
+        if(btnComm) { btnComm.style.background = '#111622'; btnComm.style.color = '#94a3b8'; }
+        if(panelComm) panelComm.style.display = 'none';
+        if(panelSupp) panelSupp.style.display = 'flex';
+        loadCustomerTickets();
+        if (!_custTicketPoll) {
+            _custTicketPoll = setInterval(() => {
+                if (_activeCustTicketId) loadActiveTicketMessages(_activeCustTicketId, true);
+                else loadCustomerTickets(false);
+            }, 3000);
+        }
+    }
+}
+
+function openCreateTicketModal() {
+    const desc = document.getElementById('new-ticket-desc');
+    if(desc) desc.value = '';
+    const modal = document.getElementById('modal-create-ticket');
+    if(modal) modal.style.display = 'flex';
+}
+
+function closeCreateTicketModal() {
+    const modal = document.getElementById('modal-create-ticket');
+    if(modal) modal.style.display = 'none';
+}
+
+async function submitNewTicket() {
+    const cat = document.getElementById('new-ticket-category').value;
+    const desc = (document.getElementById('new-ticket-desc').value || '').trim();
+    if (!desc) {
+        showToast('Bitte beschreibe dein Problem!', 'err');
+        return;
+    }
+
+    const tId = 'TICK-' + Date.now().toString(36).toUpperCase();
+    const myName = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER.name) ? CURRENT_USER.name : 'Kunde';
+    const myKey = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER.key) ? CURRENT_USER.key : '';
+
+    const newTicket = {
+        id: tId,
+        customerName: myName,
+        customerKey: myKey,
+        topic: cat,
+        description: desc,
+        status: 'open',
+        assignedTo: null,
+        createdAt: new Date().toISOString(),
+        closedAt: null,
+        messages: [
+            {
+                sender: myName,
+                role: 'Kunde',
+                text: `[Ticket Erstellt: ${cat}]\n${desc}`,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                timestamp: Date.now()
+            }
+        ]
+    };
+
+    try {
+        let tickets = [];
+        try {
+            const raw = await fetchGitHubRaw('support_tickets.json');
+            tickets = Array.isArray(raw) ? raw : (raw.tickets || []);
+        } catch(e) { tickets = []; }
+
+        tickets.unshift(newTicket);
+        const fullJson = JSON.stringify(tickets, null, 2);
+        const finalB64 = utf8_to_b64(fullJson);
+        await uploadFileToGitHub('support_tickets.json', finalB64, `Create support ticket ${tId} by ${myName}`);
+        
+        closeCreateTicketModal();
+        showToast('Support Ticket erfolgreich erstellt!', 'ok');
+        loadCustomerTickets();
+        openCustTicket(newTicket);
+    } catch(err) {
+        console.error('Submit Ticket Err:', err);
+        showToast('Fehler beim Erstellen des Tickets: ' + err.message, 'err');
+    }
+}
+
+async function loadCustomerTickets(notify = false) {
+    const listWrap = document.getElementById('customer-ticket-list');
+    if (!listWrap) return;
+
+    try {
+        const raw = await fetchGitHubRaw('support_tickets.json');
+        const tickets = Array.isArray(raw) ? raw : (raw.tickets || []);
+        const myName = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER.name) ? CURRENT_USER.name.toLowerCase() : '';
+        const myKey = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER.key) ? CURRENT_USER.key.toLowerCase() : '';
+
+        const myTickets = tickets.filter(t => {
+            const tUser = (t.customerName || '').toLowerCase();
+            const tKey = (t.customerKey || '').toLowerCase();
+            const isMine = (myName && tUser === myName) || (myKey && tKey === myKey);
+            return isMine && t.status !== 'closed';
+        });
+
+        if (myTickets.length === 0) {
+            listWrap.innerHTML = `
+                <div style="text-align:center;color:#64748b;padding:60px 20px;">
+                    <div style="font-size:36px;margin-bottom:10px;">ðŸŽ«</div>
+                    <div style="font-size:14px;font-weight:700;color:#94a3b8;">Keine aktiven Tickets vorhanden</div>
+                    <div style="font-size:11px;margin-top:6px;">Klicke oben auf 'Neues Ticket erstellen' um den Support zu kontaktieren.</div>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        myTickets.forEach(t => {
+            const statusColor = t.status === 'in_progress' ? '#38bdf8' : '#e5a93c';
+            const statusText = t.status === 'in_progress' ? `In Bearbeitung (${t.assignedTo || 'Mitarbeiter'})` : 'Wartet auf Team';
+            html += `
+                <div onclick="openCustTicketById('${t.id}')" style="background:#131722;border:1px solid #232b40;border-radius:10px;padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:border .2s;" onmouseover="this.style.borderColor='#e5a93c'" onmouseout="this.style.borderColor='#232b40'">
+                    <div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <span style="font-size:13px;font-weight:800;color:#f8fafc;">${t.topic || 'Support Anfrage'}</span>
+                            <span style="font-size:9px;font-weight:800;background:${statusColor}22;color:${statusColor};padding:2px 8px;border-radius:4px;">${statusText}</span>
+                        </div>
+                        <div style="font-size:11px;color:#94a3b8;margin-top:4px;max-width:500px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.description || ''}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:10px;color:#64748b;">${new Date(t.createdAt).toLocaleDateString()} ${new Date(t.createdAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>
+                        <span style="font-size:11px;color:#e5a93c;font-weight:700;">Ã–ffnen âž”</span>
+                    </div>
+                </div>
+            `;
+        });
+        listWrap.innerHTML = html;
+        if (notify) showToast('Tickets aktualisiert!', 'ok');
+    } catch(e) {
+        listWrap.innerHTML = '<div style="text-align:center;color:#ef4444;padding:30px;">Fehler beim Laden der Support Tickets.</div>';
+    }
+}
+
+async function openCustTicketById(id) {
+    try {
+        const raw = await fetchGitHubRaw('support_tickets.json');
+        const tickets = Array.isArray(raw) ? raw : (raw.tickets || []);
+        const t = tickets.find(x => x.id === id);
+        if (t) openCustTicket(t);
+    } catch(e) {}
+}
+
+function openCustTicket(t) {
+    _activeCustTicketId = t.id;
+    document.getElementById('customer-ticket-list').style.display = 'none';
+    document.getElementById('customer-active-ticket-room').style.display = 'flex';
+    document.getElementById('cust-ticket-title').textContent = `#${t.id} - ${t.topic}`;
+    
+    const assignedInfo = document.getElementById('cust-ticket-assigned-info');
+    if (t.assignedTo) {
+        assignedInfo.innerHTML = `Mitarbeiter: <b style="color:#38bdf8;">${t.assignedTo}</b>`;
+    } else {
+        assignedInfo.innerHTML = `Mitarbeiter: <i style="color:#e5a93c;">Wartet auf Annahme...</i>`;
+    }
+
+    renderCustTicketMessages(t.messages || []);
+}
+
+function backToTicketList() {
+    _activeCustTicketId = null;
+    document.getElementById('customer-ticket-list').style.display = 'flex';
+    document.getElementById('customer-active-ticket-room').style.display = 'none';
+    loadCustomerTickets();
+}
+
+function renderCustTicketMessages(msgs) {
+    const wrap = document.getElementById('cust-ticket-messages');
+    if (!wrap) return;
+    const myName = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER.name) ? CURRENT_USER.name : 'Kunde';
+
+    let html = '';
+    msgs.forEach(m => {
+        const isMe = (m.sender || '').toLowerCase() === myName.toLowerCase();
+        const bubbleBg = isMe ? 'linear-gradient(135deg, rgba(229,169,60,0.18), rgba(198,137,36,0.1))' : 'linear-gradient(135deg, rgba(56,189,248,0.18), rgba(14,165,233,0.1))';
+        const borderCol = isMe ? 'rgba(229,169,60,0.35)' : 'rgba(56,189,248,0.35)';
+        const nameCol = isMe ? '#e5a93c' : '#38bdf8';
+        const align = isMe ? 'flex-end' : 'flex-start';
+
+        html += `
+            <div style="display:flex;flex-direction:column;align-items:${align};max-width:80%;align-self:${align};">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+                    <span style="font-size:10px;font-weight:800;color:${nameCol};">${m.sender} (${m.role || 'Support'})</span>
+                    <span style="font-size:9px;color:#64748b;">${m.time || ''}</span>
+                </div>
+                <div style="background:${bubbleBg};border:1px solid ${borderCol};border-radius:12px;padding:10px 16px;color:#f8fafc;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;">${m.text}</div>
+            </div>
+        `;
+    });
+    wrap.innerHTML = html;
+    wrap.scrollTop = wrap.scrollHeight;
+}
+
+async function loadActiveTicketMessages(ticketId, silent = false) {
+    try {
+        const raw = await fetchGitHubRaw('support_tickets.json');
+        const tickets = Array.isArray(raw) ? raw : (raw.tickets || []);
+        const t = tickets.find(x => x.id === ticketId);
+        if (t) {
+            if (t.status === 'closed') {
+                showToast('Dieses Ticket wurde geschlossen.', 'info');
+                backToTicketList();
+                return;
+            }
+            renderCustTicketMessages(t.messages || []);
+            const assignedInfo = document.getElementById('cust-ticket-assigned-info');
+            if (t.assignedTo) {
+                assignedInfo.innerHTML = `Mitarbeiter: <b style="color:#38bdf8;">${t.assignedTo}</b>`;
+            }
+        }
+    } catch(e) {}
+}
+
+async function sendCustTicketMsg() {
+    if (!_activeCustTicketId) return;
+    const input = document.getElementById('cust-ticket-input');
+    const txt = (input.value || '').trim();
+    if (!txt) return;
+    input.value = '';
+
+    const myName = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER.name) ? CURRENT_USER.name : 'Kunde';
+    const newMsg = {
+        sender: myName,
+        role: 'Kunde',
+        text: txt,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        timestamp: Date.now()
+    };
+
+    try {
+        const raw = await fetchGitHubRaw('support_tickets.json');
+        const tickets = Array.isArray(raw) ? raw : (raw.tickets || []);
+        const t = tickets.find(x => x.id === _activeCustTicketId);
+        if (!t) return;
+        if (!t.messages) t.messages = [];
+        t.messages.push(newMsg);
+
+        const fullJson = JSON.stringify(tickets, null, 2);
+        const finalB64 = utf8_to_b64(fullJson);
+        await uploadFileToGitHub('support_tickets.json', finalB64, `Ticket message in ${_activeCustTicketId} by ${myName}`);
+        renderCustTicketMessages(t.messages);
+    } catch(e) {
+        showToast('Fehler beim Senden: ' + e.message, 'err');
+    }
+}
 </script>
 </body>
 </html>
