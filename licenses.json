@@ -21,14 +21,14 @@
     "product_name": "VALORANT",
     "duration": "43",
     "duration_label": "43 Tage",
-    "used": true,
+    "used": false,
     "paused": false,
     "used_by": "Kazi",
     "created_by": "Admin",
-    "hwid": "0636375f-21cd-49b2-87cf-de76aec7a2ad",
+    "hwid": "",
     "created_at": "5.9.2026, 02:16:21",
-    "first_used_at": "05.09.2026, 02:21:36",
-    "expires_at": "18.10.2026 02:21",
+    "first_used_at": "",
+    "expires_at": "",
     "note": "Kazi"
   },
   {
