@@ -1,4 +1,11 @@
 {
+  "HYS-ALL-14D-85QR-MPFM": {
+    "valorant": true,
+    "apex": true,
+    "tft_helper": true,
+    "naraka": true,
+    "coc": true
+  },
   "HYS-VAL-1D-HS9E-FOKL": {
     "valorant": true,
     "apex": true,
