@@ -6,7 +6,9 @@
       "co-admin",
       "developer",
       "moderator",
-      "supporter"
+      "supporter",
+      "donator",
+      "premium"
     ]
   }
 }
