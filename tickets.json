@@ -53,11 +53,11 @@
     "topic": "wesaefgaw",
     "game": "VALORANT",
     "description": "dasgda",
-    "status": "claimed",
-    "claimedBy": "Admin",
-    "claimedByRank": "Inhaber",
+    "status": "closed",
+    "claimedBy": null,
+    "claimedByRank": null,
     "createdAt": "05.09.2026 07:51",
-    "closedAt": null,
+    "closedAt": "5.9.2026",
     "messages": [
       {
         "id": "tmsg_1788587643287",
@@ -65,14 +65,6 @@
         "rank": "kunde",
         "is_staff": false,
         "text": "yo",
-        "time": "07:54"
-      },
-      {
-        "id": "tmsg_1788587663687",
-        "user": "Admin",
-        "rank": "Inhaber",
-        "is_staff": true,
-        "text": "Hallo marc! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?",
         "time": "07:54"
       }
     ]
