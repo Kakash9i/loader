@@ -5,8 +5,8 @@
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
     "topic": "HWID Reset",
     "description": "sdgdsg",
-    "status": "open",
-    "assignedTo": null,
+    "status": "in_progress",
+    "assignedTo": "ADMIN",
     "createdAt": "2026-09-05T21:58:46.055Z",
     "closedAt": null,
     "messages": [
@@ -16,6 +16,13 @@
         "text": "[Ticket Erstellt: HWID Reset]\nsdgdsg",
         "time": "23:58",
         "timestamp": 1788645526056
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Hey! Mein Name ist ADMIN und ich habe dein Ticket soeben übernommen. Wie kann ich dir heute weiterhelfen? &#128640;",
+        "time": "23:58",
+        "timestamp": 1788645530110
       }
     ]
   },
