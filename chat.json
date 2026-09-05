@@ -62,5 +62,15 @@
     "text": "hey",
     "time": "04:19 (05.09.)",
     "timestamp": 1788574775824
+  },
+  {
+    "id": "msg_1788576928567_fn61",
+    "user": "ADMIN",
+    "role": "Kunde",
+    "is_admin": false,
+    "is_customer": true,
+    "text": "kolex0731",
+    "time": "04:55 (05.09.)",
+    "timestamp": 1788576928567
   }
 ]
