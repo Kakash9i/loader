@@ -32,7 +32,8 @@
   "marc": {
     "username": "marc",
     "rank": [
-      "premium"
+      "vip",
+      "donator"
     ]
   }
 }
