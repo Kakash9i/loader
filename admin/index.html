@@ -444,24 +444,24 @@
     flex-wrap: nowrap;
   }
   .action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    height: 25px;
-    padding: 0 7px;
-    border-radius: 5px;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    cursor: pointer;
-    transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
-    white-space: nowrap;
-    border: 1px solid transparent;
-    user-select: none;
-    box-sizing: border-box;
-    flex-shrink: 0;
-  }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  user-select: none;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
   .action-btn:hover {
     transform: translateY(-1px);
   }
@@ -928,7 +928,7 @@
       <div style="flex:1;min-width:220px;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <h2 id="profile-modal-username" style="color:#ffffff;font-size:20px;font-weight:900;letter-spacing:0.5px;margin:0;">User</h2>
-          <span id="profile-modal-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:3px 10px;border-radius:5px;font-size:10px;font-weight:900;">ðŸ‘‘ Inhaber</span>
+          <span id="profile-modal-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:3px 10px;border-radius:5px;font-size:10px;font-weight:900;">&#128081; Inhaber</span>
         </div>
         
         <p id="profile-modal-bio" style="font-size:12px;color:#cbd5e1;margin-top:6px;line-height:1.4;background:rgba(0,0,0,0.25);padding:8px 12px;border-radius:6px;border-left:3px solid #e5a93c;">
@@ -1157,44 +1157,35 @@
 
 <div id="main-panel">
   <div class="header">
-    <h1>HYSCHOOL ADMIN PANEL <span id="user-badge" style="background:#141724;color:#e5a93c;border:1px solid #272d40;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;">👑 INHABER (ADMIN)</span></h1>
+    <h1>HYSCHOOL ADMIN PANEL <span id="user-badge" style="background:#141724;color:#e5a93c;border:1px solid #272d40;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;">&#128081; INHABER (ADMIN)</span></h1>
     <div style="display:flex;align-items:center;gap:12px;">
       <div class="status-indicator">
         <span class="blink-dot"></span>
         <span id="hdr-status">SYSTEM ONLINE</span>
       </div>
-      <button onclick="doLogout()" style="background:#141724;border:1px solid #272d40;color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;">🚪 LOGOUT</button>
+      <button onclick="doLogout()" style="background:#141724;border:1px solid #272d40;color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:6px;">&#128682; LOGOUT</button>
     </div>
   </div>
 
   <!-- MAIN NAVIGATION TABS -->
   <div class="main-tabs">
-    <div class="main-tab active" onclick="switchMainTab(0)" id="mtab-0">
-      <span style="font-size:13px;color:#e5a93c;">🎮</span> CHEATS
+    <div class="main-tab active" onclick="switchMainTab(0)" id="mtab-0"><span style="font-size:13px;color:#e5a93c;">&#9889;</span> CHEATS
     </div>
-    <div class="main-tab" onclick="switchMainTab(1)" id="mtab-1">
-      <span style="font-size:13px;color:#cbd5e1;">⚙️</span> MAYA UPDATER
+    <div class="main-tab" onclick="switchMainTab(1)" id="mtab-1"><span style="font-size:13px;color:#cbd5e1;">&#128640;</span> MAYA UPDATER
     </div>
-    <div class="main-tab" onclick="switchMainTab(2)" id="mtab-2">
-      <span style="font-size:13px;color:#cbd5e1;">📊</span> USER LOGS
+    <div class="main-tab" onclick="switchMainTab(2)" id="mtab-2"><span style="font-size:13px;color:#cbd5e1;">&#128202;</span> USER LOGS
     </div>
-    <div class="main-tab" onclick="switchMainTab(3)" id="mtab-3">
-      <span style="font-size:13px;color:#cbd5e1;">🔑</span> KEYAUTH &amp; RECHTE
+    <div class="main-tab" onclick="switchMainTab(3)" id="mtab-3"><span style="font-size:13px;color:#cbd5e1;">&#128273;</span> KEYAUTH &amp; RECHTE
     </div>
-    <div class="main-tab" onclick="switchMainTab(4)" id="mtab-4">
-      <span style="font-size:13px;color:#cbd5e1;">👔</span> MITARBEITER &amp; RECHTE
+    <div class="main-tab" onclick="switchMainTab(4)" id="mtab-4"><span style="font-size:13px;color:#cbd5e1;">&#128737;</span> MITARBEITER &amp; RECHTE
     </div>
-    <div class="main-tab" onclick="switchMainTab(5)" id="mtab-5">
-      <span style="font-size:13px;color:#cbd5e1;">📜</span> ADMIN AUDIT LOGS
+    <div class="main-tab" onclick="switchMainTab(5)" id="mtab-5"><span style="font-size:13px;color:#cbd5e1;">&#128220;</span> ADMIN AUDIT LOGS
     </div>
-    <div class="main-tab" onclick="switchMainTab(6)" id="mtab-6">
-      <span style="font-size:13px;color:#cbd5e1;">💬</span> CHAT
+    <div class="main-tab" onclick="switchMainTab(6)" id="mtab-6"><span style="font-size:13px;color:#cbd5e1;">&#128172;</span> CHAT
     </div>
-    <div class="main-tab" onclick="switchMainTab(7)" id="mtab-7">
-      <span style="font-size:13px;color:#e5a93c;">📁</span> MEINE CONFIGS
+    <div class="main-tab" onclick="switchMainTab(7)" id="mtab-7"><span style="font-size:13px;color:#e5a93c;">&#128193;</span> MEINE CONFIGS
     </div>
-    <div class="main-tab" onclick="switchMainTab(8)" id="mtab-8">
-      <span style="font-size:13px;color:#e879f9;">🎬</span> HIGHLIGHTS
+    <div class="main-tab" onclick="switchMainTab(8)" id="mtab-8"><span style="font-size:13px;color:#e879f9;">&#127916;</span> HIGHLIGHTS
     </div>
   </div>
 
@@ -1618,7 +1609,7 @@
           <img id="dash-avatar-img" src="https://api.dicebear.com/7.x/bottts/svg?seed=Admin" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
         </div>
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Eingeloggter Account</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;text-transform:uppercase;">&#128100; EINGELOGGTER ACCOUNT</div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
             <span id="cfg-dash-username" style="color:#ffffff;font-size:15px;font-weight:900;">Admin</span>
             <span id="cfg-dash-role-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:900;">👑 Inhaber</span>
@@ -1628,7 +1619,7 @@
 
       <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">AKTIVER LICENSE KEY</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">&#128273; AKTIVER LICENSE KEY</div>
           <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
             <span id="cfg-dash-key" class="tag-key-box" style="font-size:11px;">MASTER-ADMIN</span>
             <button onclick="copyCurrentLicenseKey()" class="quick-pill-btn" style="padding:3px 8px;font-size:10px;">📋 Kopieren</button>
@@ -1636,14 +1627,14 @@
         </div>
 
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">FREIGESCHALTETE CHEATS</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">&#127918; FREIGESCHALTETE CHEATS</div>
           <div id="cfg-dash-cheats-wrap" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;">
             <span class="tag-product">ALLE CHEATS</span>
           </div>
         </div>
 
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">LAUFZEIT &amp; STATUS</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">&#9203; LAUFZEIT &amp; STATUS</div>
           <div id="cfg-dash-expiry" style="color:#10b981;font-weight:800;font-size:12px;margin-top:4px;">
             ♾️ Lifetime / Aktiv
           </div>
@@ -5246,7 +5237,7 @@ function renderChatMessages() {
 
     let userBadge = '';
     if (isAdmin) {
-      userBadge = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:900;letter-spacing:0.5px;">ðŸ‘‘ INHABER</span>`;
+      userBadge = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:900;letter-spacing:0.5px;">&#128081; INHABER</span>`;
     } else if (isCustomer) {
       userBadge = `<span style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.4);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:0.5px;">ðŸŽ® Kunde</span>`;
     } else {
@@ -5597,7 +5588,7 @@ function openUserProfileModal(usernameOrKey) {
   
   if(badgeEl) {
     if(isOwner) {
-      badgeEl.innerHTML = "ðŸ‘‘ INHABER";
+      badgeEl.innerHTML = "&#128081; INHABER";
       badgeEl.style.color = "#e5a93c";
       badgeEl.style.background = "rgba(229,169,60,0.15)";
       badgeEl.style.borderColor = "rgba(229,169,60,0.4)";
@@ -5900,7 +5891,7 @@ function filterUserConfigs() {
       <tr>
         <td>
           <div style="font-weight:900;color:#f8fafc;font-size:12.5px;display:flex;align-items:center;gap:6px;">
-            <span style="color:#e5a93c;">ðŸ“„</span> ${escapeHtml(c.name || c.filename)}
+            <span style="color:#e5a93c;">&#128196;</span> ${escapeHtml(c.name || c.filename)}
           </div>
           <div style="font-size:10px;color:#64748b;font-family:'JetBrains Mono',monospace;margin-top:2px;">
             ${escapeHtml(c.filename || '')} ${sizeStr ? `<span style="color:#94a3b8;">(${sizeStr})</span>` : ''}
@@ -5919,16 +5910,10 @@ function filterUserConfigs() {
         </td>
         <td style="text-align:right;">
           <div class="action-btn-group">
-            <button onclick="downloadConfig('${c.id}')" class="action-btn action-btn-resume" title="Config herunterladen">
-              â¬‡ï¸ Download
-            </button>
-            <button onclick="previewConfig('${c.id}')" class="action-btn action-btn-edit" title="Inhalt ansehen">
-              ðŸ‘ï¸ Vorschau
-            </button>
+            <button onclick="downloadConfig('${c.id}')" class="action-btn action-btn-resume" title="Config herunterladen" style="display:inline-flex;align-items:center;gap:4px;">&#11015; Download</button>
+            <button onclick="previewConfig('${c.id}')" class="action-btn action-btn-edit" title="Inhalt ansehen" style="display:inline-flex;align-items:center;gap:4px;">&#128065; Vorschau</button>
             ${isOwner ? `
-              <button onclick="deleteUserConfig('${c.id}')" class="action-btn action-btn-del" title="LÃ¶schen">
-                ðŸ—‘ï¸
-              </button>
+              <button onclick="deleteUserConfig('${c.id}')" class="action-btn action-btn-del" title="L&ouml;schen" style="display:inline-flex;align-items:center;gap:4px;">&#128465;</button>
             ` : ''}
           </div>
         </td>
@@ -6189,18 +6174,19 @@ function getRankBadge(username, userRank) {
   const r = (userRank || prof.rank || "kunde").toLowerCase();
   
   if (r === "admin" || r === "inhaber" || (username && (username.toLowerCase() === "kovak" || username.toLowerCase() === "admin"))) {
-    return '<span class="badge-rank badge-rank-admin">ðŸ‘‘ INHABER</span>';
-  } else if (r === "staff" || r === "team" || r === "mod") {
-    return '<span class="badge-rank badge-rank-staff">ðŸ›¡ï¸ STAFF</span>';
+    return '<span class="badge-rank badge-rank-admin">&#128081; INHABER</span>';
+  } else if (r === "staff" || r === "team" || r === "mod" || r === "supporter") {
+    return '<span class="badge-rank badge-rank-staff">&#128737; STAFF</span>';
   } else if (r === "vip") {
-    return '<span class="badge-rank badge-rank-vip">ðŸ’Ž VIP</span>';
+    return '<span class="badge-rank badge-rank-vip">&#128142; VIP</span>';
   } else if (r === "elite") {
-    return '<span class="badge-rank badge-rank-elite">âš¡ ELITE</span>';
+    return '<span class="badge-rank badge-rank-elite">&#128293; ELITE</span>';
   } else if (r === "premium") {
-    return '<span class="badge-rank badge-rank-premium">â­ PREMIUM</span>';
+    return '<span class="badge-rank badge-rank-premium">&#11088; PREMIUM</span>';
   } else {
-    return '<span class="badge-rank badge-rank-kunde">ðŸŽ® KUNDE</span>';
+    return '<span class="badge-rank badge-rank-kunde">&#127918; KUNDE</span>';
   }
+}
 }
 
 function toggleHighlightUploadCard() {
