@@ -1,20 +1,6 @@
 [
   {
-    "time": "5.9.2026, 16:57:00",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "a.css",
-    "details": "Config \"aasfsaf\" wurde gelÃ¶scht"
-  },
-  {
-    "time": "5.9.2026, 16:56:57",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "a.css",
-    "details": "Config \"alll\" wurde gelÃ¶scht"
-  },
-  {
-    "time": "5.9.2026, 16:56:51",
+    "time": "5.9.2026, 16:57:05",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
