@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 03:28:35",
+    "user": "Sergen (Co-Admin)",
+    "action": "STAFF_CREATED",
+    "target": "test",
+    "details": "Neuen Mitarbeiter 'test' (Supporter) angelegt"
+  },
+  {
     "time": "5.9.2026, 03:27:34",
     "user": "Sergen (Co-Admin)",
     "action": "STAFF_EDITED",
