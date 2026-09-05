@@ -8,12 +8,12 @@
     "joined": "01.01.2026",
     "guestbook": [
       {
-        "id": "gb_1788612218179_k8g2",
+        "id": "gb_1788612571463_9sgh",
         "author": "ADMIN",
         "author_key": "",
-        "text": "k",
-        "time": "05.09.2026 14:43",
-        "timestamp": 1788612218179
+        "text": "hic",
+        "time": "05.09.2026 14:49",
+        "timestamp": 1788612571463
       }
     ]
   },
@@ -26,12 +26,12 @@
     "joined": "01.01.2026",
     "guestbook": [
       {
-        "id": "gb_1788612218179_k8g2",
+        "id": "gb_1788612571463_9sgh",
         "author": "ADMIN",
         "author_key": "",
-        "text": "k",
-        "time": "05.09.2026 14:43",
-        "timestamp": 1788612218179
+        "text": "hic",
+        "time": "05.09.2026 14:49",
+        "timestamp": 1788612571463
       }
     ]
   }
