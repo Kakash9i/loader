@@ -6165,134 +6165,319 @@ setInterval(() => {
   }
 }, 5000);
 
+
+// ==================== HIGHLIGHTS SYSTEM ====================
 let ALL_HIGHLIGHTS = [];
 let _uploadedHighlightFile = null;
 let _activePlayerHighlight = null;
 
-function getRankBadge(username, userRank) {
-  const prof = (typeof USER_PROFILES !== 'undefined' && USER_PROFILES[username]) ? USER_PROFILES[username] : {};
-  const r = (userRank || prof.rank || "kunde").toLowerCase();
-  
-  if (r === "admin" || r === "inhaber" || (username && (username.toLowerCase() === "kovak" || username.toLowerCase() === "admin"))) {
-    return '<span class="badge-rank badge-rank-admin">&#128081; INHABER</span>';
-  } else if (r === "staff" || r === "team" || r === "mod" || r === "supporter") {
-    return '<span class="badge-rank badge-rank-staff">&#128737; STAFF</span>';
-  } else if (r === "vip") {
-    return '<span class="badge-rank badge-rank-vip">&#128142; VIP</span>';
-  } else if (r === "elite") {
-    return '<span class="badge-rank badge-rank-elite">&#128293; ELITE</span>';
-  } else if (r === "premium") {
-    return '<span class="badge-rank badge-rank-premium">&#11088; PREMIUM</span>';
-  } else {
-    return '<span class="badge-rank badge-rank-kunde">&#127918; KUNDE</span>';
+async function loadHighlights(silent = false, notify = false) {
+  const container = document.getElementById('highlights-grid-container');
+  if(container && !silent && ALL_HIGHLIGHTS.length === 0) {
+    container.innerHTML = '<div style="grid-column: 1/-1;text-align:center;color:#e5a93c;padding:40px;font-size:12px;">&#128260; Lade Highlight Clips...</div>';
   }
+
+  const token = getToken();
+  let loaded = false;
+
+  try {
+    const res = await fetch(`${API_BASE}/highlights.json?nc=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
+    });
+    if(res.ok) {
+      const info = await res.json();
+      if(info && info.content) {
+        ALL_HIGHLIGHTS = JSON.parse(b64_to_utf8(info.content));
+        loaded = true;
+      } else if(Array.isArray(info)) {
+        ALL_HIGHLIGHTS = info;
+        loaded = true;
+      }
+    } else if(res.status === 404) {
+      ALL_HIGHLIGHTS = [];
+      loaded = true;
+    }
+  } catch(_) {}
+
+  if(!loaded) {
+    try {
+      const rawRes = await fetch(`${RAW_BASE}/highlights.json?nc=${Date.now()}`, { cache: 'no-store' });
+      if(rawRes.ok) {
+        ALL_HIGHLIGHTS = await rawRes.json();
+        loaded = true;
+      }
+    } catch(_) {}
+  }
+
+  if(!loaded && ALL_HIGHLIGHTS.length === 0) {
+    ALL_HIGHLIGHTS = [
+      {
+        id: 'hl_demo_1',
+        title: 'Valorant Immortal 1v5 Clutch Ace',
+        game: 'valorant',
+        desc: 'Smooth 12, Head only FOV 4',
+        author: 'Kovak',
+        isCensored: false,
+        rank: 'admin',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        videoType: 'direct',
+        date: '05.09.2026 04:30',
+        likes: 24,
+        likedBy: ['Admin', 'Kovak']
+      }
+    ];
+  }
+
+  filterHighlights();
+  if(notify) showToast('Highlights erfolgreich aktualisiert!', 'ok');
+}
+
+function filterHighlights() {
+  const searchInput = document.getElementById('hl-search-input');
+  const gameFilterEl = document.getElementById('hl-filter-game');
+  const sortSelectEl = document.getElementById('hl-sort-select');
+  const container = document.getElementById('highlights-grid-container');
+  if(!container) return;
+
+  const q = searchInput ? (searchInput.value || '').toLowerCase().trim() : '';
+  const gameFilter = gameFilterEl ? gameFilterEl.value : 'all';
+  const sort = sortSelectEl ? sortSelectEl.value : 'newest';
+
+  let filtered = ALL_HIGHLIGHTS.filter(h => {
+    if(gameFilter !== 'all' && h.game !== gameFilter && h.game !== 'all') return false;
+    if(q) {
+      const matchTitle = (h.title || '').toLowerCase().includes(q);
+      const matchDesc = (h.desc || '').toLowerCase().includes(q);
+      const matchAuthor = (h.isCensored ? 'zensiert anonym' : (h.author || '')).toLowerCase().includes(q);
+      return matchTitle || matchDesc || matchAuthor;
+    }
+    return true;
+  });
+
+  if(sort === 'likes') {
+    filtered.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+  } else {
+    filtered.sort((a, b) => (b.id || '').localeCompare(a.id || ''));
+  }
+
+  if(filtered.length === 0) {
+    container.innerHTML = '<div style="grid-column: 1/-1;text-align:center;color:#64748b;padding:40px;font-size:12px;">Keine Highlight Clips gefunden. Sei der Erste und lade einen Clip hoch!</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(h => {
+    const authorDisplayName = h.isCensored ? '&#128373; [Zensiert / Anonym]' : h.author;
+    const authorAvatar = h.isCensored ? 'https://api.dicebear.com/7.x/bottts/svg?seed=Incognito' : getAvatarUrl(h.author);
+    const hasLiked = h.likedBy && h.likedBy.includes(CURRENT_USER.name);
+    const isOwn = (!h.isCensored && h.author === CURRENT_USER.name) || CURRENT_USER.is_admin;
+
+    let previewHtml = '';
+    if(h.videoType === 'youtube') {
+      let ytId = '';
+      if(h.videoUrl.includes('v=')) ytId = h.videoUrl.split('v=')[1].split('&')[0];
+      else if(h.videoUrl.includes('youtu.be/')) ytId = h.videoUrl.split('youtu.be/')[1].split('?')[0];
+      previewHtml = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}" allowfullscreen></iframe>`;
+    } else {
+      previewHtml = `
+        <video preload="metadata" muted playsinline onclick="openHighlightPlayer('${h.id}')" style="cursor:pointer;">
+          <source src="${h.videoUrl}" type="video/mp4">
+        </video>
+        <div onclick="openHighlightPlayer('${h.id}')" style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;" onmouseover="this.style.background='rgba(0,0,0,0.1)'" onmouseout="this.style.background='rgba(0,0,0,0.3)'">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(229,169,60,0.9);display:flex;align-items:center;justify-content:center;color:#07080c;font-size:20px;box-shadow:0 0 20px rgba(229,169,60,0.5);">&#9658;</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="clip-card">
+        <div class="clip-media-wrap">
+          ${previewHtml}
+        </div>
+        <div class="clip-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="tag-product">${(h.game || 'VALORANT').toUpperCase()}</span>
+            <span style="font-size:10.5px;color:#64748b;">${h.date || ''}</span>
+          </div>
+          <div class="clip-title">${escapeHtml(h.title)}</div>
+          <p style="font-size:11.5px;color:#94a3b8;line-height:1.4;margin:0;">${escapeHtml(h.desc || '')}</p>
+          
+          <div class="clip-footer">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="${authorAvatar}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <b style="color:#f8fafc;font-size:11px;" ${h.isCensored ? '' : `class="clickable-user" onclick="openUserProfileModal('${escapeHtml(h.author)}')"`}>${escapeHtml(authorDisplayName)}</b>
+                  ${h.isCensored ? '<span class="badge-rank badge-rank-vip">&#128373; Anonym</span>' : getRankBadge(h.author, h.rank)}
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button onclick="toggleHighlightLike('${h.id}')" class="quick-pill-btn" style="display:flex;align-items:center;gap:4px;padding:4px 8px;font-size:11px;${hasLiked ? 'background:rgba(244,63,94,0.2);color:#f43f5e;border-color:#f43f5e;' : ''}">
+                <span>${hasLiked ? '&#10084;&#65039;' : '&#9825;'}</span> <span>${h.likes || 0}</span>
+              </button>
+              ${isOwn ? `
+                <button onclick="deleteHighlight('${h.id}')" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:4px 8px;border-radius:5px;font-size:10px;font-weight:800;cursor:pointer;">
+                  &#128465;
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openHighlightPlayer(highlightId) {
+  const h = ALL_HIGHLIGHTS.find(item => item.id === highlightId);
+  if(!h) return;
+  _activePlayerHighlight = h;
+
+  const modal = document.getElementById('highlight-player-modal');
+  document.getElementById('hl-player-title').textContent = h.title;
+  document.getElementById('hl-player-desc').textContent = h.desc || 'Keine Beschreibung';
+  document.getElementById('hl-player-like-count').textContent = h.likes || 0;
+
+  const authorDisplayName = h.isCensored ? '&#128373; [Zensiert / Anonym]' : h.author;
+  const authorAvatar = h.isCensored ? 'https://api.dicebear.com/7.x/bottts/svg?seed=Incognito' : getAvatarUrl(h.author);
+
+  document.getElementById('hl-player-author-name').innerHTML = authorDisplayName;
+  document.getElementById('hl-player-author-avatar').src = authorAvatar;
+  document.getElementById('hl-player-rank-badge').innerHTML = h.isCensored ? '<span class="badge-rank badge-rank-vip">&#128373; Anonym</span>' : getRankBadge(h.author, h.rank);
+
+  const container = document.getElementById('hl-player-video-container');
+  if(h.videoType === 'youtube') {
+    let ytId = '';
+    if(h.videoUrl.includes('v=')) ytId = h.videoUrl.split('v=')[1].split('&')[0];
+    else if(h.videoUrl.includes('youtu.be/')) ytId = h.videoUrl.split('youtu.be/')[1].split('?')[0];
+    container.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen style="width:100%;height:100%;"></iframe>`;
+  } else {
+    container.innerHTML = `
+      <video controls autoplay style="width:100%;height:100%;object-fit:contain;background:#000;">
+        <source src="${h.videoUrl}" type="video/mp4">
+        Dein Browser unterst&uuml;tzt dieses Videoformat nicht.
+      </video>
+    `;
+  }
+
+  if(modal) modal.style.display = 'flex';
+}
+
+function closeHighlightPlayerModal() {
+  const modal = document.getElementById('highlight-player-modal');
+  const container = document.getElementById('hl-player-video-container');
+  if(container) container.innerHTML = '';
+  if(modal) modal.style.display = 'none';
+  _activePlayerHighlight = null;
 }
 
 function toggleHighlightUploadCard() {
-  const card = document.getElementById("highlight-upload-card");
+  const card = document.getElementById('highlight-upload-card');
   if(!card) return;
-  card.style.display = (card.style.display === "none" || card.style.display === "") ? "block" : "none";
+  card.style.display = (card.style.display === 'none' || card.style.display === '') ? 'block' : 'none';
 }
 
 function onHighlightFileSelected(input) {
   if (input.files && input.files[0]) {
     const file = input.files[0];
     if(file.size > 28 * 1024 * 1024) {
-      alert("Video-Datei ist zu groÃŸ fÃ¼r Direkt-Upload (Max 25MB). Bitte nutze einen YouTube/Medal/Streamable Link!");
-      input.value = "";
+      alert('Video-Datei ist zu gro&szlig; f&uuml;r Direkt-Upload (Max 25MB). Bitte nutze einen YouTube/Medal/Streamable Link!');
+      input.value = '';
       return;
     }
     _uploadedHighlightFile = file;
-    document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ " + file.name;
-    document.getElementById("hl-drop-sublabel").textContent = (file.size / (1024*1024)).toFixed(1) + " MB gewÃ¤hlt";
-    document.getElementById("hl-upload-url").value = "";
+    document.getElementById('hl-drop-label').textContent = '&#127916; ' + file.name;
+    document.getElementById('hl-drop-sublabel').textContent = (file.size / (1024*1024)).toFixed(1) + ' MB gew&auml;hlt';
+    document.getElementById('hl-upload-url').value = '';
   }
 }
 
 function handleHighlightFileDrop(e) {
   e.preventDefault();
-  document.getElementById("hl-drop-zone").classList.remove("over");
+  document.getElementById('hl-drop-zone').classList.remove('over');
   if (e.dataTransfer.files && e.dataTransfer.files[0]) {
     const file = e.dataTransfer.files[0];
     if(file.size > 28 * 1024 * 1024) {
-      alert("Video-Datei ist zu groÃŸ (Max 25MB)!");
+      alert('Video-Datei ist zu gro&szlig; (Max 25MB)!');
       return;
     }
     _uploadedHighlightFile = file;
-    document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ " + file.name;
-    document.getElementById("hl-drop-sublabel").textContent = (file.size / (1024*1024)).toFixed(1) + " MB abgelegt";
-    document.getElementById("hl-upload-url").value = "";
+    document.getElementById('hl-drop-label').textContent = '&#127916; ' + file.name;
+    document.getElementById('hl-drop-sublabel').textContent = (file.size / (1024*1024)).toFixed(1) + ' MB abgelegt';
+    document.getElementById('hl-upload-url').value = '';
   }
 }
 
 function onHighlightUrlChanged(val) {
   if(val && val.trim()) {
     _uploadedHighlightFile = null;
-    document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ Video hier ablegen oder klicken";
-    document.getElementById("hl-drop-sublabel").textContent = "Max 25MB (fÃ¼r grÃ¶ÃŸere Clips bitte Link nutzen)";
+    document.getElementById('hl-drop-label').textContent = '&#127916; Video hier ablegen oder klicken';
+    document.getElementById('hl-drop-sublabel').textContent = 'Max 25MB (f&uuml;r gr&ouml;&szlig;ere Clips bitte Link nutzen)';
   }
 }
 
 async function uploadHighlightClip() {
-  const title = (document.getElementById("hl-upload-title").value || "").trim();
-  const game = document.getElementById("hl-upload-game").value;
-  const desc = (document.getElementById("hl-upload-desc").value || "").trim();
-  const urlInput = (document.getElementById("hl-upload-url").value || "").trim();
-  const isCensored = document.getElementById("hl-censor-name-cb").checked;
+  const title = (document.getElementById('hl-upload-title').value || '').trim();
+  const game = document.getElementById('hl-upload-game').value;
+  const desc = (document.getElementById('hl-upload-desc').value || '').trim();
+  const urlInput = (document.getElementById('hl-upload-url').value || '').trim();
+  const isCensored = document.getElementById('hl-censor-name-cb').checked;
   const file = _uploadedHighlightFile;
 
-  if(!title) { alert("Bitte gib einen Titel fÃ¼r das Highlight ein!"); return; }
-  if(!urlInput && !file) { alert("Bitte gib einen Video-Link ein oder wÃ¤hle eine Videodatei aus!"); return; }
+  if(!title) { alert('Bitte gib einen Titel f&uuml;r das Highlight ein!'); return; }
+  if(!urlInput && !file) { alert('Bitte gib einen Video-Link ein oder w&auml;hle eine Videodatei aus!'); return; }
 
-  const btn = document.getElementById("hl-submit-btn");
-  const progWrap = document.getElementById("hl-prog-wrap");
-  const progFill = document.getElementById("hl-prog-fill");
-  const progLbl = document.getElementById("hl-prog-lbl");
+  const btn = document.getElementById('hl-submit-btn');
+  const progWrap = document.getElementById('hl-prog-wrap');
+  const progFill = document.getElementById('hl-prog-fill');
+  const progLbl = document.getElementById('hl-prog-lbl');
 
   btn.disabled = true;
-  progWrap.style.display = "block";
-  progFill.style.width = "25%";
-  progLbl.textContent = "Verarbeite Highlight Clip...";
+  progWrap.style.display = 'block';
+  progFill.style.width = '25%';
+  progLbl.textContent = 'Verarbeite Highlight Clip...';
 
   let videoUrl = urlInput;
-  let videoType = "link";
+  let videoType = 'link';
 
   if(file) {
-    progFill.style.width = "50%";
-    progLbl.textContent = "Lese Video-Datei...";
+    progFill.style.width = '50%';
+    progLbl.textContent = 'Lese Video-Datei...';
     const reader = new FileReader();
     reader.onload = async function(e) {
       const b64Data = e.target.result;
       videoUrl = b64Data;
-      videoType = "direct";
-      finishHighlightUpload();
+      videoType = 'direct';
+      await finishHighlightUpload();
     };
     reader.readAsDataURL(file);
     return;
   } else {
-    if(urlInput.includes("youtube.com") || urlInput.includes("youtu.be")) videoType = "youtube";
-    else if(urlInput.includes("medal.tv")) videoType = "medal";
-    else if(urlInput.includes("streamable.com")) videoType = "streamable";
-    else videoType = "direct";
-    finishHighlightUpload();
+    if(urlInput.includes('youtube.com') || urlInput.includes('youtu.be')) videoType = 'youtube';
+    else if(urlInput.includes('medal.tv')) videoType = 'medal';
+    else if(urlInput.includes('streamable.com')) videoType = 'streamable';
+    else videoType = 'direct';
+    await finishHighlightUpload();
   }
 
   async function finishHighlightUpload() {
-    progFill.style.width = "75%";
-    progLbl.textContent = "Lade in HySchool Cloud hoch...";
+    progFill.style.width = '75%';
+    progLbl.textContent = 'Lade in HySchool Cloud hoch...';
 
     const newHighlight = {
-      id: "hl_" + Date.now(),
+      id: 'hl_' + Date.now(),
       title: title,
       game: game,
-      desc: desc || "Keine Beschreibung",
+      desc: desc || 'Keine Beschreibung',
       author: CURRENT_USER.name,
       isCensored: isCensored,
-      censoredName: "[Zensiert ðŸ”’]",
-      rank: CURRENT_USER.role ? CURRENT_USER.role.toLowerCase() : "admin",
+      censoredName: '[Zensiert &#128373;]',
+      rank: CURRENT_USER.role ? CURRENT_USER.role.toLowerCase() : 'admin',
       videoUrl: videoUrl,
       videoType: videoType,
-      date: new Date().toLocaleDateString("de-DE") + " " + new Date().toLocaleTimeString("de-DE", {hour:'2-digit', minute:'2-digit'}),
+      date: new Date().toLocaleDateString('de-DE') + ' ' + new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}),
       likes: 1,
       likedBy: [CURRENT_USER.name]
     };
@@ -6303,27 +6488,27 @@ async function uploadHighlightClip() {
     try {
       const fullJson = JSON.stringify(ALL_HIGHLIGHTS, null, 2);
       const finalB64 = utf8_to_b64(fullJson);
-      await uploadFileToGitHub("highlights.json", finalB64, "Upload Highlight: [" + CURRENT_USER.name + "] " + title);
+      await uploadFileToGitHub('highlights.json', finalB64, 'Upload Highlight: [' + CURRENT_USER.name + '] ' + title);
 
-      progFill.style.width = "100%";
-      progLbl.textContent = "Highlight erfolgreich verÃ¶ffentlicht!";
-      showToast("Highlight \"" + title + "\" verÃ¶ffentlicht!", "ok");
+      progFill.style.width = '100%';
+      progLbl.textContent = 'Highlight erfolgreich ver&ouml;ffentlicht!';
+      showToast('Highlight "' + title + '" ver&ouml;ffentlicht!', 'ok');
 
-      document.getElementById("hl-upload-title").value = "";
-      document.getElementById("hl-upload-desc").value = "";
-      document.getElementById("hl-upload-url").value = "";
-      document.getElementById("hl-file-input").value = "";
-      document.getElementById("hl-censor-name-cb").checked = false;
-      document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ Video hier ablegen oder klicken";
-      document.getElementById("hl-drop-sublabel").textContent = "Max 25MB (fÃ¼r grÃ¶ÃŸere Clips bitte Link nutzen)";
+      document.getElementById('hl-upload-title').value = '';
+      document.getElementById('hl-upload-desc').value = '';
+      document.getElementById('hl-upload-url').value = '';
+      document.getElementById('hl-file-input').value = '';
+      document.getElementById('hl-censor-name-cb').checked = false;
+      document.getElementById('hl-drop-label').textContent = '&#127916; Video hier ablegen oder klicken';
+      document.getElementById('hl-drop-sublabel').textContent = 'Max 25MB (f&uuml;r gr&ouml;&szlig;ere Clips bitte Link nutzen)';
       _uploadedHighlightFile = null;
       toggleHighlightUploadCard();
     } catch(err) {
       console.error(err);
-      showToast("Fehler beim VerÃ¶ffentlichen: " + err.message, "err");
+      showToast('Fehler beim Ver&ouml;ffentlichen: ' + err.message, 'err');
     } finally {
       setTimeout(() => {
-        progWrap.style.display = "none";
+        progWrap.style.display = 'none';
         btn.disabled = false;
       }, 1500);
     }
@@ -6349,16 +6534,16 @@ async function toggleHighlightLike(highlightId) {
   try {
     const fullJson = JSON.stringify(ALL_HIGHLIGHTS, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub("highlights.json", finalB64, "Like Highlight: " + h.title);
+    await uploadFileToGitHub('highlights.json', finalB64, 'Like Highlight: ' + h.title);
   } catch(e) {
-    console.error("Like sync error:", e);
+    console.error('Like sync error:', e);
   }
 }
 
 function toggleHighlightLikeFromModal() {
   if(_activePlayerHighlight) {
     toggleHighlightLike(_activePlayerHighlight.id);
-    document.getElementById("hl-player-like-count").textContent = _activePlayerHighlight.likes || 0;
+    document.getElementById('hl-player-like-count').textContent = _activePlayerHighlight.likes || 0;
   }
 }
 
@@ -6366,20 +6551,21 @@ async function deleteHighlight(highlightId) {
   const h = ALL_HIGHLIGHTS.find(item => item.id === highlightId);
   if(!h) return;
 
-  if(!confirm("MÃ¶chtest du das Highlight \"" + h.title + "\" wirklich lÃ¶schen?")) return;
+  if(!confirm('M&ouml;chtest du das Highlight "' + h.title + '" wirklich l&ouml;schen?')) return;
 
   ALL_HIGHLIGHTS = ALL_HIGHLIGHTS.filter(item => item.id !== highlightId);
   filterHighlights();
-  showToast("Highlight gelÃ¶scht!", "ok");
+  showToast('Highlight gel&ouml;scht!', 'ok');
 
   try {
     const fullJson = JSON.stringify(ALL_HIGHLIGHTS, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub("highlights.json", finalB64, "Delete Highlight: " + h.title);
+    await uploadFileToGitHub('highlights.json', finalB64, 'Delete Highlight: ' + h.title);
   } catch(e) {
-    showToast("Cloud-Sync Fehler: " + e.message, "err");
+    showToast('Cloud-Sync Fehler: ' + e.message, 'err');
   }
 }
+
 </script>
 
 </body>
