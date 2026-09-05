@@ -10,6 +10,15 @@
       "premium"
     ],
     "joined": "01.01.2026",
-    "guestbook": []
+    "guestbook": [
+      {
+        "id": "gb_1788644486468_b8oh",
+        "author": "ADMIN",
+        "author_key": "",
+        "text": "asfsa",
+        "time": "05.09.2026 23:41",
+        "timestamp": 1788644486468
+      }
+    ]
   }
 }
