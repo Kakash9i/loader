@@ -1,28 +1,5 @@
 [
   {
-    "id": "tkt_1788587513236",
-    "customer": "marc",
-    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
-    "topic": "wesaefgaw",
-    "game": "VALORANT",
-    "description": "dasgda",
-    "status": "closed",
-    "claimedBy": null,
-    "claimedByRank": null,
-    "createdAt": "05.09.2026 07:51",
-    "closedAt": "5.9.2026",
-    "messages": [
-      {
-        "id": "tmsg_1788587643287",
-        "user": "marc",
-        "rank": "kunde",
-        "is_staff": false,
-        "text": "yo",
-        "time": "07:54"
-      }
-    ]
-  },
-  {
     "id": "tkt_1788587682030",
     "customer": "marc",
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
