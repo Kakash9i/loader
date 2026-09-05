@@ -37,6 +37,13 @@
         "text": "Du wurdest erfolgreich freigeschaltet! Viel Spaß mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.",
         "time": "11:11",
         "timestamp": 1788599470495
+      },
+      {
+        "sender": "Admin",
+        "role": "Inhaber",
+        "text": "Dein HWID-Reset wurde erfolgreich durchgeführt. Du kannst dich nun auf deinem Gerät im Loader einloggen.",
+        "time": "11:11",
+        "timestamp": 1788599476770
       }
     ]
   },
