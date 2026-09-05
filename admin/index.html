@@ -2383,6 +2383,11 @@ function applyUserPermissions() {
   const dashUser = document.getElementById("cfg-dash-username");
   const dashRole = document.getElementById("cfg-dash-role-badge");
   const userBadge = document.getElementById("user-badge");
+  const dashImg = document.getElementById("dash-avatar-img");
+
+  if(dashImg && typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.name) {
+    dashImg.src = getAvatarUrl(CURRENT_USER.name);
+  }
 
   if(dashUser) dashUser.textContent = CURRENT_USER.name;
   if(dashRole) dashRole.innerHTML = getRankBadge(CURRENT_USER.name, CURRENT_USER.role);
@@ -5470,12 +5475,22 @@ async function loadProfiles() {
       }
     }
   } catch(_) {}
+
+  const dashImg = document.getElementById("dash-avatar-img");
+  if(dashImg && typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.name) {
+    dashImg.src = getAvatarUrl(CURRENT_USER.name);
+  }
 }
 
 function getUserProfile(usernameOrKey) {
   if(!usernameOrKey) return null;
   const direct = USER_PROFILES[usernameOrKey];
   if(direct) return direct;
+
+  const upperKey = usernameOrKey.toUpperCase();
+  if(USER_PROFILES[upperKey]) return USER_PROFILES[upperKey];
+  const lowerKey = usernameOrKey.toLowerCase();
+  if(USER_PROFILES[lowerKey]) return USER_PROFILES[lowerKey];
 
   const values = Object.values(USER_PROFILES);
   const found = values.find(p => (p.username && p.username.toLowerCase() === usernameOrKey.toLowerCase()) || (p.key && p.key.toUpperCase() === usernameOrKey.toUpperCase()));
