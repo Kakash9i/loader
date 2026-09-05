@@ -1643,7 +1643,7 @@
           <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;text-transform:uppercase;">&#128100; EINGELOGGTER ACCOUNT</div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
             <span id="cfg-dash-username" style="color:#ffffff;font-size:15px;font-weight:900;">Admin</span>
-            <span id="cfg-dash-role-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:900;">👑 Inhaber</span>
+            <span id="cfg-dash-role-badge"><span class="badge-rank badge-rank-admin">&#128081; INHABER</span></span>
           </div>
         </div>
       </div>
@@ -1653,7 +1653,7 @@
           <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">&#128273; AKTIVER LICENSE KEY</div>
           <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
             <span id="cfg-dash-key" class="tag-key-box" style="font-size:11px;">MASTER-ADMIN</span>
-            <button onclick="copyCurrentLicenseKey()" class="quick-pill-btn" style="padding:3px 8px;font-size:10px;">📋 Kopieren</button>
+            <button onclick="copyCurrentLicenseKey()" class="quick-pill-btn" style="padding:3px 8px;font-size:10px;">&#128203; Kopieren</button>
           </div>
         </div>
 
@@ -2392,14 +2392,14 @@ function applyUserPermissions() {
     if(CURRENT_USER.license) {
       const lic = CURRENT_USER.license;
       if(lic.duration === "lifetime") {
-        dashExpiry.innerHTML = `<span style="color:#10b981;">♾️ Lifetime (Unbegrenzt)</span>`;
+        dashExpiry.innerHTML = `<span style="color:#10b981;">&#8734; Lifetime (Unbegrenzt)</span>`;
       } else if(lic.expires_at) {
-        dashExpiry.innerHTML = `<span style="color:#e5a93c;">⏳ Bis ${lic.expires_at}</span>`;
+        dashExpiry.innerHTML = `<span style="color:#e5a93c;">&#9203; Bis ${lic.expires_at}</span>`;
       } else {
-        dashExpiry.innerHTML = `<span style="color:#10b981;">🟢 ${lic.duration_label || 'Aktiv'}</span>`;
+        dashExpiry.innerHTML = `<span style="color:#10b981;">&#9989; ${lic.duration_label || 'Aktiv'}</span>`;
       }
     } else {
-      dashExpiry.innerHTML = `<span style="color:#10b981;">♾️ Lifetime / Unbegrenzt</span>`;
+      dashExpiry.innerHTML = `<span style="color:#10b981;">&#8734; Lifetime / Unbegrenzt</span>`;
     }
   }
 
