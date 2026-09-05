@@ -1,39 +1,5 @@
 [
   {
-    "id": "TICK-MTOYNXX9",
-    "customerName": "marc",
-    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
-    "topic": "HWID Reset",
-    "description": "saa",
-    "status": "closed",
-    "assignedTo": "ADMIN",
-    "createdAt": "2026-09-05T22:35:10.077Z",
-    "closedAt": "2026-09-05T22:45:29.001Z",
-    "messages": [
-      {
-        "sender": "marc",
-        "role": "Kunde",
-        "text": "[Ticket Erstellt: HWID Reset]\nsaa",
-        "time": "00:35",
-        "timestamp": 1788647710078
-      },
-      {
-        "sender": "ADMIN",
-        "role": "Inhaber",
-        "text": "Hey! Mein Name ist ADMIN und ich habe dein Ticket soeben übernommen. Wie kann ich dir heute weiterhelfen? &#128100;",
-        "time": "00:45",
-        "timestamp": 1788648317020
-      },
-      {
-        "sender": "ADMIN",
-        "role": "Inhaber",
-        "text": "[Info: Ticket wurde geschlossen und wird nach 24h gelöscht]",
-        "time": "00:45",
-        "timestamp": 1788648329002
-      }
-    ]
-  },
-  {
     "id": "TICK-MTOXD4PZ",
     "customerName": "marc",
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
