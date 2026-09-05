@@ -97,6 +97,14 @@
         "is_staff": false,
         "text": "hwid",
         "time": "07:55"
+      },
+      {
+        "id": "tmsg_1788587711647",
+        "user": "Admin",
+        "rank": "Inhaber",
+        "is_staff": true,
+        "text": "alles klar",
+        "time": "07:55"
       }
     ]
   }
