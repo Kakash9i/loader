@@ -1,4 +1,11 @@
 {
+  "HYS-ALL-14D-UABB-8GXX": {
+    "valorant": true,
+    "apex": true,
+    "tft_helper": true,
+    "naraka": true,
+    "coc": true
+  },
   "HYS-VAL-14D-JFTU-O6W3": {
     "valorant": true,
     "apex": false,
