@@ -728,15 +728,17 @@
 <div id="login-screen">
   <div class="login-box">
     <h1>HYSCHOOL</h1>
-    <p>KUNDEN PORTAL &amp; CONFIG CLOUD</p>
-    <input type="text" id="key-input" placeholder="LIZENZSCHLÜSSEL EINGEBEN" onkeydown="if(event.key==='Enter')doCustomerLogin()" autofocus autocomplete="off">
-    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px;font-size:11px;color:#64748b;">
-      <input type="checkbox" id="save-key-cb" checked style="width:auto;margin:0;cursor:pointer;">
-      <label for="save-key-cb" style="cursor:pointer;user-select:none;">Lizenzschlüssel auf diesem PC speichern</label>
+    <p>ADMIN PANEL</p>
+    <input type="text" id="user-input" placeholder="Benutzername" onkeydown="if(event.key==='Enter')document.getElementById('pw-input').focus()">
+    <input type="password" id="pw-input" placeholder="Passwort" onkeydown="if(event.key==='Enter')doLogin()">
+    <div style="display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-bottom:16px;font-size:11px;color:#64748b;">
+      <input type="checkbox" id="save-pw-cb" checked style="width:auto;margin:0;cursor:pointer;">
+      <label for="save-pw-cb" style="cursor:pointer;user-select:none;">Zugangsdaten speichern</label>
     </div>
-    <button onclick="doCustomerLogin()" id="customer-login-btn">EINLOGGEN</button>
-    <div id="login-error"></div>
+    <button onclick="doLogin()">LOGIN</button>
+    <div id="login-error">Falscher Benutzername oder Passwort!</div>
   </div>
+</div>
 </div>
 
 <div id="toast-msg"></div>
