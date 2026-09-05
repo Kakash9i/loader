@@ -170,6 +170,13 @@
         "text": "[Info: ADMIN hat das Support Ticket übernommen]",
         "time": "23:05",
         "timestamp": 1788642304171
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Du wurdest erfolgreich freigeschaltet! Viel Spaß mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.",
+        "time": "23:09",
+        "timestamp": 1788642585068
       }
     ]
   },
