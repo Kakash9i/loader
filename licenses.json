@@ -1,24 +1,8 @@
 [
   {
-    "key": "HYS-VAL-14D-U30Q-SQW2",
+    "key": "HYS-ALL-14D-85QR-MPFM",
     "product": "valorant",
     "product_name": "VALORANT",
-    "duration": "14",
-    "duration_label": "14 Tage",
-    "used": false,
-    "paused": false,
-    "used_by": "dnz",
-    "created_by": "Admin",
-    "hwid": "",
-    "created_at": "5.9.2026, 02:01:34",
-    "first_used_at": "",
-    "expires_at": "",
-    "note": "dnz"
-  },
-  {
-    "key": "HYS-ALL-14D-85QR-MPFM",
-    "product": "ALL",
-    "product_name": "ALL CHEATS",
     "duration": "14",
     "duration_label": "14 Tage",
     "used": false,
@@ -33,8 +17,8 @@
   },
   {
     "key": "HYS-VAL-1D-HS9E-FOKL",
-    "product": "valorant",
-    "product_name": "VALORANT",
+    "product": "ALL",
+    "product_name": "ALL CHEATS",
     "duration": "lifetime",
     "duration_label": "Lifetime",
     "used": true,
