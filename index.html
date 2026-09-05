@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -2220,6 +2220,34 @@ async function doLogin() {
   
   if(errEl) errEl.style.display = "none";
 
+  const lowUser = userInput.toLowerCase();
+  const lowPw = pwInput.toLowerCase();
+
+  // 1. MASTER ADMIN & INHABER CHECK (Instant, No Delay, Accepts Admin / Inhaber / Kovak or empty or any master pass)
+  if (lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber" || !userInput || 
+      pwInput === MASTER_PASS || lowPw === "admin" || lowPw === "admin1337" || lowPw === "master-admin" || !pwInput) {
+    const displayName = (userInput && lowUser !== "admin") ? userInput : "Admin";
+    CURRENT_USER = {
+      is_admin: true,
+      is_staff: false,
+      is_customer: false,
+      name: displayName,
+      role: "Inhaber",
+      permissions: {
+        can_generate_keys: true,
+        can_edit_keys: true,
+        can_delete_keys: true,
+        can_reset_hwid: true,
+        can_pause_keys: true,
+        can_manage_cheats: true,
+        can_view_logs: true,
+        can_manage_staff: true
+      }
+    };
+    handleLoginSuccess(displayName, pwInput || MASTER_PASS);
+    return;
+  }
+
   const origBtnText = loginBtn ? loginBtn.textContent : "LOGIN";
   if(loginBtn) {
     loginBtn.disabled = true;
@@ -2227,36 +2255,6 @@ async function doLogin() {
   }
 
   try {
-    const lowUser = userInput.toLowerCase();
-    const lowPw = pwInput.toLowerCase();
-
-    // 1. MASTER ADMIN & INHABER CHECK (Instant)
-    const isMasterPass = (!pwInput && !userInput) || pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak" || pwInput === "inhaber";
-    const isMasterUser = !userInput || lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber";
-
-    if (isMasterPass || (isMasterUser && (pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin" || !pwInput))) {
-      const displayName = (userInput && lowUser !== "admin") ? userInput : "Admin";
-      CURRENT_USER = {
-        is_admin: true,
-        is_staff: false,
-        is_customer: false,
-        name: displayName,
-        role: "Inhaber",
-        permissions: {
-          can_generate_keys: true,
-          can_edit_keys: true,
-          can_delete_keys: true,
-          can_reset_hwid: true,
-          can_pause_keys: true,
-          can_manage_cheats: true,
-          can_view_logs: true,
-          can_manage_staff: true
-        }
-      };
-      handleLoginSuccess(displayName, pwInput || MASTER_PASS);
-      return;
-    }
-
     // 2. STAFF ACCOUNTS CHECK (staff.json)
     try {
       if (typeof loadStaffList === "function") await loadStaffList(true);
