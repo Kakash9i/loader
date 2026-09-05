@@ -1158,12 +1158,24 @@
 <div id="main-panel">
   <div class="header">
     <h1>HYSCHOOL ADMIN PANEL <span id="user-badge" style="background:#141724;color:#e5a93c;border:1px solid #272d40;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;">👑 INHABER (ADMIN)</span></h1>
-    <div style="display:flex;align-items:center;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <div class="status-indicator">
         <span class="blink-dot"></span>
         <span id="hdr-status">SYSTEM ONLINE</span>
       </div>
-      <button onclick="doLogout()" style="background:#141724;border:1px solid #272d40;color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;">🚪 LOGOUT</button>
+
+      <!-- PROFILE & SETTINGS BUTTONS -->
+      <button onclick="openOwnProfileModal()" class="btn-nav-action" style="background:#121624;border:1px solid #232c42;color:#cbd5e1;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+        <span style="color:#10b981;">ðŸ‘¤</span> MEIN PROFIL
+      </button>
+
+      <button onclick="openSettingsModal()" class="btn-nav-action" style="background:#121624;border:1px solid #232c42;color:#cbd5e1;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+        <span style="color:#e5a93c;">âš™ï¸</span> EINSTELLUNGEN
+      </button>
+
+      <button onclick="doLogout()" style="background:#141724;border:1px solid #272d40;color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
+        <span>ðŸšª</span> LOGOUT
+      </button>
     </div>
   </div>
 
