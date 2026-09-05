@@ -1,48 +1,6 @@
 [
   {
-    "time": "5.9.2026, 02:02:47",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-85QR-MPFM",
-    "details": "Produkt: VALORANT, Dauer: 7 Tage (Woche), Ablauf: '22.09.2026 02:02', Status: active"
-  },
-  {
-    "time": "5.9.2026, 02:02:42",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-30D-CS0P-BOOM",
-    "details": "Produkt: VALORANT, Dauer: 7 Tage (Woche), Ablauf: '20.09.2026 02:02', Status: active"
-  },
-  {
-    "time": "5.9.2026, 02:02:29",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-85QR-MPFM",
-    "details": "Produkt: VALORANT, Dauer: 7 Tage (Woche), Ablauf: '16.09.2026 02:02', Status: active"
-  },
-  {
-    "time": "5.9.2026, 02:02:22",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-85QR-MPFM",
-    "details": "Produkt: VALORANT, Dauer: 7 Tage (Woche), Ablauf: '12.09.2026 02:02', Status: active"
-  },
-  {
-    "time": "5.9.2026, 02:02:17",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-30D-CS0P-BOOM",
-    "details": "Produkt: VALORANT, Dauer: 7 Tage (Woche), Ablauf: '12.09.2026 02:02', Status: active"
-  },
-  {
-    "time": "5.9.2026, 02:02:02",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_CREATED",
-    "target": "HYS-VAL-30D-CS0P-BOOM",
-    "details": "1x Key (VALORANT, 30 Tage (1 Monat)) generiert für 'dnz'"
-  },
-  {
-    "time": "5.9.2026, 02:01:50",
+    "time": "5.9.2026, 02:02:49",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
