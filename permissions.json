@@ -1,10 +1,10 @@
 {
   "HYS-VAL-14D-NTDU-REOQ": {
     "valorant": true,
-    "apex": true,
-    "tft_helper": true,
-    "naraka": true,
-    "coc": true
+    "apex": false,
+    "tft_helper": false,
+    "naraka": false,
+    "coc": false
   },
   "HYS-ALL-14D-UABB-8GXX": {
     "valorant": true,
