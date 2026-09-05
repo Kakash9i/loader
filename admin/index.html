@@ -260,12 +260,12 @@
   .prog-lbl.err { color: #f43f5e; }
 
   /* LUXURY TABLE & CARD LIST */
-  .logs-table-wrap { overflow-x: hidden; border: 1px solid #1a1e2b; border-radius: 8px; background: #0c0d13; }
-  .logs-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; table-layout: fixed; }
+  .logs-table-wrap { overflow-x: auto; border: 1px solid #1a1e2b; border-radius: 8px; background: #0c0d13; }
+  .logs-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: left; }
   .logs-table th { 
     background: #10121a; 
     color: #e5a93c; 
-    padding: 10px 8px; 
+    padding: 12px 14px; 
     font-weight: 800; 
     letter-spacing: 0.5px; 
     border-bottom: 1px solid #1a1e2b; 
@@ -273,7 +273,7 @@
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .logs-table td { padding: 9px 8px; border-bottom: 1px solid #161822; vertical-align: middle; overflow: hidden; }
+  .logs-table td { padding: 12px 14px; border-bottom: 1px solid #161822; vertical-align: middle; }
   .logs-table tr:last-child td { border-bottom: none; }
   .logs-table tr:hover td { background: #121520; }
 
@@ -2405,7 +2405,7 @@ function applyUserPermissions() {
 
   if(dashCheats) {
     if(CURRENT_USER.is_admin) {
-      dashCheats.innerHTML = `<span class="tag-product">👑 ALLE CHEATS FREIGESCHALTET</span>`;
+      dashCheats.innerHTML = `<span class="tag-product">&#128081; ALLE CHEATS</span>`;
     } else if(CURRENT_USER.key) {
       const defPerms = getDefaultPermissionsForKey(CURRENT_USER.key, CURRENT_USER.license);
       const curPerms = USER_PERMISSIONS[CURRENT_USER.key] || defPerms;
@@ -6057,7 +6057,7 @@ function filterUserConfigs() {
 
     return `
       <tr>
-        <td>
+        <td style="min-width:180px;">
           <div style="display:flex;align-items:center;gap:8px;">
             ${extBadge}
             <div>
@@ -6066,9 +6066,9 @@ function filterUserConfigs() {
             </div>
           </div>
         </td>
-        <td>${gameTags[c.game] || `<span class="tag-product">${(c.game || 'VALORANT').toUpperCase()}</span>`}</td>
-        <td style="color:#cbd5e1;font-size:11px;">${escapeHtml(c.desc || 'Keine Beschreibung')}</td>
-        <td>
+        <td style="white-space:nowrap;min-width:110px;">${gameTags[c.game] || `<span class="tag-product">${(c.game || 'VALORANT').toUpperCase()}</span>`}</td>
+        <td style="color:#cbd5e1;font-size:11px;min-width:130px;">${escapeHtml(c.desc || 'Keine Beschreibung')}</td>
+        <td style="white-space:nowrap;min-width:150px;">
           <div style="display:flex;align-items:center;gap:6px;">
             <img src="${authorAvatar}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
             <span class="clickable-user" onclick="openUserProfileModal('${escapeHtml(c.user || 'Kunde')}')" style="font-weight:700;color:#cbd5e1;">${escapeHtml(c.user || 'Kunde')}</span>
@@ -6076,16 +6076,16 @@ function filterUserConfigs() {
           </div>
           <div style="font-size:10px;color:#64748b;margin-top:2px;">${c.date || ''}</div>
         </td>
-        <td style="text-align:right;">
-          <div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
-            <button onclick="downloadConfig('${c.id}')" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:6px 12px;border-radius:5px;font-size:10.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+        <td style="text-align:right;white-space:nowrap;min-width:210px;">
+          <div style="display:inline-flex;gap:6px;justify-content:flex-end;align-items:center;">
+            <button onclick="downloadConfig('${c.id}')" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:6px 12px;border-radius:5px;font-size:10.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;">
               ⬇️ Download
             </button>
-            <button onclick="previewConfig('${c.id}')" style="background:#141826;border:1px solid #232c42;color:#cbd5e1;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;">
+            <button onclick="previewConfig('${c.id}')" style="background:#141826;border:1px solid #232c42;color:#cbd5e1;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">
               👁️ Vorschau
             </button>
             ${isOwn ? `
-              <button onclick="deleteUserConfig('${c.id}')" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;">
+              <button onclick="deleteUserConfig('${c.id}')" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">
                 🗑️
               </button>
             ` : ''}
