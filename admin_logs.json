@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 02:36:34",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "Produkt: ALL CHEATS, Dauer: Lifetime, Ablauf: 'Unbenutzt', Status: active"
+  },
+  {
     "time": "5.9.2026, 02:35:34",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
