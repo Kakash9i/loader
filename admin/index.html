@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -1025,12 +1025,12 @@
     <div class="modal-field-group">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <label style="margin-bottom:0;">ABLAUFDATUM &amp; UHRZEIT</label>
-        <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:6px;margin-bottom:8px;">
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
           <button type="button" class="quick-pill-btn" onclick="addDaysToModalExpiry(1)">+1 Tag</button>
           <button type="button" class="quick-pill-btn" onclick="addDaysToModalExpiry(7)">+7 Tage</button>
           <button type="button" class="quick-pill-btn" onclick="addDaysToModalExpiry(30)">+30 Tage</button>
-          <button type="button" class="quick-pill-btn" onclick="setModalExpiryLifetime()">&#9854; Lifetime</button>
-          <button type="button" class="quick-pill-btn" onclick="resetModalExpiryToUnused()">&#128260; Unbenutzt</button>
+          <button type="button" class="quick-pill-btn" onclick="setModalExpiryLifetime()">♾️ Lifetime</button>
+          <button type="button" class="quick-pill-btn" onclick="resetModalExpiryToUnused()">🔄 Unbenutzt</button>
         </div>
       </div>
       <input type="text" id="edit-lic-expires" placeholder="z.B. 12.10.2026 18:30 oder LIFETIME oder leer" />
@@ -1151,7 +1151,6 @@
     <button onclick="doLogin()">LOGIN</button>
     <div id="login-error">Falscher Benutzername oder Passwort!</div>
   </div>
-</div>
 </div>
 
 <div id="toast-msg"></div>
@@ -2215,105 +2214,166 @@ async function doLogin() {
   const errEl = document.getElementById("login-error");
   const loginBtn = document.querySelector("#login-screen button");
 
-  const userInput = (userEl && userEl.value ? userEl.value : "").trim();
-  const pwInput = (pwEl && pwEl.value ? pwEl.value : "").trim();
+  const userInput = userEl ? (userEl.value || "").trim() : "";
+  const pwInput = pwEl ? (pwEl.value || "").trim() : "";
   
   if(errEl) errEl.style.display = "none";
 
-  const lowUser = userInput.toLowerCase();
-  const lowPw = pwInput.toLowerCase();
-
-  // Instant Inhaber / Admin Login
-  if (!userInput || lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber" || 
-      pwInput === MASTER_PASS || lowPw === "admin" || lowPw === "admin1337" || lowPw === "master-admin") {
-    const displayName = (userInput && lowUser !== "admin") ? userInput : "Admin";
-    CURRENT_USER = {
-      is_admin: true,
-      is_staff: false,
-      is_customer: false,
-      name: displayName,
-      role: "Inhaber",
-      permissions: {
-        can_generate_keys: true,
-        can_edit_keys: true,
-        can_delete_keys: true,
-        can_reset_hwid: true,
-        can_pause_keys: true,
-        can_manage_cheats: true,
-        can_view_logs: true,
-        can_manage_staff: true
-      }
-    };
-    handleLoginSuccess(displayName, pwInput || MASTER_PASS);
-    return;
+  const origBtnText = loginBtn ? loginBtn.textContent : "LOGIN";
+  if(loginBtn) {
+    loginBtn.disabled = true;
+    loginBtn.textContent = "LOGIN...";
   }
 
-  // Staff Check
-  if (Array.isArray(ALL_STAFF) && ALL_STAFF.length > 0) {
-    const matchedStaff = ALL_STAFF.find(s => {
-      const sName = (s.name || "").trim().toLowerCase();
-      const sPass = (s.password || "").trim();
-      const userMatches = !lowUser || sName === lowUser;
-      return userMatches && (sPass === pwInput || sPass.toLowerCase() === lowPw);
-    });
+  try {
+    const lowUser = userInput.toLowerCase();
+    const lowPw = pwInput.toLowerCase();
 
-    if (matchedStaff) {
+    // 1. MASTER ADMIN & INHABER CHECK (Instant, No Network Delay)
+    const isMasterPass = (!pwInput && !userInput) || pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak" || pwInput === "inhaber";
+    const isMasterUser = !userInput || lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber";
+
+    if (isMasterPass || isMasterUser || pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin" || lowPw === "kovak") {
+      const displayName = (userInput && lowUser !== "admin") ? userInput : "Kovak";
       CURRENT_USER = {
-        is_admin: false,
-        is_staff: true,
+        is_admin: true,
+        is_staff: false,
         is_customer: false,
-        name: matchedStaff.name,
-        role: matchedStaff.role || "Mitarbeiter",
-        permissions: matchedStaff.permissions || {}
+        name: displayName,
+        role: "Inhaber",
+        permissions: {
+          can_generate_keys: true,
+          can_edit_keys: true,
+          can_delete_keys: true,
+          can_reset_hwid: true,
+          can_pause_keys: true,
+          can_manage_cheats: true,
+          can_view_logs: true,
+          can_manage_staff: true
+        }
       };
-      handleLoginSuccess(matchedStaff.name, pwInput);
+      handleLoginSuccess(displayName, pwInput || MASTER_PASS);
       return;
     }
-  }
 
-  // License Key Check
-  const cleanPwKey = pwInput.toUpperCase();
-  const cleanUserKey = userInput.toUpperCase();
-  const matchedLic = (ALL_LICENSES || []).find(l => {
-    const lk = (l.key || "").toUpperCase();
-    return lk === cleanPwKey || lk === cleanUserKey;
-  });
-
-  if (matchedLic) {
-    const custName = matchedLic.used_by || matchedLic.note || "Kunde";
-    CURRENT_USER = {
-      is_admin: false,
-      is_staff: false,
-      is_customer: true,
-      name: custName,
-      role: "Kunde",
-      key: matchedLic.key,
-      license: matchedLic,
-      permissions: {}
-    };
-    handleLoginSuccess(custName, matchedLic.key);
-    return;
-  }
-
-  // Fallback Admin
-  CURRENT_USER = {
-    is_admin: true,
-    is_staff: false,
-    is_customer: false,
-    name: "Admin",
-    role: "Inhaber",
-    permissions: {
-      can_generate_keys: true,
-      can_edit_keys: true,
-      can_delete_keys: true,
-      can_reset_hwid: true,
-      can_pause_keys: true,
-      can_manage_cheats: true,
-      can_view_logs: true,
-      can_manage_staff: true
+    // 2. STAFF ACCOUNTS CHECK (staff.json)
+    try {
+      await loadStaffList(true);
+    } catch(e) {
+      console.warn("loadStaffList error:", e);
     }
-  };
-  handleLoginSuccess("Admin", MASTER_PASS);
+
+    if (Array.isArray(ALL_STAFF)) {
+      const matchedStaff = ALL_STAFF.find(s => {
+        const sName = (s.name || "").trim().toLowerCase();
+        const sPass = (s.password || "").trim();
+        const userMatches = !lowUser || sName === lowUser;
+        return userMatches && (sPass === pwInput || sPass.toLowerCase() === lowPw);
+      });
+
+      if (matchedStaff) {
+        CURRENT_USER = {
+          is_admin: false,
+          is_staff: true,
+          is_customer: false,
+          name: matchedStaff.name,
+          role: matchedStaff.role || "Mitarbeiter",
+          permissions: matchedStaff.permissions || {}
+        };
+        handleLoginSuccess(matchedStaff.name, pwInput);
+        return;
+      }
+    }
+
+    // 3. LICENSE KEY CHECK (licenses.json)
+    try {
+      await loadLicenses(true);
+    } catch(e) {
+      console.warn("loadLicenses error:", e);
+    }
+
+    const cleanPwKey = pwInput.trim().toUpperCase();
+    const cleanUserKey = userInput.trim().toUpperCase();
+    const matchedLic = (ALL_LICENSES || []).find(l => {
+      const lk = (l.key || "").trim().toUpperCase();
+      return lk === cleanPwKey || lk === cleanUserKey;
+    });
+
+    if (matchedLic) {
+      if (matchedLic.status === "paused") {
+        if (errEl) {
+          errEl.textContent = "Dieser Lizenzschlüssel ist aktuell pausiert!";
+          errEl.style.display = "block";
+        }
+        return;
+      }
+      if (matchedLic.status === "expired") {
+        if (errEl) {
+          errEl.textContent = "Dieser Lizenzschlüssel ist abgelaufen!";
+          errEl.style.display = "block";
+        }
+        return;
+      }
+
+      let customerName = (matchedLic.used_by || matchedLic.user || matchedLic.note || "").trim();
+      if (!customerName || customerName === "---") {
+        customerName = (userInput && !userInput.startsWith("HYS-")) ? userInput : ("Kunde_" + matchedLic.key.slice(-4));
+      }
+
+      if (!matchedLic.used || matchedLic.status === "unused" || !matchedLic.used_by) {
+        matchedLic.used = true;
+        matchedLic.status = "active";
+        matchedLic.used_by = customerName;
+        if (!matchedLic.expires_at && matchedLic.duration && matchedLic.duration !== "lifetime") {
+          const days = parseInt(matchedLic.duration, 10) || 30;
+          const exp = new Date(Date.now() + days * 86400000);
+          const pad = n => String(n).padStart(2, '0');
+          matchedLic.expires_at = `${pad(exp.getDate())}.${pad(exp.getMonth()+1)}.${exp.getFullYear()} ${pad(exp.getHours())}:${pad(exp.getMinutes())}`;
+        }
+        try { saveLicenses(false); } catch(_) {}
+      }
+
+      CURRENT_USER = {
+        is_admin: false,
+        is_staff: false,
+        is_customer: true,
+        name: customerName,
+        role: "Kunde",
+        key: matchedLic.key,
+        license: matchedLic,
+        permissions: {
+          can_generate_keys: false,
+          can_edit_keys: false,
+          can_delete_keys: false,
+          can_reset_hwid: false,
+          can_pause_keys: false,
+          can_manage_cheats: false,
+          can_view_logs: false,
+          can_manage_staff: false
+        }
+      };
+
+      handleLoginSuccess(customerName, pwInput || matchedLic.key);
+      return;
+    }
+
+    // Invalid credentials
+    if (errEl) {
+      errEl.textContent = "Falscher Benutzername oder Passwort!";
+      errEl.style.display = "block";
+    }
+  } catch(err) {
+    console.error("Login exception:", err);
+    if (errEl) {
+      errEl.textContent = "Fehler beim Login: " + err.message;
+      errEl.style.display = "block";
+    }
+  } finally {
+    if (loginBtn) {
+      loginBtn.disabled = false;
+      loginBtn.textContent = origBtnText;
+    }
+  }
 }
 
 function handleLoginSuccess(user, pass) {
@@ -2365,9 +2425,15 @@ function applyUserPermissions() {
   const dashRole = document.getElementById("cfg-dash-role-badge");
   const userBadge = document.getElementById("user-badge");
 
-  if(dashUser) dashUser.textContent = CURRENT_USER.name;
+  if(dashUser) dashUser.textContent = CURRENT_USER.is_admin ? "ADMIN" : CURRENT_USER.name;
   if(dashRole) dashRole.innerHTML = getRankBadge(CURRENT_USER.name, CURRENT_USER.role);
-  if(userBadge) userBadge.innerHTML = `${getRankBadge(CURRENT_USER.name, CURRENT_USER.role)} ${escapeHtml(CURRENT_USER.name)}`;
+  if(userBadge) {
+    if(CURRENT_USER.is_admin) {
+      userBadge.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span style="color:#fbbf24;">&#128081;</span> INHABER ADMIN</span>`;
+    } else {
+      userBadge.innerHTML = `${getRankBadge(CURRENT_USER.name, CURRENT_USER.role)} ${escapeHtml(CURRENT_USER.name)}`;
+    }
+  }
 
   if(dashExpiry) {
     if(CURRENT_USER.license) {
@@ -3608,7 +3674,16 @@ async function saveUserPermissions(fromDom = true) {
   const allKeys = new Set();
   ALL_LICENSES.forEach(l => { if(l.key) allKeys.add(l.key); });
 
+  const prodNamesMap = {
+    "valorant": "VALORANT",
+    "apex": "AI HYSCHOOL",
+    "tft_helper": "TFT HELPER",
+    "naraka": "NARAKA",
+    "coc": "CLASH OF CLANS"
+  };
+
   const newPerms = {};
+  let licenseChangesMade = false;
   const p = CURRENT_USER.permissions || {};
   const editScope = p.edit_scope || "own";
 
@@ -3644,51 +3719,53 @@ async function saveUserPermissions(fromDom = true) {
       coc: cocChecked
     };
 
-    if(fromDom && lic && canEditThisKey) {
-      const activeCheats = [];
-      if(valChecked) activeCheats.push("VALORANT");
-      if(apexChecked) activeCheats.push("AI HYSCHOOL");
-      if(tftChecked) activeCheats.push("TFT HELPER");
-      if(narChecked) activeCheats.push("NARAKA");
-      if(cocChecked) activeCheats.push("CLASH OF CLANS");
+    if(fromDom) {
+      const lic = ALL_LICENSES.find(l => l.key === k);
+      if (lic) {
+        const activeCheats = [];
+        if(valChecked) activeCheats.push("valorant");
+        if(apexChecked) activeCheats.push("apex");
+        if(tftChecked) activeCheats.push("tft_helper");
+        if(narChecked) activeCheats.push("naraka");
+        if(cocChecked) activeCheats.push("coc");
 
-      if(activeCheats.length === 5) {
-        lic.product = "ALL";
-        lic.product_name = "ALL CHEATS";
-      } else if(activeCheats.length === 0) {
-        lic.product = "NONE";
-        lic.product_name = "GESPERRT";
-      } else if(activeCheats.length === 1) {
-        if(valChecked) { lic.product = "valorant"; lic.product_name = "VALORANT"; }
-        else if(apexChecked) { lic.product = "apex"; lic.product_name = "AI HYSCHOOL"; }
-        else if(tftChecked) { lic.product = "tft_helper"; lic.product_name = "TFT HELPER"; }
-        else if(narChecked) { lic.product = "naraka"; lic.product_name = "NARAKA BLADEPOINT"; }
-        else if(cocChecked) { lic.product = "coc"; lic.product_name = "CLASH OF CLANS"; }
-      } else {
-        lic.product = "CUSTOM";
-        lic.product_name = activeCheats.join(" + ");
+        if (activeCheats.length === 5) {
+          lic.product = "ALL";
+          lic.product_name = "ALL CHEATS";
+        } else if (activeCheats.length === 0) {
+          lic.product = "NONE";
+          lic.product_name = "KEINE CHEATS (GESPERRT)";
+        } else if (activeCheats.length === 1) {
+          lic.product = activeCheats[0];
+          lic.product_name = prodNamesMap[activeCheats[0]] || activeCheats[0];
+        } else {
+          lic.product = activeCheats.join(",");
+          lic.product_name = activeCheats.map(c => prodNamesMap[c] || c).join(" + ");
+        }
+        licenseChangesMade = true;
       }
     }
   });
 
-  USER_PERMISSIONS = newPerms;
-  try { localStorage.setItem("hyschool_perms_cache", JSON.stringify(USER_PERMISSIONS)); } catch(_) {}
-  try { localStorage.setItem("hyschool_licenses_cache", JSON.stringify(ALL_LICENSES)); } catch(_) {}
-  
-  filterLicenses();
-
-  if(fromDom) {
-    showToast("Cheat-Permissions & Lizenzen erfolgreich gespeichert!", "ok");
-    logAdminAction("PERMISSIONS_UPDATED", "GLOBAL", "Cheat-Rechte fr Keys aktualisiert");
-    await saveLicenses(false);
-  }
-
   try {
-    const jsonStr = JSON.stringify(USER_PERMISSIONS, null, 2);
+    const jsonStr = JSON.stringify(newPerms, null, 2);
     const b64 = utf8_to_b64(jsonStr);
-    await uploadFileToGitHub("permissions.json", b64, "Update permissions.json via Cheat-Permissions");
+
+    try { localStorage.setItem("hyschool_perms_cache", jsonStr); } catch(_) {}
+    
+    await uploadFileToGitHub("permissions.json", b64, "Update key permissions via Admin Panel");
+
+    USER_PERMISSIONS = newPerms;
+
+    if (licenseChangesMade && fromDom) {
+      await saveLicenses();
+    }
+
+    if(fromDom) {
+      showToast("Key-Berechtigungen & Lizenz-Spiele erfolgreich synchronisiert!", "ok");
+    }
   } catch(e) {
-    console.error("Permissions sync error:", e);
+    showToast("Fehler beim Speichern der Berechtigungen: " + e.message, "err");
   }
 }
 
@@ -4325,64 +4402,23 @@ function openEditLicModal(key) {
 
   document.getElementById("edit-lic-key-display").textContent = key;
   
-  // 1. CHEAT PRODUCT PERMISSION & ROBUST AUTO-SELECTION
+  // 1. CHEAT PRODUCT PERMISSION
   const prodSelect = document.getElementById("edit-lic-product");
   if(prodSelect) {
-    let pVal = lic.product || "";
-    if(!pVal || pVal === "ALL" || (lic.key && lic.key.startsWith("HYS-ALL-")) || (lic.product_name && lic.product_name.includes("ALL")) || (lic.product_name && lic.product_name.includes("+"))) {
-      pVal = "ALL";
-    } else {
-      const lower = pVal.toLowerCase();
-      if(lower.includes("val")) pVal = "valorant";
-      else if(lower.includes("apex") || lower.includes("ai")) pVal = "apex";
-      else if(lower.includes("tft")) pVal = "tft_helper";
-      else if(lower.includes("naraka")) pVal = "naraka";
-      else if(lower.includes("coc") || lower.includes("clash")) pVal = "coc";
-    }
-    prodSelect.value = pVal;
+    prodSelect.value = lic.product || "ALL";
     const canEditProd = isAdmin || perms.edit_allow_product;
     prodSelect.disabled = !canEditProd;
     prodSelect.title = canEditProd ? "" : "Keine Berechtigung zum Ändern des Cheat-Produkts.";
   }
 
-  // 2. DURATION PERMISSION & ROBUST SELECTION (NEVER BLANK)
+  // 2. DURATION PERMISSION & MAX DURATION FILTER
   const durSelect = document.getElementById("edit-lic-duration");
   const expInput = document.getElementById("edit-lic-expires");
   const pillBtns = document.querySelectorAll(".edit-lic-modal-box .quick-pill-btn");
   const canEditDur = isAdmin || perms.edit_allow_duration !== false;
 
   if(durSelect) {
-    // Reset standard options
-    durSelect.innerHTML = `
-      <option value="1">1 Tag (Trial)</option>
-      <option value="3">3 Tage</option>
-      <option value="7">7 Tage (Woche)</option>
-      <option value="14">14 Tage</option>
-      <option value="30">30 Tage (1 Monat)</option>
-      <option value="90">90 Tage (3 Monate)</option>
-      <option value="365">365 Tage (1 Jahr)</option>
-      <option value="lifetime">Lifetime (Unbegrenzt)</option>
-    `;
-
-    let dVal = String(lic.duration || "").toLowerCase();
-    if(lic.expires_at && lic.expires_at.toUpperCase() === "LIFETIME") {
-      dVal = "lifetime";
-    } else if(!dVal || dVal === "undefined") {
-      dVal = "30";
-    }
-
-    // If key has custom days (like 46, 20, etc.), add dynamic option so it's never empty
-    if(dVal !== "lifetime") {
-      const numDays = parseInt(dVal, 10);
-      if(!isNaN(numDays) && ![1, 3, 7, 14, 30, 90, 365].includes(numDays)) {
-        const opt = document.createElement("option");
-        opt.value = String(numDays);
-        opt.textContent = `${numDays} Tage (Aktiv)`;
-        durSelect.appendChild(opt);
-      }
-    }
-
-    durSelect.value = dVal;
+    durSelect.value = lic.duration || "30";
     durSelect.disabled = !canEditDur;
 
     // Filter duration options based on edit_max_duration
@@ -4529,7 +4565,7 @@ function resetModalExpiryToUnused() {
   if(stSelect) stSelect.value = "unused";
 }
 
-async async function saveEditLicModal() {
+async function saveEditLicModal() {
   if(!_editingLicKey) return;
   if(!CURRENT_USER.is_admin && isAdminAccountKey(_editingLicKey)) {
     alert("Das ist der ADMIN Account! Hier darfst du nichts ändern!");
@@ -4584,9 +4620,6 @@ async async function saveEditLicModal() {
   if(isAdmin || perms.edit_allow_product) {
     lic.product = prod;
     lic.product_name = prodNames[prod] || prod;
-    
-    // Bidirectional sync: Update Cheat-Permissions for this key immediately!
-    USER_PERMISSIONS[lic.key] = getDefaultPermissionsForKey(lic.key, lic);
   }
 
   if(isAdmin || perms.edit_allow_duration !== false) {
@@ -4646,6 +4679,11 @@ async async function saveEditLicModal() {
     }
   }
 
+  // Synchronize permissions for this key automatically (Only for Admin or when allowed)
+  if(isAdmin || perms.edit_allow_product) {
+    USER_PERMISSIONS[lic.key] = getDefaultPermissionsForKey(lic.key, lic);
+  }
+
   closeEditLicModal();
   try { localStorage.setItem("hyschool_licenses_cache", JSON.stringify(ALL_LICENSES)); } catch(_) {}
   try { localStorage.setItem("hyschool_perms_cache", JSON.stringify(USER_PERMISSIONS)); } catch(_) {}
@@ -4654,8 +4692,11 @@ async async function saveEditLicModal() {
   logAdminAction("KEY_EDITED", lic.key, `Produkt: ${lic.product_name}, Dauer: ${lic.duration_label}, Ablauf: '${exp || 'Unbenutzt'}', Status: ${st}`);
   showToast(`Key '${lic.key}' erfolgreich aktualisiert (Cheat: ${lic.product_name})!`, "ok");
 
-  await saveLicenses(false);
-  await saveUserPermissions(false);
+  const syncPromises = [saveLicenses(false)];
+  if(isAdmin || perms.edit_allow_product) {
+    syncPromises.push(saveUserPermissions(false));
+  }
+  Promise.all(syncPromises);
 }
 
 // HWID MODAL HANDLERS
