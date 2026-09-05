@@ -1908,7 +1908,7 @@ async function uploadUserConfig() {
       const bytes = new Uint8Array(rawContent);
       let binary = "";
       for (let i = 0; i < bytes.byteLength; i++) {
-        binary += String.f&#252;romCharCode(bytes[i]);
+        binary += String.fromCharCode(bytes[i]);
       }
       b64 = window.btoa(binary);
     }
@@ -2579,7 +2579,7 @@ async function sendChatMessage() {
   try {
     const fullJson = JSON.stringify(ALL_MESSAGES, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub("chat.json", finalB64, `Chat message f&#252;rom ${CURRENT_USER.name}`);
+    await uploadFileToGitHub("chat.json", finalB64, `Chat message from ${CURRENT_USER.name}`);
   } catch(e) {
     console.error("Chat Send Err:", e);
   }
