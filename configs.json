@@ -1,29 +1,50 @@
 [
   {
-    "id": "cfg_1788576783810_v5vzj",
-    "name": "SEMI - IMMORTAL",
-    "filename": "semi.css",
+    "id": "cfg_1",
+    "name": "Valorant Immortal Legit Aimbot + ESP",
     "game": "valorant",
-    "desc": "Keine Beschreibung",
-    "date": "05.09.2026 04:53",
-    "size": 2017,
-    "user": "ADMIN",
-    "key": "HYS-VAL-1D-HS9E-FOKL",
-    "contentB64": "ew0KICAiR2FtZSI6IHsNCiAgICAiUmVzb2x1dGlvbl9YIjogMTQ0MCwNCiAgICAiUmVzb2x1dGlvbl9ZIjogOTkyLA0KICAgICJkZXN0aW5hdGlvbl94IjogMCwNCiAgICAiZGVzdGluYXRpb25feSI6IDAsDQogICAgInNpemUiOiA0MC4wLA0KICAgICJtYXhjb3VudCI6IDUwLA0KICAgICJnYW1lX2NvbG9yX3ZhcmlhdGlvbiI6IDQ1LA0KICAgICJnYW1lX2NvbG9yMSI6IDE2NDQ4MDI3DQogIH0sDQogICJIdW1hbml6YXRpb24iOiB7DQogICAgIk92ZXJzaG9vdCI6IHRydWUsDQogICAgIm92ZXJzaG9vdENoYW5jZSI6IDAuMjIsDQogICAgIm92ZXJzaG9vdEFtb3VudCI6IDEuMDgsDQogICAgIkN1cnZhdHVyZSI6IGZhbHNlLA0KICAgICJBY2NlbGVyYXRpb24iOiA2NS4wLA0KICAgICJDdXJ2ZVNoYXBlIjogMS4yNSwNCiAgICAiTW90b3JOb2lzZSI6IHRydWUsDQogICAgIm5vaXNlVGltZSI6IDAuMDA0MiwNCiAgICAiTm9pc2VTdHJlbmd0aCI6IDAuMTgsDQogICAgIk5vaXNlUmVkdWN0aW9uIjogNTAuMA0KICB9LA0KICAiQWltYm90Ijogew0KICAgICJTb3J0RGVzY2VuZGluZyI6IGZhbHNlLA0KICAgICJhaW1faG9yaXpvbnRhbCI6IHRydWUsDQogICAgInVzZVRvbGVyYW5jZVgiOiBmYWxzZSwNCiAgICAiYWltX3RvbGVyYW5jZV94IjogMSwNCiAgICAiYWltX3ZlcnRpY2FsIjogdHJ1ZSwNCiAgICAidXNlVG9sZXJhbmNlWSI6IGZhbHNlLA0KICAgICJhaW1fdG9sZXJhbmNlX3kiOiAxLA0KICAgICJhaW0iOiB0cnVlLA0KICAgICJhaW1fa2V5IjogMSwNCiAgICAiYWltX2tleTIiOiAxLA0KICAgICJhaW1fZm92X3giOiAyNSwNCiAgICAiYWltX2Zvdl95IjogMjUsDQogICAgImFpbV9vZmZzZXRfeCI6IDAsDQogICAgImFpbV9vZmZzZXRfeSI6IDQsDQogICAgImFpbV9TcGVlZCI6IDE3LjAsDQogICAgImFpbV9Ub2xlcmFuY2UiOiA3MA0KICB9LA0KICAiSGVhZHNob3QiOiB7DQogICAgImhlYWRzaG90X2FpbSI6IGZhbHNlLA0KICAgICJoZWFkc2hvdF9haW1fa2V5IjogMTcsDQogICAgImhlYWRzaG90X2FpbV9rZXkyIjogMTcsDQogICAgImhlYWRzaG90X2FpbV9mb3ZfeCI6IDkwLA0KICAgICJoZWFkc2hvdF9haW1fZm92X3kiOiA5MCwNCiAgICAiaGVhZHNob3RfYWltX29mZnNldF94IjogMCwNCiAgICAiaGVhZHNob3RfYWltX29mZnNldF95IjogNiwNCiAgICAiaGVhZHNob3RfU3BlZWQiOiAxNS4wLA0KICAgICJoZWFkc2hvdF9Ub2xlcmFuY2UiOiAzLjMNCiAgfSwNCiAgIlRyaWdnZXJib3QiOiB7DQogICAgInRyaWdnZXJib3QiOiB0cnVlLA0KICAgICJhZHZhbmNlZF90cmlnZ2VyYm90IjogdHJ1ZSwNCiAgICAiYWR2YW5jZWRfdHJpZ2dlcmJvdF9kZWFkem9uZV94IjogNzgsDQogICAgImFkdmFuY2VkX3RyaWdnZXJib3RfZGVhZHpvbmVfeSI6IDgyLA0KICAgICJ0cmlnZ2VyYm90X2tleSI6IDYsDQogICAgInRyaWdnZXJib3Rfa2V5MiI6IDYsDQogICAgInRyaWdnZXJib3Rfb2Zmc2V0X3giOiA1LA0KICAgICJ0cmlnZ2VyYm90X29mZnNldF95IjogNTIsDQogICAgInRyaWdnZXJib3RfbWluaW1hbF9kZWxheSI6IDE0MCwNCiAgICAidHJpZ2dlcmJvdF9tYXhpbWFsX2RlbGF5IjogMjEwLA0KICAgICJiZXR3ZWVuX2Rvd25fdXBfbWluaW1hbF9kZWxheSI6IDM1LA0KICAgICJiZXR3ZWVuX2Rvd25fdXBfbWF4aW1hbF9kZWxheSI6IDc1LA0KICAgICJhZnRlcl9zaG90X2RlbGF5X21pbmltYWxfZGVsYXkiOiAzODAsDQogICAgImFmdGVyX3Nob3RfZGVsYXlfbWF4aW1hbF9kZWxheSI6IDQ1MA0KICB9LA0KICAiT3ZlcmxheSI6IHsNCiAgICAib3ZlcmxheSI6IGZhbHNlLA0KICAgICJvdmVybGF5X3Nob3dDdXJyZW50Q29uZmlnIjogZmFsc2UsDQogICAgIm92ZXJsYXlfZm92IjogZmFsc2UsDQogICAgIm92ZXJsYXlfYWltcG9pbnQiOiBmYWxzZQ0KICB9LA0KICAiS2V5cyI6IHsNCiAgICAibW91c2VfbW92ZV9kZWJ1Z19rZXkiOiAzNCwNCiAgICAiY29uc29sZV90b2dnbGVfa2V5IjogMzksDQogICAgImV4aXRfa2V5IjogMzUNCiAgfQ0KfQ==",
-    "timestamp": 1788576783810
+    "filename": "valorant_immortal.cfg",
+    "author": "Kovak",
+    "rank": "admin",
+    "date": "05.09.2026",
+    "downloads": 42,
+    "likes": 18,
+    "content": "[Aimbot]\nFOV=4.5\nSmooth=12.0\nHitbox=Head\nRCS=True\n\n[Visuals]\nBox=True\nSkeleton=True\nHealth=True\nDistance=True\nSnaplines=False\nChams=True\n\n[Misc]\nTriggerbot=True\nTriggerDelay=15\nBunnyhop=True"
   },
   {
-    "id": "cfg_1788574509613_vz1al",
-    "key": "HYS-VAL-30D-NDWU-ZEKQ",
-    "user": "marc",
-    "role": "Kunde",
-    "game": "valorant",
-    "name": "Immo",
-    "desc": "",
-    "filename": "default.css",
-    "size": 2020,
-    "date": "05.09.2026 04:15",
-    "timestamp": 1788574509613,
-    "contentB64": "ew0KICAiR2FtZSI6IHsNCiAgICAiUmVzb2x1dGlvbl9YIjogMTQ0MCwNCiAgICAiUmVzb2x1dGlvbl9ZIjogOTkyLA0KICAgICJkZXN0aW5hdGlvbl94IjogMCwNCiAgICAiZGVzdGluYXRpb25feSI6IDAsDQogICAgInNpemUiOiA0MC4wLA0KICAgICJtYXhjb3VudCI6IDUwLA0KICAgICJnYW1lX2NvbG9yX3ZhcmlhdGlvbiI6IDM1LA0KICAgICJnYW1lX2NvbG9yMSI6IDE1NzQ4MDk1DQogIH0sDQogICJIdW1hbml6YXRpb24iOiB7DQogICAgIk92ZXJzaG9vdCI6IGZhbHNlLA0KICAgICJvdmVyc2hvb3RDaGFuY2UiOiAwLjE1LA0KICAgICJvdmVyc2hvb3RBbW91bnQiOiAxLjIsDQogICAgIkN1cnZhdHVyZSI6IGZhbHNlLA0KICAgICJBY2NlbGVyYXRpb24iOiA3NS4wLA0KICAgICJDdXJ2ZVNoYXBlIjogMS4yNSwNCiAgICAiTW90b3JOb2lzZSI6IHRydWUsDQogICAgIm5vaXNlVGltZSI6IDAuMDA0MiwNCiAgICAiTm9pc2VTdHJlbmd0aCI6IDAuMTUsDQogICAgIk5vaXNlUmVkdWN0aW9uIjogNTUuMA0KICB9LA0KICAiQWltYm90Ijogew0KICAgICJTb3J0RGVzY2VuZGluZyI6IGZhbHNlLA0KICAgICJhaW1faG9yaXpvbnRhbCI6IHRydWUsDQogICAgInVzZVRvbGVyYW5jZVgiOiBmYWxzZSwNCiAgICAiYWltX3RvbGVyYW5jZV94IjogMSwNCiAgICAiYWltX3ZlcnRpY2FsIjogdHJ1ZSwNCiAgICAidXNlVG9sZXJhbmNlWSI6IGZhbHNlLA0KICAgICJhaW1fdG9sZXJhbmNlX3kiOiAxLA0KICAgICJhaW0iOiB0cnVlLA0KICAgICJhaW1fa2V5IjogMSwNCiAgICAiYWltX2tleTIiOiAxLA0KICAgICJhaW1fZm92X3giOiAyNiwNCiAgICAiYWltX2Zvdl95IjogMjIsDQogICAgImFpbV9vZmZzZXRfeCI6IDAsDQogICAgImFpbV9vZmZzZXRfeSI6IDgsDQogICAgImFpbV9TcGVlZCI6IDE4LjUsDQogICAgImFpbV9Ub2xlcmFuY2UiOiA3NS4zDQogIH0sDQogICJIZWFkc2hvdCI6IHsNCiAgICAiaGVhZHNob3RfYWltIjogZmFsc2UsDQogICAgImhlYWRzaG90X2FpbV9rZXkiOiAxNywNCiAgICAiaGVhZHNob3RfYWltX2tleTIiOiAxNywNCiAgICAiaGVhZHNob3RfYWltX2Zvdl94IjogOTAsDQogICAgImhlYWRzaG90X2FpbV9mb3ZfeSI6IDkwLA0KICAgICJoZWFkc2hvdF9haW1fb2Zmc2V0X3giOiAwLA0KICAgICJoZWFkc2hvdF9haW1fb2Zmc2V0X3kiOiA2LA0KICAgICJoZWFkc2hvdF9TcGVlZCI6IDE1LjAsDQogICAgImhlYWRzaG90X1RvbGVyYW5jZSI6IDMuMw0KICB9LA0KICAiVHJpZ2dlcmJvdCI6IHsNCiAgICAidHJpZ2dlcmJvdCI6IHRydWUsDQogICAgImFkdmFuY2VkX3RyaWdnZXJib3QiOiB0cnVlLA0KICAgICJhZHZhbmNlZF90cmlnZ2VyYm90X2RlYWR6b25lX3giOiAxMjQsDQogICAgImFkdmFuY2VkX3RyaWdnZXJib3RfZGVhZHpvbmVfeSI6IDEyNCwNCiAgICAidHJpZ2dlcmJvdF9rZXkiOiA2LA0KICAgICJ0cmlnZ2VyYm90X2tleTIiOiA2LA0KICAgICJ0cmlnZ2VyYm90X29mZnNldF94IjogNSwNCiAgICAidHJpZ2dlcmJvdF9vZmZzZXRfeSI6IDUwLA0KICAgICJ0cmlnZ2VyYm90X21pbmltYWxfZGVsYXkiOiA3NSwNCiAgICAidHJpZ2dlcmJvdF9tYXhpbWFsX2RlbGF5IjogMTk1LA0KICAgICJiZXR3ZWVuX2Rvd25fdXBfbWluaW1hbF9kZWxheSI6IDY1LA0KICAgICJiZXR3ZWVuX2Rvd25fdXBfbWF4aW1hbF9kZWxheSI6IDE0MCwNCiAgICAiYWZ0ZXJfc2hvdF9kZWxheV9taW5pbWFsX2RlbGF5IjogODUsDQogICAgImFmdGVyX3Nob3RfZGVsYXlfbWF4aW1hbF9kZWxheSI6IDE3NQ0KICB9LA0KICAiT3ZlcmxheSI6IHsNCiAgICAib3ZlcmxheSI6IGZhbHNlLA0KICAgICJvdmVybGF5X3Nob3dDdXJyZW50Q29uZmlnIjogZmFsc2UsDQogICAgIm92ZXJsYXlfZm92IjogZmFsc2UsDQogICAgIm92ZXJsYXlfYWltcG9pbnQiOiBmYWxzZQ0KICB9LA0KICAiS2V5cyI6IHsNCiAgICAibW91c2VfbW92ZV9kZWJ1Z19rZXkiOiAzNCwNCiAgICAiY29uc29sZV90b2dnbGVfa2V5IjogMTgsDQogICAgImV4aXRfa2V5IjogMzUNCiAgfQ0KfQ=="
+    "id": "cfg_2",
+    "name": "CS2 Global Elite Semi-Rage Preset",
+    "game": "cs2",
+    "filename": "cs2_global.ini",
+    "author": "HySchool",
+    "rank": "admin",
+    "date": "04.09.2026",
+    "downloads": 89,
+    "likes": 35,
+    "content": "[Aimbot]\nFov=7.0\nSmooth=6.5\nAutoShoot=True\nAutoPistol=True\n\n[ESP]\nBox=Corner\nGlow=True\nArmor=True\nDefuseCheck=True"
+  },
+  {
+    "id": "cfg_3",
+    "name": "Apex Legends Predator Smooth Tracking",
+    "game": "apex",
+    "filename": "apex_pred.cfg",
+    "author": "Marc",
+    "rank": "moderator",
+    "date": "03.09.2026",
+    "downloads": 27,
+    "likes": 12,
+    "content": "[Tracking]\nPrediction=True\nSpeed=8.5\nFOV=6.0\n\n[Glow]\nPlayerGlow=True\nItemGlow=True"
+  },
+  {
+    "id": "cfg_4",
+    "name": "Fortnite Chapter 5 Softaim & ESP",
+    "game": "fortnite",
+    "filename": "fn_softaim.json",
+    "author": "SupportTeam",
+    "rank": "supporter",
+    "date": "02.09.2026",
+    "downloads": 56,
+    "likes": 21,
+    "content": "{\n  \"aimbot\": {\n    \"enabled\": true,\n    \"fov\": 5.0,\n    \"smooth\": 14.0\n  },\n  \"esp\": {\n    \"boxes\": true,\n    \"distance\": true,\n    \"loot\": true\n  }\n}"
   }
 ]
