@@ -44,6 +44,13 @@
         "text": "Dein HWID-Reset wurde erfolgreich durchgeführt. Du kannst dich nun auf deinem Gerät im Loader einloggen.",
         "time": "11:11",
         "timestamp": 1788599476770
+      },
+      {
+        "sender": "Admin",
+        "role": "Inhaber",
+        "text": "Bitte stelle sicher, dass du deinen Windows Defender bzw. Antivirus deaktiviert oder eine Ausnahme für den Loader-Ordner hinzugefügt hast.",
+        "time": "11:11",
+        "timestamp": 1788599487906
       }
     ]
   },
