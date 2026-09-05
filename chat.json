@@ -82,5 +82,15 @@
     "text": "lo l",
     "time": "10:44 (05.09.)",
     "timestamp": 1788597841160
+  },
+  {
+    "id": "msg_1788598184049_66xf",
+    "user": "Kovak",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "lol",
+    "time": "10:49 (05.09.)",
+    "timestamp": 1788598184049
   }
 ]
