@@ -191,6 +191,13 @@
         "text": "Deine Cloud-Configs findest du im Tab \"Meine Configs\". Dort kannst du sie direkt herunterladen oder mit einem Klick in den Cheat-Ordner laden.",
         "time": "23:09",
         "timestamp": 1788642595436
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Dein Anliegen wurde erfolgreich gelöst. Dieses Ticket wird nun geschlossen und für 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!",
+        "time": "23:10",
+        "timestamp": 1788642609925
       }
     ]
   },
