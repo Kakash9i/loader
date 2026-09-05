@@ -1,5 +1,25 @@
 [
   {
+    "id": "TICK-MTOYNXX9",
+    "customerName": "marc",
+    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
+    "topic": "HWID Reset",
+    "description": "saa",
+    "status": "open",
+    "assignedTo": null,
+    "createdAt": "2026-09-05T22:35:10.077Z",
+    "closedAt": null,
+    "messages": [
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "[Ticket Erstellt: HWID Reset]\nsaa",
+        "time": "00:35",
+        "timestamp": 1788647710078
+      }
+    ]
+  },
+  {
     "id": "TICK-MTOXD4PZ",
     "customerName": "marc",
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
