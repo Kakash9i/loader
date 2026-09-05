@@ -25,5 +25,14 @@
     "text": "tomek stinkt",
     "time": "03:16 (05.09.)",
     "timestamp": 1788570964652
+  },
+  {
+    "id": "msg_1788570970275_3m7a",
+    "user": "Admin",
+    "role": "Inhaber",
+    "is_admin": true,
+    "text": "was laberst du",
+    "time": "03:16 (05.09.)",
+    "timestamp": 1788570970275
   }
 ]
