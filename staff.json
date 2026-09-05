@@ -21,28 +21,5 @@
       "can_view_logs": true,
       "can_manage_staff": false
     }
-  },
-  {
-    "name": "Kazi",
-    "password": "pass123",
-    "role": "Supporter",
-    "permissions": {
-      "can_generate_keys": true,
-      "max_duration": "1",
-      "can_edit_keys": true,
-      "edit_max_duration": "1",
-      "edit_allow_duration": false,
-      "edit_allow_product": true,
-      "edit_allow_status": true,
-      "edit_allow_note": true,
-      "edit_scope": "all",
-      "can_pause_keys": true,
-      "max_pause_duration": "7",
-      "can_reset_hwid": true,
-      "can_delete_keys": true,
-      "can_manage_cheats": false,
-      "can_view_logs": true,
-      "can_manage_staff": false
-    }
   }
 ]
