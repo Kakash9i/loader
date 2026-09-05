@@ -1,5 +1,25 @@
 [
   {
+    "id": "TICK-MTOV7QNR",
+    "customerName": "marc",
+    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
+    "topic": "HWID Reset",
+    "description": "adafdas",
+    "status": "open",
+    "assignedTo": null,
+    "createdAt": "2026-09-05T20:58:35.319Z",
+    "closedAt": null,
+    "messages": [
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "[Ticket Erstellt: HWID Reset]\nadafdas",
+        "time": "22:58",
+        "timestamp": 1788641915320
+      }
+    ]
+  },
+  {
     "id": "TICK-MTOUYZE3",
     "customerName": "marc",
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
