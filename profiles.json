@@ -3,7 +3,11 @@
     "username": "ADMIN",
     "rank": [
       "admin",
-      "co-admin"
+      "co-admin",
+      "developer",
+      "moderator",
+      "supporter",
+      "premium"
     ]
   }
 }
