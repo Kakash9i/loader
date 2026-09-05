@@ -38,7 +38,7 @@
     "duration": "46",
     "duration_label": "46 Tage",
     "used": true,
-    "paused": true,
+    "paused": false,
     "used_by": "Kazi",
     "created_by": "Admin",
     "hwid": "",
