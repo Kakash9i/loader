@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -2229,10 +2229,10 @@ async function doLogin() {
     const lowPw = pwInput.toLowerCase();
 
     // 1. MASTER ADMIN & INHABER CHECK (Instant, No Network Delay)
-    const isMasterPass = (!pwInput && !userInput) || pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak" || pwInput === "inhaber";
-    const isMasterUser = !userInput || lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber";
+    const isMasterPass = (!pwInput && !userInput) || pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "admin" || pwInput === "inhaber";
+    const isMasterUser = !userInput || lowUser === "admin" || lowUser === "admin" || lowUser === "inhaber";
 
-    if (isMasterPass || isMasterUser || pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin" || lowPw === "kovak") {
+    if (isMasterPass || isMasterUser || pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin" || lowPw === "admin") {
       const displayName = (userInput && lowUser !== "admin") ? userInput : "Admin";
       CURRENT_USER = {
         is_admin: true,
@@ -4181,10 +4181,10 @@ function isAdminAccountKey(key, lic) {
   const u = (lic.used_by || "").toLowerCase().trim();
   const n = (lic.note || "").toLowerCase().trim();
   return u === "admin" || u === "admin" || n === "admin" || n === "admin" ||
-         u.startsWith("admin") || u.startsWith("kovak") ||
-         n.startsWith("admin") || n.startsWith("kovak") ||
-         u.includes("admin") || u.includes("kovak") ||
-         n.includes("admin") || n.includes("kovak");
+         u.startsWith("admin") || u.startsWith("admin") ||
+         n.startsWith("admin") || n.startsWith("admin") ||
+         u.includes("admin") || u.includes("admin") ||
+         n.includes("admin") || n.includes("admin");
 }
 
 function renderLicensesTable(list) {
@@ -6298,7 +6298,7 @@ function getRankBadge(username, userRank) {
   const prof = (typeof USER_PROFILES !== 'undefined' && USER_PROFILES[username]) ? USER_PROFILES[username] : {};
   const r = (userRank || prof.rank || "kunde").toLowerCase();
   
-  if (r === "admin" || r === "inhaber" || (username && (username.toLowerCase() === "kovak" || username.toLowerCase() === "admin"))) {
+  if (r === "admin" || r === "inhaber" || (username && (username.toLowerCase() === "admin" || username.toLowerCase() === "admin"))) {
     return '<span class="badge-rank badge-rank-admin">&#128081; INHABER</span>';
   } else if (r === "co-admin" || r.includes("co-admin")) {
     return '<span class="badge-rank badge-rank-staff">&#128737;&#65039; CO-ADMIN</span>';
