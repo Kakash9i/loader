@@ -11,9 +11,6 @@
       "admin",
       "co-admin",
       "developer",
-      "moderator",
-      "supporter",
-      "elite",
       "donator",
       "premium"
     ],
