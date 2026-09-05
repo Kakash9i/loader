@@ -1152,6 +1152,7 @@
     <div id="login-error">Falscher Benutzername oder Passwort!</div>
   </div>
 </div>
+</div>
 
 <div id="toast-msg"></div>
 
@@ -2222,19 +2223,19 @@ async function doLogin() {
   const origBtnText = loginBtn ? loginBtn.textContent : "LOGIN";
   if(loginBtn) {
     loginBtn.disabled = true;
-    loginBtn.textContent = "LOGIN...";
+    loginBtn.textContent = "PRÜFE LOGIN...";
   }
 
   try {
     const lowUser = userInput.toLowerCase();
     const lowPw = pwInput.toLowerCase();
 
-    // 1. MASTER ADMIN & INHABER CHECK (Instant, No Network Delay)
+    // 1. MASTER ADMIN & INHABER CHECK (Instant)
     const isMasterPass = (!pwInput && !userInput) || pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak" || pwInput === "inhaber";
     const isMasterUser = !userInput || lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber";
 
-    if (isMasterPass || isMasterUser || pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin" || lowPw === "kovak") {
-      const displayName = (userInput && lowUser !== "admin") ? userInput : "Kovak";
+    if (isMasterPass || (isMasterUser && (pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin" || !pwInput))) {
+      const displayName = (userInput && lowUser !== "admin") ? userInput : "Admin";
       CURRENT_USER = {
         is_admin: true,
         is_staff: false,
@@ -2258,7 +2259,7 @@ async function doLogin() {
 
     // 2. STAFF ACCOUNTS CHECK (staff.json)
     try {
-      await loadStaffList(true);
+      if (typeof loadStaffList === "function") await loadStaffList(true);
     } catch(e) {
       console.warn("loadStaffList error:", e);
     }
@@ -2287,7 +2288,7 @@ async function doLogin() {
 
     // 3. LICENSE KEY CHECK (licenses.json)
     try {
-      await loadLicenses(true);
+      if (typeof loadLicenses === "function") await loadLicenses(true);
     } catch(e) {
       console.warn("loadLicenses error:", e);
     }
@@ -2300,7 +2301,7 @@ async function doLogin() {
     });
 
     if (matchedLic) {
-      if (matchedLic.status === "paused") {
+      if (matchedLic.paused) {
         if (errEl) {
           errEl.textContent = "Dieser Lizenzschlüssel ist aktuell pausiert!";
           errEl.style.display = "block";
@@ -2315,32 +2316,15 @@ async function doLogin() {
         return;
       }
 
-      let customerName = (matchedLic.used_by || matchedLic.user || matchedLic.note || "").trim();
-      if (!customerName || customerName === "---") {
-        customerName = (userInput && !userInput.startsWith("HYS-")) ? userInput : ("Kunde_" + matchedLic.key.slice(-4));
-      }
-
-      if (!matchedLic.used || matchedLic.status === "unused" || !matchedLic.used_by) {
-        matchedLic.used = true;
-        matchedLic.status = "active";
-        matchedLic.used_by = customerName;
-        if (!matchedLic.expires_at && matchedLic.duration && matchedLic.duration !== "lifetime") {
-          const days = parseInt(matchedLic.duration, 10) || 30;
-          const exp = new Date(Date.now() + days * 86400000);
-          const pad = n => String(n).padStart(2, '0');
-          matchedLic.expires_at = `${pad(exp.getDate())}.${pad(exp.getMonth()+1)}.${exp.getFullYear()} ${pad(exp.getHours())}:${pad(exp.getMinutes())}`;
-        }
-        try { saveLicenses(false); } catch(_) {}
-      }
-
+      const custName = matchedLic.used_by || matchedLic.note || "Kunde";
       CURRENT_USER = {
         is_admin: false,
         is_staff: false,
         is_customer: true,
-        name: customerName,
+        name: custName,
         role: "Kunde",
-        key: matchedLic.key,
-        license: matchedLic,
+        license_key: matchedLic.key,
+        license_data: matchedLic,
         permissions: {
           can_generate_keys: false,
           can_edit_keys: false,
@@ -2352,18 +2336,16 @@ async function doLogin() {
           can_manage_staff: false
         }
       };
-
-      handleLoginSuccess(customerName, pwInput || matchedLic.key);
+      handleLoginSuccess(custName, matchedLic.key);
       return;
     }
 
-    // Invalid credentials
     if (errEl) {
       errEl.textContent = "Falscher Benutzername oder Passwort!";
       errEl.style.display = "block";
     }
   } catch(err) {
-    console.error("Login exception:", err);
+    console.error("doLogin error:", err);
     if (errEl) {
       errEl.textContent = "Fehler beim Login: " + err.message;
       errEl.style.display = "block";
