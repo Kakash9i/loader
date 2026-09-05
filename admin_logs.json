@@ -1,34 +1,6 @@
 [
   {
-    "time": "5.9.2026, 02:19:53",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-UABB-8GXX",
-    "details": "Produkt: ALL CHEATS, Dauer: 43 Tage, Ablauf: '18.10.2026 02:15', Status: unused"
-  },
-  {
-    "time": "5.9.2026, 02:16:24",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_DELETED",
-    "target": "HYS-VAL-14D-JFTU-O6W3",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "5.9.2026, 02:16:21",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_CREATED",
-    "target": "HYS-ALL-14D-UABB-8GXX",
-    "details": "1x Key (ALL CHEATS, 14 Tage) generiert für 'Kazi'"
-  },
-  {
-    "time": "5.9.2026, 02:16:01",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-14D-JFTU-O6W3",
-    "details": "Produkt: VALORANT, Dauer: 60 Tage, Ablauf: '04.11.2026 02:15', Status: active"
-  },
-  {
-    "time": "5.9.2026, 02:15:48",
+    "time": "5.9.2026, 02:26:08",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
