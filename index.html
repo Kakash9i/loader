@@ -1417,18 +1417,41 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 function getDefaultPermissionsForKey(key, lic) {
-  const keyProduct = lic && lic.product ? lic.product : (key.startsWith("HYS-ALL-") ? "ALL" : key.split("-")[1] || "ALL");
-  const norm = (keyProduct || "").toUpperCase();
-  if (norm === "ALL" || norm === "ALL CHEATS" || norm === "ALL PRODUCTS") {
+  const prod = lic && lic.product ? String(lic.product).toUpperCase() : "";
+  const pName = lic && lic.product_name ? String(lic.product_name).toUpperCase() : "";
+  const k = (key || "").toUpperCase();
+
+  if (prod === "ALL" || pName.includes("ALL CHEATS")) {
     return { valorant: true, apex: true, tft_helper: true, naraka: true, coc: true };
   }
-  const perms = { valorant: false, apex: false, tft_helper: false, naraka: false, coc: false };
-  if (norm === "VAL" || norm === "VALORANT") perms.valorant = true;
-  if (norm === "APEX" || norm === "AI HYSCHOOL") perms.apex = true;
-  if (norm === "TFT" || norm === "TFT_HELPER") perms.tft_helper = true;
-  if (norm === "NARAKA" || norm === "NARAKA BLADEPOINT") perms.naraka = true;
-  if (norm === "COC" || norm === "CLASH OF CLANS") perms.coc = true;
-  return perms;
+  if (prod === "VALORANT" || pName === "VALORANT") {
+    return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
+  }
+  if (prod === "APEX" || prod === "AI" || pName.includes("AI HYSCHOOL")) {
+    return { valorant: false, apex: true, tft_helper: false, naraka: false, coc: false };
+  }
+  if (prod === "TFT_HELPER" || prod === "TFT" || pName.includes("TFT")) {
+    return { valorant: false, apex: false, tft_helper: true, naraka: false, coc: false };
+  }
+  if (prod === "NARAKA" || pName.includes("NARAKA")) {
+    return { valorant: false, apex: false, tft_helper: false, naraka: true, coc: false };
+  }
+  if (prod === "COC" || pName.includes("CLASH")) {
+    return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: true };
+  }
+  if (prod === "NONE" || pName.includes("GESPERRT")) {
+    return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: false };
+  }
+
+  // Fallback to key prefix if product is not set
+  if (k.includes("HYS-ALL")) return { valorant: true, apex: true, tft_helper: true, naraka: true, coc: true };
+  if (k.includes("HYS-VAL")) return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
+  if (k.includes("HYS-APEX") || k.includes("HYS-AI")) return { valorant: false, apex: true, tft_helper: false, naraka: false, coc: false };
+  if (k.includes("HYS-TFT")) return { valorant: false, apex: false, tft_helper: true, naraka: false, coc: false };
+  if (k.includes("HYS-NAR")) return { valorant: false, apex: false, tft_helper: false, naraka: true, coc: false };
+  if (k.includes("HYS-COC")) return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: true };
+
+  return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
 }
 
 async function doCustomerLogin() {
