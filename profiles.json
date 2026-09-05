@@ -9,7 +9,9 @@
     "rank": [
       "admin",
       "elite",
-      "vip"
+      "vip",
+      "donator",
+      "premium"
     ],
     "joined": "01.01.2026",
     "guestbook": [
