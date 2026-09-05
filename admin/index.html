@@ -5750,10 +5750,16 @@ async function deleteGuestbookEntry(entryId) {
   } catch(_) {}
 }
 // ================================================================
-// CLOUD CONFIGS SYSTEM
+// CLOUD CONFIGS SYSTEM (WITH .CSS SUPPORT & .EXE BLOCKING)
 // ================================================================
 let ALL_CONFIGS = [];
-let _selectedConfigFile = null;
+let _uploadedConfigFile = null;
+
+function isBlockedFile(fileName) {
+  const ext = (fileName || "").split('.').pop().toLowerCase();
+  const blocked = ["exe", "dll", "bat", "cmd", "vbs", "ps1", "scr", "com", "pif", "msi", "jar"];
+  return blocked.includes(ext);
+}
 
 function copyCurrentLicenseKey() {
   const key = CURRENT_USER.key || (CURRENT_USER.license && CURRENT_USER.license.key) || "MASTER-ADMIN";
@@ -5763,15 +5769,21 @@ function copyCurrentLicenseKey() {
 
 function onConfigFileSelected(input) {
   if (input.files && input.files[0]) {
-    _selectedConfigFile = input.files[0];
+    const file = input.files[0];
+    if (isBlockedFile(file.name)) {
+      showToast("⚠️ Sicherheitssperre: Ausführbare Dateien (.exe, .dll, .bat etc.) sind streng verboten!", "err");
+      input.value = "";
+      return;
+    }
+    _uploadedConfigFile = file;
     const lbl = document.getElementById("cfg-drop-label");
     const sublbl = document.getElementById("cfg-drop-sublabel");
     const nameInp = document.getElementById("cfg-upload-name");
     
-    if (lbl) lbl.textContent = `Ausgewählt: ${_selectedConfigFile.name}`;
-    if (sublbl) sublbl.textContent = `Größe: ${formatBytes(_selectedConfigFile.size)}`;
+    if (lbl) lbl.textContent = file.name;
+    if (sublbl) sublbl.textContent = `${(file.size / 1024).toFixed(1)} KB ausgewählt`;
     if (nameInp && !nameInp.value) {
-      nameInp.value = _selectedConfigFile.name.replace(/\.[^/.]+$/, "");
+      nameInp.value = file.name.replace(/\.[^/.]+$/, "");
     }
   }
 }
@@ -5780,34 +5792,156 @@ function handleConfigDrop(e) {
   e.preventDefault();
   const dz = document.getElementById("cfg-drop-zone");
   if(dz) dz.classList.remove("over");
-
-  if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-    _selectedConfigFile = e.dataTransfer.files[0];
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    const file = e.dataTransfer.files[0];
+    if (isBlockedFile(file.name)) {
+      showToast("⚠️ Sicherheitssperre: Ausführbare Dateien (.exe, .dll, .bat etc.) sind streng verboten!", "err");
+      return;
+    }
+    _uploadedConfigFile = file;
     const lbl = document.getElementById("cfg-drop-label");
     const sublbl = document.getElementById("cfg-drop-sublabel");
     const nameInp = document.getElementById("cfg-upload-name");
     
-    if (lbl) lbl.textContent = `Ausgewählt: ${_selectedConfigFile.name}`;
-    if (sublbl) sublbl.textContent = `Größe: ${formatBytes(_selectedConfigFile.size)}`;
+    if (lbl) lbl.textContent = file.name;
+    if (sublbl) sublbl.textContent = `${(file.size / 1024).toFixed(1)} KB abgelegt`;
     if (nameInp && !nameInp.value) {
-      nameInp.value = _selectedConfigFile.name.replace(/\.[^/.]+$/, "");
+      nameInp.value = file.name.replace(/\.[^/.]+$/, "");
     }
   }
 }
 
-function formatBytes(bytes, decimals = 2) {
-  if (!+bytes) return '0 Bytes';
-  const k = 1024;
-  const dm = decimals < 0 ? 0 : decimals;
-  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+async function uploadUserConfig() {
+  const nameInp = document.getElementById("cfg-upload-name");
+  const gameInp = document.getElementById("cfg-upload-game");
+  const descInp = document.getElementById("cfg-upload-desc");
+  const file = _uploadedConfigFile;
+
+  const name = (nameInp ? nameInp.value : "").trim();
+  const game = gameInp ? gameInp.value : "valorant";
+  const desc = (descInp ? descInp.value : "").trim();
+
+  if(!name) { alert("Bitte gib einen Namen für die Config ein!"); return; }
+  if(!file) { alert("Bitte wähle eine Config-Datei aus!"); return; }
+
+  if(isBlockedFile(file.name)) {
+    showToast("⚠️ Sicherheitssperre: Ausführbare Dateien (.exe, .dll, .bat etc.) sind streng verboten!", "err");
+    return;
+  }
+
+  const btn = document.getElementById("cfg-upload-btn");
+  const progWrap = document.getElementById("cfg-prog-wrap");
+  const progFill = document.getElementById("cfg-prog-fill");
+  const progLbl = document.getElementById("cfg-prog-lbl");
+
+  if(btn) btn.disabled = true;
+  if(progWrap) progWrap.style.display = "block";
+  if(progFill) progFill.style.width = "30%";
+  if(progLbl) progLbl.textContent = "Lese Datei...";
+
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    try {
+      const rawContent = e.target.result;
+      let b64 = "";
+      if(typeof rawContent === "string") {
+        b64 = utf8_to_b64(rawContent);
+      } else {
+        const bytes = new Uint8Array(rawContent);
+        let binary = "";
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        b64 = window.btoa(binary);
+      }
+
+      if(progFill) progFill.style.width = "70%";
+      if(progLbl) progLbl.textContent = "Lade in HySchool Cloud hoch...";
+
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const dateStr = `${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+      const newConfig = {
+        id: "cfg_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5),
+        name: name,
+        game: game,
+        desc: desc || "Keine Notizen",
+        filename: file.name,
+        size: file.size,
+        user: CURRENT_USER.name || "Admin",
+        rank: CURRENT_USER.rank || CURRENT_USER.role || "admin",
+        key: CURRENT_USER.key || "MASTER-ADMIN",
+        date: dateStr,
+        timestamp: Date.now(),
+        contentB64: b64
+      };
+
+      // Merge latest remote list to prevent conflicts
+      const token = getToken();
+      try {
+        const infoRes = await fetch(`${API_BASE}/configs.json?nc=${Date.now()}`, {
+          cache: "no-store",
+          headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
+        });
+        if (infoRes.ok) {
+          const info = await infoRes.json();
+          if (info && info.content) {
+            const remoteList = JSON.parse(b64_to_utf8(info.content));
+            if (Array.isArray(remoteList)) {
+              const map = new Map();
+              remoteList.forEach(c => { if(c && c.id) map.set(c.id, c); });
+              ALL_CONFIGS.forEach(c => { if(c && c.id) map.set(c.id, c); });
+              ALL_CONFIGS = Array.from(map.values());
+            }
+          }
+        }
+      } catch(_) {}
+
+      ALL_CONFIGS.unshift(newConfig);
+      try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch(_) {}
+      filterUserConfigs();
+
+      if(progFill) progFill.style.width = "85%";
+      if(progLbl) progLbl.textContent = "Speichere in GitHub Cloud...";
+
+      const fullJson = JSON.stringify(ALL_CONFIGS, null, 2);
+      const finalB64 = utf8_to_b64(fullJson);
+      await uploadFileToGitHub("configs.json", finalB64, `Cloud Config: [${newConfig.user}] ${newConfig.name} (${newConfig.game})`);
+
+      if(progFill) progFill.style.width = "100%";
+      if(progLbl) progLbl.textContent = "Erfolgreich hochgeladen!";
+      showToast(`Config "${name}" erfolgreich gespeichert!`, "ok");
+      logAdminAction("CONFIG_UPLOAD", newConfig.filename, `Config "${newConfig.name}" für ${newConfig.game} hochgeladen von ${newConfig.user}`);
+
+      if(nameInp) nameInp.value = "";
+      if(descInp) descInp.value = "";
+      const fileInput = document.getElementById("cfg-file-input");
+      if(fileInput) fileInput.value = "";
+      const lbl = document.getElementById("cfg-drop-label");
+      const sublbl = document.getElementById("cfg-drop-sublabel");
+      if(lbl) lbl.textContent = "Datei auswählen oder ablegen";
+      if(sublbl) sublbl.textContent = "Erlaubt: .css, .cfg, .ini, .json, .txt, .zip, .lua";
+      _uploadedConfigFile = null;
+    } catch(err) {
+      console.error(err);
+      showToast("Fehler beim Cloud-Upload: " + err.message, "err");
+    } finally {
+      setTimeout(() => {
+        if(progWrap) progWrap.style.display = "none";
+        if(btn) btn.disabled = false;
+      }, 1500);
+    }
+  };
+
+  const isText = file.name.endsWith(".txt") || file.name.endsWith(".cfg") || file.name.endsWith(".ini") || file.name.endsWith(".json") || file.name.endsWith(".config") || file.name.endsWith(".lua") || file.name.endsWith(".css");
+  if(isText) reader.readAsText(file);
+  else reader.readAsArrayBuffer(file);
 }
 
 async function loadUserConfigs(silent = false, manualToast = false) {
   const tbody = document.getElementById("configs-table-body");
 
-  // 1. Initial render from local cache
   if (ALL_CONFIGS.length === 0) {
     try {
       const cached = localStorage.getItem("hyschool_configs_cache");
@@ -5864,84 +5998,88 @@ async function loadUserConfigs(silent = false, manualToast = false) {
 }
 
 function filterUserConfigs() {
+  const q = (document.getElementById("cfg-search-input") ? document.getElementById("cfg-search-input").value : "").toLowerCase().trim();
+  const gameFilter = document.getElementById("cfg-filter-game") ? document.getElementById("cfg-filter-game").value : "all";
   const tbody = document.getElementById("configs-table-body");
+  const badge = document.getElementById("cfg-total-badge");
   if (!tbody) return;
 
-  const search = (document.getElementById("cfg-search-input") ? document.getElementById("cfg-search-input").value : "").toLowerCase().trim();
-  const gameFilter = document.getElementById("cfg-filter-game") ? document.getElementById("cfg-filter-game").value : "all";
-  const totalBadge = document.getElementById("cfg-total-badge");
-
-  let visibleConfigs = ALL_CONFIGS.filter(cfg => {
-    if (CURRENT_USER.is_admin || CURRENT_USER.is_staff) return true;
-    const isOwn = (cfg.user === CURRENT_USER.name) || (CURRENT_USER.key && cfg.key === CURRENT_USER.key);
-    return isOwn;
-  });
-
-  if (totalBadge) {
-    totalBadge.textContent = `${visibleConfigs.length} Config${visibleConfigs.length === 1 ? '' : 's'}`;
-  }
-
-  let filtered = visibleConfigs.filter(c => {
-    if (gameFilter !== "all" && c.game !== gameFilter && c.game !== "all") return false;
-    if (search) {
-      const nameMatch = (c.name || "").toLowerCase().includes(search);
-      const fnMatch = (c.filename || "").toLowerCase().includes(search);
-      const descMatch = (c.desc || "").toLowerCase().includes(search);
-      const userMatch = (c.user || "").toLowerCase().includes(search);
-      return nameMatch || fnMatch || descMatch || userMatch;
+  let filtered = ALL_CONFIGS.filter(c => {
+    if(gameFilter !== "all" && c.game !== gameFilter && c.game !== "all") return false;
+    if(q) {
+      const matchName = (c.name || "").toLowerCase().includes(q);
+      const matchDesc = (c.desc || "").toLowerCase().includes(q);
+      const matchUser = (c.user || "").toLowerCase().includes(q);
+      const matchFile = (c.filename || "").toLowerCase().includes(q);
+      return matchName || matchDesc || matchUser || matchFile;
     }
     return true;
   });
 
   filtered.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-  if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:36px;font-size:12px;">Keine Configs gefunden</td></tr>`;
+  if(badge) badge.textContent = `${filtered.length} Config${filtered.length === 1 ? '' : 's'}`;
+
+  if(filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:32px;">Keine Configs gefunden.</td></tr>`;
     return;
   }
 
   const gameTags = {
-    valorant: `<span class="tag-product" style="color:#f43f5e;border-color:rgba(244,63,94,0.4);background:rgba(244,63,94,0.12);">VALORANT</span>`,
-    apex: `<span class="tag-product" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">AI HYSCHOOL</span>`,
-    tft_helper: `<span class="tag-product" style="color:#a855f7;border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.12);">TFT HELPER</span>`,
-    naraka: `<span class="tag-product" style="color:#f59e0b;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.12);">NARAKA</span>`,
-    coc: `<span class="tag-product" style="color:#10b981;border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.12);">CLASH OF CLANS</span>`,
+    valorant: `<span class="tag-product" style="color:#f43f5e;border-color:rgba(244,63,94,0.3);background:rgba(244,63,94,0.12);">VALORANT</span>`,
+    apex: `<span class="tag-product" style="color:#38bdf8;border-color:rgba(56,189,248,0.3);background:rgba(56,189,248,0.12);">AI HYSCHOOL</span>`,
+    tft_helper: `<span class="tag-product" style="color:#a855f7;border-color:rgba(168,85,247,0.3);background:rgba(168,85,247,0.12);">TFT HELPER</span>`,
+    naraka: `<span class="tag-product" style="color:#f59e0b;border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.12);">NARAKA</span>`,
+    coc: `<span class="tag-product" style="color:#10b981;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.12);">CLASH OF CLANS</span>`,
     all: `<span class="tag-product">ALLGEMEIN</span>`
   };
 
   tbody.innerHTML = filtered.map(c => {
-    const isOwner = (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.is_admin;
-    const tagHtml = gameTags[c.game] || `<span class="tag-product">${(c.game||'ALLE').toUpperCase()}</span>`;
-    const sizeStr = c.size ? formatBytes(c.size) : '';
+    const ext = (c.filename || "").split('.').pop().toLowerCase();
+    let extBadge = `<span class="badge-ext badge-ext-cfg">${ext.toUpperCase()}</span>`;
+    if(ext === "ini") extBadge = `<span class="badge-ext badge-ext-ini">INI</span>`;
+    if(ext === "json") extBadge = `<span class="badge-ext badge-ext-json">JSON</span>`;
+    if(ext === "zip") extBadge = `<span class="badge-ext badge-ext-zip">ZIP</span>`;
+    if(ext === "txt") extBadge = `<span class="badge-ext badge-ext-txt">TXT</span>`;
+    if(ext === "lua") extBadge = `<span class="badge-ext badge-ext-lua">LUA</span>`;
+    if(ext === "css") extBadge = `<span class="badge-ext badge-ext-css">CSS</span>`;
+
+    const isOwn = (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.name.toLowerCase() === "admin" || CURRENT_USER.is_admin;
     const authorAvatar = getAvatarUrl(c.user);
 
     return `
       <tr>
         <td>
-          <div style="font-weight:900;color:#f8fafc;font-size:12.5px;display:flex;align-items:center;gap:6px;">
-            <span style="color:#e5a93c;">&#128196;</span> ${escapeHtml(c.name || c.filename)}
-          </div>
-          <div style="font-size:10px;color:#64748b;font-family:'JetBrains Mono',monospace;margin-top:2px;">
-            ${escapeHtml(c.filename || '')} ${sizeStr ? `<span style="color:#94a3b8;">(${sizeStr})</span>` : ''}
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${extBadge}
+            <div>
+              <b style="color:#f8fafc;font-size:12px;">${escapeHtml(c.name || c.filename)}</b>
+              <div style="font-size:10px;color:#64748b;font-family:'JetBrains Mono',monospace;">${escapeHtml(c.filename || '')} ${c.size ? `(${(c.size/1024).toFixed(1)} KB)` : ''}</div>
+            </div>
           </div>
         </td>
-        <td>${tagHtml}</td>
-        <td style="color:#cbd5e1;font-size:11.5px;line-height:1.4;">
-          ${escapeHtml(c.desc || 'Keine Notizen')}
-        </td>
+        <td>${gameTags[c.game] || `<span class="tag-product">${(c.game || 'VALORANT').toUpperCase()}</span>`}</td>
+        <td style="color:#cbd5e1;font-size:11px;">${escapeHtml(c.desc || 'Keine Beschreibung')}</td>
         <td>
-          <div class="clickable-user" onclick="openUserProfileModal('${escapeHtml(c.user || 'User')}')" style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:${isOwner ? '#10b981' : '#e5a93c'};font-size:11px;">
-            <img src="${authorAvatar}" style="width:18px;height:18px;border-radius:4px;object-fit:cover;" alt="Avatar">
-            ${escapeHtml(c.user || 'User')}
+          <div style="display:flex;align-items:center;gap:6px;">
+            <img src="${authorAvatar}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
+            <span class="clickable-user" onclick="openUserProfileModal('${escapeHtml(c.user || 'Kunde')}')" style="font-weight:700;color:#cbd5e1;">${escapeHtml(c.user || 'Kunde')}</span>
+            ${getRankBadge(c.user, c.rank)}
           </div>
           <div style="font-size:10px;color:#64748b;margin-top:2px;">${c.date || ''}</div>
         </td>
         <td style="text-align:right;">
-          <div class="action-btn-group">
-            <button onclick="downloadConfig('${c.id}')" class="action-btn action-btn-resume" title="Config herunterladen" style="display:inline-flex;align-items:center;gap:4px;">&#11015; Download</button>
-            <button onclick="previewConfig('${c.id}')" class="action-btn action-btn-edit" title="Inhalt ansehen" style="display:inline-flex;align-items:center;gap:4px;">&#128065; Vorschau</button>
-            ${isOwner ? `
-              <button onclick="deleteUserConfig('${c.id}')" class="action-btn action-btn-del" title="L&ouml;schen" style="display:inline-flex;align-items:center;gap:4px;">&#128465;</button>
+          <div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;">
+            <button onclick="downloadConfig('${c.id}')" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:6px 12px;border-radius:5px;font-size:10.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+              ⬇️ Download
+            </button>
+            <button onclick="previewConfig('${c.id}')" style="background:#141826;border:1px solid #232c42;color:#cbd5e1;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;">
+              👁️ Vorschau
+            </button>
+            ${isOwn ? `
+              <button onclick="deleteUserConfig('${c.id}')" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;">
+                🗑️
+              </button>
             ` : ''}
           </div>
         </td>
@@ -5950,134 +6088,9 @@ function filterUserConfigs() {
   }).join("");
 }
 
-async function uploadUserConfig() {
-  if (!_selectedConfigFile) {
-    alert("Bitte wähle zuerst eine Config-Datei aus (.cfg, .ini, .json, .txt, .zip)!");
-    return;
-  }
-
-  const game = document.getElementById("cfg-upload-game").value || "valorant";
-  const nameInp = document.getElementById("cfg-upload-name");
-  const descInp = document.getElementById("cfg-upload-desc");
-  const btn = document.getElementById("cfg-upload-btn");
-  const pw = document.getElementById("cfg-prog-wrap");
-  const pb = document.getElementById("cfg-prog-fill");
-  const pl = document.getElementById("cfg-prog-lbl");
-
-  const configName = (nameInp && nameInp.value.trim()) ? nameInp.value.trim() : _selectedConfigFile.name.replace(/\.[^/.]+$/, "");
-  const configDesc = descInp ? descInp.value.trim() : "";
-
-  btn.disabled = true;
-  if(pw) pw.style.display = "block";
-  if(pb) pb.style.width = "30%";
-  if(pl) { pl.textContent = "Lese Datei..."; pl.className = "prog-lbl"; }
-
-  try {
-    const reader = new FileReader();
-    reader.readAsDataURL(_selectedConfigFile);
-    reader.onloadend = async () => {
-      try {
-        const b64Data = reader.result.split(',')[1];
-        if(pb) pb.style.width = "60%";
-        if(pl) pl.textContent = "Synchronisiere mit der Cloud...";
-
-        const now = new Date();
-        const pad = n => String(n).padStart(2, '0');
-        const dateStr = `${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-
-        const newConfig = {
-          id: "cfg_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5),
-          key: CURRENT_USER.key || "ADMIN",
-          user: CURRENT_USER.name || "Kunde",
-          role: CURRENT_USER.role || "Kunde",
-          game: game,
-          name: configName,
-          desc: configDesc,
-          filename: _selectedConfigFile.name,
-          size: _selectedConfigFile.size,
-          date: dateStr,
-          timestamp: Date.now(),
-          contentB64: b64Data
-        };
-
-        // Merge latest remote list to prevent conflicts
-        const token = getToken();
-        try {
-          const infoRes = await fetch(`${API_BASE}/configs.json?nc=${Date.now()}`, {
-            cache: "no-store",
-            headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
-          });
-          if (infoRes.ok) {
-            const info = await infoRes.json();
-            if (info && info.content) {
-              const remoteList = JSON.parse(b64_to_utf8(info.content));
-              if (Array.isArray(remoteList)) {
-                const map = new Map();
-                remoteList.forEach(c => { if(c && c.id) map.set(c.id, c); });
-                ALL_CONFIGS.forEach(c => { if(c && c.id) map.set(c.id, c); });
-                ALL_CONFIGS = Array.from(map.values());
-              }
-            }
-          }
-        } catch(_) {}
-
-        ALL_CONFIGS.unshift(newConfig);
-        try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch(_) {}
-
-        if(pb) pb.style.width = "85%";
-        if(pl) pl.textContent = "Speichere in GitHub Cloud...";
-
-        const fullJson = JSON.stringify(ALL_CONFIGS, null, 2);
-        const finalB64 = utf8_to_b64(fullJson);
-
-        await uploadFileToGitHub("configs.json", finalB64, `Cloud Config: [${newConfig.user}] ${newConfig.name} (${newConfig.game})`);
-
-        if(pb) pb.style.width = "100%";
-        if(pl) {
-          pl.textContent = "Config erfolgreich in der Cloud gespeichert!";
-          pl.className = "prog-lbl ok";
-        }
-
-        showToast(`Config "${newConfig.name}" erfolgreich hochgeladen!`, "ok");
-        logAdminAction("CONFIG_UPLOAD", newConfig.filename, `Config "${newConfig.name}" für ${newConfig.game} hochgeladen von ${newConfig.user}`);
-
-        // Reset inputs
-        _selectedConfigFile = null;
-        if(nameInp) nameInp.value = "";
-        if(descInp) descInp.value = "";
-        const lbl = document.getElementById("cfg-drop-label");
-        const sublbl = document.getElementById("cfg-drop-sublabel");
-        if(lbl) lbl.textContent = "Datei hier reinziehen oder klicken";
-        if(sublbl) sublbl.textContent = "Unterstützt .cfg, .ini, .json, .txt, .zip";
-        const fileInput = document.getElementById("cfg-file-input");
-        if(fileInput) fileInput.value = "";
-
-        filterUserConfigs();
-      } catch(err) {
-        if(pl) {
-          pl.textContent = "Fehler: " + err.message;
-          pl.className = "prog-lbl err";
-        }
-        showToast("Fehler beim Hochladen: " + err.message, "err");
-      } finally {
-        btn.disabled = false;
-      }
-    };
-  } catch(e) {
-    if(pl) {
-      pl.textContent = "Fehler: " + e.message;
-      pl.className = "prog-lbl err";
-    }
-    btn.disabled = false;
-  }
-}
-
 function downloadConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
-  if(!cfg || !cfg.contentB64) {
-    alert("Config-Inhalt nicht gefunden!");
-    return;
-  }
+  if(!cfg || !cfg.contentB64) { alert("Config-Daten nicht verfügbar!"); return; }
 
   try {
     const byteCharacters = atob(cfg.contentB64.replace(/\s+/g, ''));
@@ -6088,15 +6101,14 @@ function downloadConfig(configId) {
     const byteArray = new Uint8Array(byteNumbers);
     const blob = new Blob([byteArray], { type: "application/octet-stream" });
 
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = cfg.filename || `${cfg.name}.cfg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(link.href);
-
-    showToast(`Download gestartet: ${cfg.filename || cfg.name}`, "ok");
+    showToast("Download gestartet!", "ok");
   } catch(err) {
     alert("Download-Fehler: " + err.message);
   }
@@ -6104,10 +6116,7 @@ function downloadConfig(configId) {
 
 function previewConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
-  if(!cfg || !cfg.contentB64) {
-    alert("Config nicht gefunden!");
-    return;
-  }
+  if(!cfg || !cfg.contentB64) { alert("Config nicht gefunden!"); return; }
 
   const modal = document.getElementById("config-preview-modal");
   const title = document.getElementById("cfg-preview-title");
@@ -6146,13 +6155,13 @@ async function deleteUserConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
   if(!cfg) return;
 
-  const canDelete = CURRENT_USER.is_admin || (cfg.user === CURRENT_USER.name) || (CURRENT_USER.key && cfg.key === CURRENT_USER.key);
-  if(!canDelete) {
-    alert("Du kannst nur deine eigenen Configs löschen!");
+  const isOwner = (c => (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.is_admin)(cfg);
+  if(!isOwner) {
+    showToast("⚠️ Du kannst nur deine eigenen Configs löschen!", "err");
     return;
   }
 
-  if(!confirm(`Möchtest du die Config "${cfg.name || cfg.filename}" wirklich löschen?`)) return;
+  if(!confirm(`Möchtest du die Config "${cfg.name || cfg.filename}" wirklich unwiderruflich löschen?`)) return;
 
   ALL_CONFIGS = ALL_CONFIGS.filter(c => c.id !== configId);
   try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch(_) {}
@@ -6160,13 +6169,12 @@ async function deleteUserConfig(configId) {
   showToast("Config gelöscht!", "ok");
 
   try {
-    const token = getToken();
     const fullJson = JSON.stringify(ALL_CONFIGS, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
     await uploadFileToGitHub("configs.json", finalB64, `Delete Config: [${cfg.user}] ${cfg.name}`);
-    logAdminAction("CONFIG_DELETED", cfg.filename, `Config "${cfg.name}" wurde gelöscht`);
-  } catch(e) {
-    showToast("Cloud-Sync Fehler: " + e.message, "err");
+    logAdminAction("CONFIG_DELETE", cfg.filename, `Config "${cfg.name}" gelöscht von ${CURRENT_USER.name}`);
+  } catch(err) {
+    console.error("Delete Config Err:", err);
   }
 }
 
