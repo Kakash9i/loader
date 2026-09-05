@@ -112,5 +112,15 @@
     "text": "dxs",
     "time": "10:57 (05.09.)",
     "timestamp": 1788598648581
+  },
+  {
+    "id": "msg_1788598972948_t21x",
+    "user": "Admin",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "dsf",
+    "time": "11:02 (05.09.)",
+    "timestamp": 1788598972948
   }
 ]
