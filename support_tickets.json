@@ -5,8 +5,8 @@
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
     "topic": "HWID Reset",
     "description": "adafdas",
-    "status": "open",
-    "assignedTo": null,
+    "status": "in_progress",
+    "assignedTo": "ADMIN",
     "createdAt": "2026-09-05T20:58:35.319Z",
     "closedAt": null,
     "messages": [
@@ -23,6 +23,13 @@
         "text": "yo",
         "time": "23:00",
         "timestamp": 1788642032489
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "[Info: ADMIN hat das Support Ticket übernommen]",
+        "time": "23:00",
+        "timestamp": 1788642038499
       }
     ]
   },
