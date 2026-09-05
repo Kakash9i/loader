@@ -1,4 +1,11 @@
 {
+  "HYS-VAL-1D-KTSW-FDP5": {
+    "valorant": true,
+    "apex": false,
+    "tft_helper": false,
+    "naraka": false,
+    "coc": false
+  },
   "HYS-VAL-14D-NTDU-REOQ": {
     "valorant": true,
     "apex": false,
