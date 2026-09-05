@@ -1,5 +1,21 @@
 [
   {
+    "key": "HYS-VAL-14D-U30Q-SQW2",
+    "product": "valorant",
+    "product_name": "VALORANT",
+    "duration": "14",
+    "duration_label": "14 Tage",
+    "used": false,
+    "paused": false,
+    "used_by": "dnz",
+    "created_by": "Admin",
+    "hwid": "",
+    "created_at": "5.9.2026, 02:01:34",
+    "first_used_at": "",
+    "expires_at": "",
+    "note": "dnz"
+  },
+  {
     "key": "HYS-ALL-14D-85QR-MPFM",
     "product": "ALL",
     "product_name": "ALL CHEATS",
