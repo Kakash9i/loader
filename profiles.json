@@ -9,8 +9,7 @@
   "ADMIN": {
     "username": "ADMIN",
     "rank": [
-      "admin",
-      "premium"
+      "admin"
     ]
   }
 }
