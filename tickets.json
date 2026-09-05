@@ -6,11 +6,11 @@
     "topic": "HWID",
     "game": "KEYAUTH & LIZENZ",
     "description": "einmal bitte hwid reset",
-    "status": "claimed",
+    "status": "closed",
     "claimedBy": "Admin",
     "claimedByRank": "Inhaber",
     "createdAt": "05.09.2026 07:48",
-    "closedAt": null,
+    "closedAt": "5.9.2026",
     "messages": [
       {
         "id": "tmsg_1788587295247",
