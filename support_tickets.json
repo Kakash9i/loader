@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "TICK-MTOVQGJ5",
+    "customerName": "marc",
+    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
+    "topic": "HWID Reset",
+    "description": "sdTgs",
+    "status": "open",
+    "assignedTo": null,
+    "createdAt": "2026-09-05T21:13:08.657Z",
+    "closedAt": null,
+    "messages": [
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "[Ticket Erstellt: HWID Reset]\nsdTgs",
+        "time": "23:13",
+        "timestamp": 1788642788657
+      }
+    ]
+  }
+]
