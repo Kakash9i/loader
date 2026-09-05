@@ -127,6 +127,13 @@
         "text": "[Info: ADMIN hat das Support Ticket ü&#252;bernommen]",
         "time": "11:31",
         "timestamp": 1788600713082
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "afsadf",
+        "time": "22:31",
+        "timestamp": 1788640263443
       }
     ]
   }
