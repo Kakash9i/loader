@@ -11,23 +11,16 @@
     "likes": 29,
     "views": 148,
     "comments": [
-      { "author": "Marc", "text": "Extrem sauber gespielt!", "time": "Vor 2 Stunden" },
-      { "author": "User99", "text": "Welche Config nutzt du?", "time": "Vor 45 Minuten" }
-    ]
-  },
-  {
-    "id": "hl_2",
-    "title": "CS2 Premier 25k Match MVP Highlight",
-    "game": "cs2",
-    "desc": "Full Legit Settings, no detection",
-    "author": "HySchool",
-    "isCensored": true,
-    "rank": "admin",
-    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-    "likes": 45,
-    "views": 210,
-    "comments": [
-      { "author": "Supporter1", "text": "GG!", "time": "Vor 1 Tag" }
+      {
+        "author": "Marc",
+        "text": "Extrem sauber gespielt!",
+        "time": "Vor 2 Stunden"
+      },
+      {
+        "author": "User99",
+        "text": "Welche Config nutzt du?",
+        "time": "Vor 45 Minuten"
+      }
     ]
   }
 ]
