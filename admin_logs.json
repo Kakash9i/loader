@@ -1,16 +1,9 @@
 [
   {
-    "time": "5.9.2026, 03:43:38",
-    "user": "Senator Crane (Co-Admin)",
-    "action": "DELETE_ALL_USER_LOGS",
-    "target": "-",
-    "details": "Alle Benutzer-Logs unwiderruflich gelöscht"
-  },
-  {
-    "time": "5.9.2026, 03:43:22",
-    "user": "Senator Crane (Co-Admin)",
+    "time": "5.9.2026, 03:46:26",
+    "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
-    "details": "Senator Crane (Co-Admin) hat sich eingeloggt"
+    "details": "Admin (Inhaber) hat sich eingeloggt"
   }
 ]
