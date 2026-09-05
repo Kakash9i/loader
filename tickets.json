@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "tkt_1788587285988",
+    "customer": "marc",
+    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
+    "topic": "HWID",
+    "game": "KEYAUTH & LIZENZ",
+    "description": "einmal bitte hwid reset",
+    "status": "open",
+    "claimedBy": null,
+    "claimedByRank": null,
+    "createdAt": "05.09.2026 07:48",
+    "closedAt": null,
+    "messages": []
+  }
+]
