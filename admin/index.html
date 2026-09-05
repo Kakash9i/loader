@@ -7,358 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>HYSCHOOL ADMIN PANEL</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
-// ================================================================
-// SUPPORT TICKETS SYSTEM (ADMIN & STAFF)
-// ================================================================
-let ALL_SUPPORT_TICKETS = [];
-let ACTIVE_ADMIN_TICKET_ID = null;
-let _activeChatSubTab = 'community'; // 'community' | 'support'
-
-function switchChatSubTab(tab) {
-  _activeChatSubTab = tab;
-  const btnComm = document.getElementById('chat-subtab-comm');
-  const btnSupp = document.getElementById('chat-subtab-supp');
-  const viewComm = document.getElementById('view-community-chat');
-  const viewSupp = document.getElementById('view-support-tickets');
-  const delBtn = document.getElementById('del-chat-btn');
-
-  if(tab === 'community') {
-    if(btnComm) {
-      btnComm.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
-      btnComm.style.color = '#0b0c10';
-      btnComm.style.fontWeight = '900';
-    }
-    if(btnSupp) {
-      btnSupp.style.background = 'transparent';
-      btnSupp.style.color = '#94a3b8';
-      btnSupp.style.fontWeight = '800';
-    }
-    if(viewComm) viewComm.style.display = 'block';
-    if(viewSupp) viewSupp.style.display = 'none';
-    if(delBtn) delBtn.style.display = 'inline-block';
-    loadTeamChat();
-  } else {
-    if(btnComm) {
-      btnComm.style.background = 'transparent';
-      btnComm.style.color = '#94a3b8';
-      btnComm.style.fontWeight = '800';
-    }
-    if(btnSupp) {
-      btnSupp.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
-      btnSupp.style.color = '#0b0c10';
-      btnSupp.style.fontWeight = '900';
-    }
-    if(viewComm) viewComm.style.display = 'none';
-    if(viewSupp) viewSupp.style.display = 'block';
-    if(delBtn) delBtn.style.display = 'none';
-    loadSupportTickets();
-  }
-}
-
-function refreshActiveChatTab() {
-  if(_activeChatSubTab === 'community') {
-    loadTeamChat(false, true);
-  } else {
-    loadSupportTickets(false, true);
-  }
-}
-
-async function loadSupportTickets(silent = false, manualToast = false) {
-  try {
-    const cached = localStorage.getItem('hyschool_tickets_cache');
-    if(cached) {
-      ALL_SUPPORT_TICKETS = JSON.parse(cached);
-      updateOpenTicketsBadge();
-      renderAdminTicketsList();
-      if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
-    }
-  } catch(_) {}
-
-  const token = getToken();
-  try {
-    const res = await fetch(`${API_BASE}/tickets.json?nc=${Date.now()}`, {
-      cache: 'no-store',
-      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
-    });
-    if(res.ok) {
-      const info = await res.json();
-      if(info && info.content) {
-        const remote = JSON.parse(b64_to_utf8(info.content));
-        if(Array.isArray(remote)) {
-          ALL_SUPPORT_TICKETS = remote;
-          try { localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS)); } catch(_) {}
-          updateOpenTicketsBadge();
-          renderAdminTicketsList();
-          if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
-          if(manualToast) showToast('Support Tickets aktualisiert!', 'ok');
-        }
-      }
-    }
-  } catch(e) {
-    if(!silent) console.error('Tickets Load Err:', e);
-  }
-}
-
-function updateOpenTicketsBadge() {
-  const badge = document.getElementById('admin-open-tickets-badge');
-  if(!badge) return;
-  const openCount = ALL_SUPPORT_TICKETS.filter(t => t.status === 'open').length;
-  if(openCount > 0) {
-    badge.textContent = openCount;
-    badge.style.display = 'inline-block';
-  } else {
-    badge.style.display = 'none';
-  }
-}
-
-function renderAdminTicketsList() {
-  const container = document.getElementById('admin-ticket-list');
-  if(!container) return;
-  const filter = (document.getElementById('admin-ticket-filter') || {}).value || 'open';
-
-  let filtered = ALL_SUPPORT_TICKETS.slice().reverse();
-  if(filter === 'open') filtered = filtered.filter(t => t.status === 'open');
-  else if(filter === 'claimed') filtered = filtered.filter(t => t.status === 'claimed');
-  else if(filter === 'closed') filtered = filtered.filter(t => t.status === 'closed');
-
-  if(filtered.length === 0) {
-    container.innerHTML = `<div style="text-align:center;color:#64748b;padding:30px;font-size:11px;">Keine Tickets in dieser Kategorie.</div>`;
-    return;
-  }
-
-  container.innerHTML = filtered.map(t => {
-    const isSelected = t.id === ACTIVE_ADMIN_TICKET_ID;
-    const isClaimedByMe = t.claimedBy === CURRENT_USER.name;
-    const avatar = getAvatarUrl(t.customer);
-
-    let statusHtml = '';
-    if(t.status === 'open') {
-      statusHtml = `<span style="background:rgba(244,63,94,0.15);color:#f43f5e;border:1px solid rgba(244,63,94,0.3);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#9203; OFFEN</span>`;
-    } else if(t.status === 'claimed') {
-      statusHtml = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#128737; ${escapeHtml(t.claimedBy || 'Staff')}</span>`;
-    } else {
-      statusHtml = `<span style="background:rgba(100,116,139,0.2);color:#94a3b8;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;">&#128274; GESCHLOSSEN</span>`;
-    }
-
-    return `
-      <div onclick="selectAdminTicket('${t.id}')" style="background:${isSelected ? '#141a29' : '#0c0f17'};border:1px solid ${isSelected ? '#e5a93c' : '#1a2234'};padding:10px 12px;border-radius:8px;cursor:pointer;transition:.2s;box-shadow:${isSelected ? '0 0 12px rgba(229,169,60,0.2)' : 'none'};" onmouseover="if(!${isSelected})this.style.borderColor='#28344e'" onmouseout="if(!${isSelected})this.style.borderColor='#1a2234'">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <img src="${avatar}" style="width:20px;height:20px;border-radius:4px;object-fit:cover;">
-            <b style="color:#ffffff;font-size:11.5px;">${escapeHtml(t.customer)}</b>
-          </div>
-          ${statusHtml}
-        </div>
-        <div style="font-size:11px;color:#cbd5e1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.topic || 'Support Anfrage')}</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:9.5px;color:#64748b;">
-          <span>&#127918; ${escapeHtml(t.game || 'Allgemein')}</span>
-          <span>${t.createdAt || ''}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function selectAdminTicket(ticketId) {
-  ACTIVE_ADMIN_TICKET_ID = ticketId;
-  renderAdminTicketsList();
-  renderActiveAdminTicket();
-}
-
-function renderActiveAdminTicket() {
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
-  const badgeEl = document.getElementById('admin-ticket-badge');
-  const titleEl = document.getElementById('admin-ticket-title');
-  const actionsEl = document.getElementById('admin-ticket-actions');
-  const wrapEl = document.getElementById('admin-ticket-messages-wrap');
-  const inputBar = document.getElementById('admin-ticket-input-bar');
-
-  if(!t) {
-    if(badgeEl) badgeEl.textContent = 'KEIN TICKET AUSGEW&Auml;HLT';
-    if(titleEl) titleEl.textContent = 'W&auml;hle links ein Ticket aus';
-    if(actionsEl) actionsEl.innerHTML = '';
-    if(wrapEl) wrapEl.innerHTML = `<div style="text-align:center;color:#64748b;padding:80px 20px;font-size:12px;">W&auml;hle links ein Support-Ticket aus.</div>`;
-    if(inputBar) inputBar.style.display = 'none';
-    return;
-  }
-
-  // Header update
-  if(badgeEl) {
-    if(t.status === 'open') {
-      badgeEl.innerHTML = `&#9203; OFFENES TICKET`;
-      badgeEl.style.color = '#f43f5e';
-      badgeEl.style.background = 'rgba(244,63,94,0.15)';
-      badgeEl.style.borderColor = 'rgba(244,63,94,0.4)';
-    } else if(t.status === 'claimed') {
-      badgeEl.innerHTML = `&#128737; IN BEARBEITUNG (${escapeHtml(t.claimedBy || 'Staff')})`;
-      badgeEl.style.color = '#e5a93c';
-      badgeEl.style.background = 'rgba(229,169,60,0.15)';
-      badgeEl.style.borderColor = 'rgba(229,169,60,0.4)';
-    } else {
-      badgeEl.innerHTML = `&#128274; GESCHLOSSEN`;
-      badgeEl.style.color = '#94a3b8';
-      badgeEl.style.background = 'rgba(100,116,139,0.2)';
-      badgeEl.style.borderColor = 'rgba(100,116,139,0.4)';
-    }
-  }
-
-  if(titleEl) {
-    titleEl.innerHTML = `${escapeHtml(t.topic)} <span style="font-size:11px;color:#94a3b8;font-weight:normal;">(${escapeHtml(t.game || 'Allgemein')}) - Kunde: <b style="color:#fff;">${escapeHtml(t.customer)}</b></span>`;
-  }
-
-  // Actions
-  let actHtml = '';
-  if(t.status === 'open') {
-    actHtml += `<button onclick="claimSupportTicket('${t.id}')" style="background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff;padding:6px 14px;border-radius:6px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 0 10px rgba(16,185,129,0.3);">&#128737; SUPPORT ANNEHMEN</button>`;
-  } else if(t.status === 'claimed') {
-    actHtml += `<button onclick="closeSupportTicket('${t.id}')" style="background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.4);color:#f43f5e;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">&#128274; SCHLIESSEN</button>`;
-  }
-  actHtml += `<button onclick="deleteSupportTicket('${t.id}')" style="background:#141724;border:1px solid #28344e;color:#64748b;padding:6px 10px;border-radius:6px;font-size:11px;cursor:pointer;">&#128465;</button>`;
-  if(actionsEl) actionsEl.innerHTML = actHtml;
-
-  // Render Messages
-  const msgs = t.messages || [];
-  let msgsHtml = `
-    <!-- INITIAL PROBLEM CARD -->
-    <div style="background:#0f1422;border:1px solid #e5a93c;border-radius:10px;padding:14px 16px;margin-bottom:8px;box-shadow:0 0 15px rgba(229,169,60,0.15);">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="color:#e5a93c;font-size:13px;">&#128172;</span>
-          <b style="color:#f8fafc;font-size:12px;">Problembeschreibung von ${escapeHtml(t.customer)}</b>
-        </div>
-        <span style="color:#64748b;font-size:10px;">${t.createdAt || ''}</span>
-      </div>
-      <p style="color:#cbd5e1;font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap;">${escapeHtml(t.description || 'Keine Beschreibung angegeben.')}</p>
-    </div>
-  `;
-
-  msgsHtml += msgs.map(m => {
-    const isMe = m.user === CURRENT_USER.name;
-    const isStaffMsg = m.is_staff || m.role === 'inhaber' || m.role === 'staff' || m.user === 'Admin' || m.user === 'Kovak';
-    const avatar = getAvatarUrl(m.user);
-
-    return `
-      <div style="display:flex;gap:12px;align-items:flex-start;${isMe ? 'flex-direction:row-reverse;' : ''}">
-        <div style="width:34px;height:34px;border-radius:8px;border:1px solid ${isStaffMsg ? '#e5a93c' : '#28344e'};overflow:hidden;flex-shrink:0;">
-          <img src="${avatar}" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div style="max-width:75%;">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;${isMe ? 'flex-direction:row-reverse;' : ''}">
-            <b style="color:#fff;font-size:11.5px;">${escapeHtml(m.user)}</b>
-            ${getRankBadge(m.user, m.rank)}
-            <span style="font-size:10px;color:#64748b;">${m.time || ''}</span>
-          </div>
-          <div style="background:${isMe ? 'linear-gradient(135deg, rgba(229,169,60,0.2) 0%, rgba(245,158,11,0.1) 100%)' : '#111524'};border:1px solid ${isMe ? 'rgba(229,169,60,0.4)' : '#1e283e'};color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.4;white-space:pre-wrap;">
-            ${escapeHtml(m.text)}
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  if(wrapEl) {
-    wrapEl.innerHTML = msgsHtml;
-    wrapEl.scrollTop = wrapEl.scrollHeight;
-  }
-
-  if(inputBar) {
-    inputBar.style.display = t.status === 'closed' ? 'none' : 'flex';
-  }
-}
-
-async function claimSupportTicket(ticketId) {
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
-  if(!t) return;
-
-  t.status = 'claimed';
-  t.claimedBy = CURRENT_USER.name || 'Admin';
-  t.claimedByRank = CURRENT_USER.role || 'inhaber';
-
-  if(!t.messages) t.messages = [];
-  t.messages.push({
-    id: 'tmsg_' + Date.now(),
-    user: CURRENT_USER.name || 'Admin',
-    rank: CURRENT_USER.role || 'inhaber',
-    is_staff: true,
-    text: `Hallo ${t.customer}! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?`,
-    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
-  });
-
-  renderActiveAdminTicket();
-  renderAdminTicketsList();
-  await saveTicketsToGitHub(`Ticket [${t.topic}] übernommen von ${CURRENT_USER.name}`);
-  showToast(`Ticket erfolgreich übernommen!`, 'ok');
-}
-
-async function closeSupportTicket(ticketId) {
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
-  if(!t) return;
-  if(!confirm(`Möchtest du das Ticket '${t.topic}' von ${t.customer} wirklich schließen?`)) return;
-
-  t.status = 'closed';
-  t.closedAt = new Date().toLocaleDateString('de-DE');
-
-  renderActiveAdminTicket();
-  renderAdminTicketsList();
-  await saveTicketsToGitHub(`Ticket [${t.topic}] geschlossen von ${CURRENT_USER.name}`);
-  showToast('Ticket geschlossen!', 'ok');
-}
-
-async function deleteSupportTicket(ticketId) {
-  if(!CURRENT_USER.is_admin) {
-    alert('Nur der Inhaber darf Tickets löschen!');
-    return;
-  }
-  if(!confirm('Ticket wirklich unwiderruflich löschen?')) return;
-
-  ALL_SUPPORT_TICKETS = ALL_SUPPORT_TICKETS.filter(x => x.id !== ticketId);
-  ACTIVE_ADMIN_TICKET_ID = null;
-  renderActiveAdminTicket();
-  renderAdminTicketsList();
-  await saveTicketsToGitHub(`Ticket gelöscht von ${CURRENT_USER.name}`);
-  showToast('Ticket gelöscht!', 'ok');
-}
-
-async function sendTicketMessageAdmin() {
-  const inp = document.getElementById('admin-ticket-input');
-  if(!inp) return;
-  const text = inp.value.trim();
-  if(!text || !ACTIVE_ADMIN_TICKET_ID) return;
-
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
-  if(!t) return;
-
-  const newMsg = {
-    id: 'tmsg_' + Date.now(),
-    user: CURRENT_USER.name || 'Admin',
-    rank: CURRENT_USER.role || 'inhaber',
-    is_staff: true,
-    text: text,
-    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
-  };
-
-  if(!t.messages) t.messages = [];
-  t.messages.push(newMsg);
-  inp.value = '';
-
-  renderActiveAdminTicket();
-  await saveTicketsToGitHub(`Ticket Reply in [${t.topic}] von ${CURRENT_USER.name}`);
-}
-
-async function saveTicketsToGitHub(commitMsg) {
-  try {
-    localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS));
-    const fullJson = JSON.stringify(ALL_SUPPORT_TICKETS, null, 2);
-    const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub('tickets.json', finalB64, commitMsg);
-  } catch(e) {
-    console.error('Save Tickets Err:', e);
-    showToast('Tickets lokal gespeichert (Cloud-Sync Fehler)', 'err');
-  }
-}
-
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -7016,12 +6665,15 @@ async function deleteHighlight(highlightId) {
 }
 
 
+
+
 // ================================================================
-// SUPPORT TICKETS SYSTEM (ADMIN & STAFF)
+// SUPPORT TICKETS SYSTEM (ADMIN & STAFF) - 24H RETENTION & AUTO-PURGE
 // ================================================================
 let ALL_SUPPORT_TICKETS = [];
 let ACTIVE_ADMIN_TICKET_ID = null;
 let _activeChatSubTab = 'community'; // 'community' | 'support'
+const TICKET_RETENTION_MS = 24 * 60 * 60 * 1000; // 24 Stunden
 
 function switchChatSubTab(tab) {
   _activeChatSubTab = tab;
@@ -7077,6 +6729,7 @@ async function loadSupportTickets(silent = false, manualToast = false) {
     const cached = localStorage.getItem('hyschool_tickets_cache');
     if(cached) {
       ALL_SUPPORT_TICKETS = JSON.parse(cached);
+      purgeExpiredTickets(false);
       updateOpenTicketsBadge();
       renderAdminTicketsList();
       if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
@@ -7095,17 +6748,33 @@ async function loadSupportTickets(silent = false, manualToast = false) {
         const remote = JSON.parse(b64_to_utf8(info.content));
         if(Array.isArray(remote)) {
           ALL_SUPPORT_TICKETS = remote;
+          const wasPurged = purgeExpiredTickets(true);
           try { localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS)); } catch(_) {}
           updateOpenTicketsBadge();
           renderAdminTicketsList();
           if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
           if(manualToast) showToast('Support Tickets aktualisiert!', 'ok');
+          if(wasPurged) {
+            saveTicketsToGitHub('Auto-purge closed tickets older than 24 hours');
+          }
         }
       }
     }
   } catch(e) {
     if(!silent) console.error('Tickets Load Err:', e);
   }
+}
+
+function purgeExpiredTickets(autoClean = true) {
+  const now = Date.now();
+  const countBefore = ALL_SUPPORT_TICKETS.length;
+  ALL_SUPPORT_TICKETS = ALL_SUPPORT_TICKETS.filter(t => {
+    if(t.status === 'closed' && t.closedTimestamp) {
+      return (now - t.closedTimestamp) < TICKET_RETENTION_MS;
+    }
+    return true;
+  });
+  return ALL_SUPPORT_TICKETS.length < countBefore;
 }
 
 function updateOpenTicketsBadge() {
@@ -7135,9 +6804,9 @@ function renderAdminTicketsList() {
     return;
   }
 
+  const now = Date.now();
   container.innerHTML = filtered.map(t => {
     const isSelected = t.id === ACTIVE_ADMIN_TICKET_ID;
-    const isClaimedByMe = t.claimedBy === CURRENT_USER.name;
     const avatar = getAvatarUrl(t.customer);
 
     let statusHtml = '';
@@ -7146,7 +6815,12 @@ function renderAdminTicketsList() {
     } else if(t.status === 'claimed') {
       statusHtml = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#128737; ${escapeHtml(t.claimedBy || 'Staff')}</span>`;
     } else {
-      statusHtml = `<span style="background:rgba(100,116,139,0.2);color:#94a3b8;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;">&#128274; GESCHLOSSEN</span>`;
+      let timeLeftStr = '24h';
+      if(t.closedTimestamp) {
+        const remainingHours = Math.max(0, Math.ceil((TICKET_RETENTION_MS - (now - t.closedTimestamp)) / (1000 * 60 * 60)));
+        timeLeftStr = `${remainingHours}h`;
+      }
+      statusHtml = `<span style="background:rgba(100,116,139,0.2);color:#94a3b8;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;">&#128274; GESCHLOSSEN (${timeLeftStr})</span>`;
     }
 
     return `
@@ -7204,7 +6878,7 @@ function renderActiveAdminTicket() {
       badgeEl.style.background = 'rgba(229,169,60,0.15)';
       badgeEl.style.borderColor = 'rgba(229,169,60,0.4)';
     } else {
-      badgeEl.innerHTML = `&#128274; GESCHLOSSEN`;
+      badgeEl.innerHTML = `&#128274; GESCHLOSSEN (Wird nach 24h automatisch gel&ouml;scht)`;
       badgeEl.style.color = '#94a3b8';
       badgeEl.style.background = 'rgba(100,116,139,0.2)';
       badgeEl.style.borderColor = 'rgba(100,116,139,0.4)';
@@ -7242,6 +6916,14 @@ function renderActiveAdminTicket() {
   `;
 
   msgsHtml += msgs.map(m => {
+    if(m.is_system) {
+      return `
+        <div style="background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:8px;padding:10px 14px;margin:8px 0;text-align:center;font-size:11.5px;color:#fca5a5;font-weight:700;">
+          ${escapeHtml(m.text)}
+        </div>
+      `;
+    }
+
     const isMe = m.user === CURRENT_USER.name;
     const isStaffMsg = m.is_staff || m.role === 'inhaber' || m.role === 'staff' || m.user === 'Admin' || m.user === 'Kovak';
     const avatar = getAvatarUrl(m.user);
@@ -7306,11 +6988,22 @@ async function closeSupportTicket(ticketId) {
 
   t.status = 'closed';
   t.closedAt = new Date().toLocaleDateString('de-DE');
+  t.closedTimestamp = Date.now();
+
+  if(!t.messages) t.messages = [];
+  t.messages.push({
+    id: 'tmsg_' + Date.now(),
+    user: 'System',
+    rank: 'system',
+    is_system: true,
+    text: '⚠️ Das Ticket wurde geschlossen. Es wird noch mindestens 24 Stunden im System gespeichert, bevor es automatisch gelöscht wird.',
+    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
+  });
 
   renderActiveAdminTicket();
   renderAdminTicketsList();
   await saveTicketsToGitHub(`Ticket [${t.topic}] geschlossen von ${CURRENT_USER.name}`);
-  showToast('Ticket geschlossen!', 'ok');
+  showToast('Ticket geschlossen (bleibt 24h im Team-Archiv)!', 'ok');
 }
 
 async function deleteSupportTicket(ticketId) {
@@ -7335,7 +7028,7 @@ async function sendTicketMessageAdmin() {
   if(!text || !ACTIVE_ADMIN_TICKET_ID) return;
 
   const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
-  if(!t) return;
+  if(!t || t.status === 'closed') return;
 
   const newMsg = {
     id: 'tmsg_' + Date.now(),
