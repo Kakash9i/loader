@@ -5282,7 +5282,7 @@ function renderChatMessages() {
   if(ALL_CHAT_MESSAGES.length === 0) {
     wrap.innerHTML = `
       <div style="text-align:center;color:#64748b;padding:80px 20px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="width:52px;height:52px;border-radius:50%;background:#131722;border:1px solid #1c2235;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4);">ðŸ’¬</div>
+        <div style="width:52px;height:52px;border-radius:50%;background:#131722;border:1px solid #1c2235;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4);">&#128172;</div>
         <b style="color:#cbd5e1;font-size:14px;letter-spacing:0.5px;">Noch keine Nachrichten im Team-Chat</b>
         <span style="font-size:11px;color:#64748b;margin-top:4px;">Schreibe unten die erste Nachricht an dein Team!</span>
       </div>
@@ -5298,14 +5298,7 @@ function renderChatMessages() {
     const isCustomer = msg.role === 'Kunde' || msg.is_customer;
     const avatarUrl = getAvatarUrl(msg.user);
 
-    let userBadge = '';
-    if (isAdmin) {
-      userBadge = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:900;letter-spacing:0.5px;">&#128081; INHABER</span>`;
-    } else if (isCustomer) {
-      userBadge = `<span style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.4);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:0.5px;">ðŸŽ® Kunde</span>`;
-    } else {
-      userBadge = `<span style="background:#141724;color:#cbd5e1;border:1px solid #232a3e;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:0.5px;">ðŸ‘” ${msg.role || 'Mitarbeiter'}</span>`;
-    }
+    const userBadge = getRankBadge(msg.user, msg.role || (isCustomer ? 'kunde' : (isAdmin ? 'admin' : 'staff')));
 
     const avatar = `
       <div onclick="openUserProfileModal('${escapeHtml(msg.user)}')" class="clickable-user" style="width:36px;height:36px;border-radius:10px;overflow:hidden;border:1.5px solid ${isAdmin ? '#e5a93c' : '#1e283e'};flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.4);">
@@ -5619,7 +5612,7 @@ async function saveUserProfile() {
   } finally {
     if(saveBtn) {
       saveBtn.disabled = false;
-      saveBtn.textContent = "ðŸ’¾ EINSTELLUNGEN SPEICHERN";
+      saveBtn.textContent = "&#128190; EINSTELLUNGEN SPEICHERN";
     }
   }
 }
@@ -5656,7 +5649,7 @@ function openUserProfileModal(usernameOrKey) {
       badgeEl.style.background = "rgba(229,169,60,0.15)";
       badgeEl.style.borderColor = "rgba(229,169,60,0.4)";
     } else {
-      badgeEl.innerHTML = "ðŸŽ® Kunde / Team";
+      badgeEl.innerHTML = "&#127918; Kunde / Team";
       badgeEl.style.color = "#10b981";
       badgeEl.style.background = "rgba(16,185,129,0.15)";
       badgeEl.style.borderColor = "rgba(16,185,129,0.4)";
@@ -5688,7 +5681,7 @@ function renderGuestbookEntries(entries = []) {
   if(entries.length === 0) {
     list.innerHTML = `
       <div style="text-align:center;color:#64748b;padding:30px;font-size:11.5px;">
-        Noch keine GÃ¤stebucheintrÃ¤ge vorhanden. Hinterlasse als Erster einen Kommentar!
+        Noch keine G&auml;stebucheintrÃ¤ge vorhanden. Hinterlasse als Erster einen Kommentar!
       </div>
     `;
     return;
@@ -5710,7 +5703,7 @@ function renderGuestbookEntries(entries = []) {
               <b class="clickable-user" onclick="openUserProfileModal('${escapeHtml(entry.author)}')" style="color:#ffffff;font-size:12px;">${escapeHtml(entry.author)}</b>
               <span style="font-size:10px;color:#64748b;">${entry.time || ''}</span>
             </div>
-            ${(isMe || isOwner) ? `<button onclick="deleteGuestbookEntry('${entry.id}')" style="background:none;border:none;color:#f43f5e;font-size:10px;cursor:pointer;font-weight:700;">ðŸ—‘ï¸ LÃ¶schen</button>` : ''}
+            ${(isMe || isOwner) ? `<button onclick="deleteGuestbookEntry('${entry.id}')" style="background:none;border:none;color:#f43f5e;font-size:10px;cursor:pointer;font-weight:700;">&#128465; L&ouml;schen</button>` : ''}
           </div>
           <div style="color:#cbd5e1;font-size:12px;line-height:1.4;word-break:break-word;">
             ${escapeHtml(entry.text)}
@@ -5753,7 +5746,7 @@ async function submitGuestbookEntry() {
   input.value = "";
   renderGuestbookEntries(targetProf.guestbook);
   try { localStorage.setItem("hyschool_profiles_cache", JSON.stringify(USER_PROFILES)); } catch(_) {}
-  showToast("GÃ¤stebuch-Eintrag hinzugefÃ¼gt!", "ok");
+  showToast("G&auml;stebuch-Eintrag hinzugef&uuml;gt!", "ok");
 
   try {
     const fullJson = JSON.stringify(USER_PROFILES, null, 2);
@@ -5776,7 +5769,7 @@ async function deleteGuestbookEntry(entryId) {
 
   renderGuestbookEntries(targetProf.guestbook);
   try { localStorage.setItem("hyschool_profiles_cache", JSON.stringify(USER_PROFILES)); } catch(_) {}
-  showToast("Eintrag gelÃ¶scht!", "ok");
+  showToast("Eintrag gel&ouml;scht!", "ok");
 
   try {
     const fullJson = JSON.stringify(USER_PROFILES, null, 2);
