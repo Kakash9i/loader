@@ -542,7 +542,7 @@
       
       <div style="display:flex;align-items:center;gap:18px;background:#090b12;border:1px solid #1a2030;padding:16px;border-radius:12px;margin-bottom:12px;">
         <div id="settings-avatar-preview-wrap" style="width:72px;height:72px;border-radius:14px;border:2px solid var(--gold);overflow:hidden;background:#151a28;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px var(--gold-glow);flex-shrink:0;">
-          <img id="settings-avatar-preview" src="https://api.dicebear.com/7.x/bottts/svg?seed=Admin" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
+          <img id="settings-avatar-preview" src="https://api.dicebear.com/7.x/bottts/svg?seed=ADMIN" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
         </div>
         <div style="flex:1;">
           <input type="text" id="settings-avatar-url" placeholder="Eigene Bild-URL (z.B. https://i.imgur.com/...)" oninput="updateSettingsAvatarPreview(this.value)" style="width:100%;background:#0f131f;border:1px solid #232c42;color:#f8fafc;padding:9px 12px;border-radius:6px;font-size:11.5px;outline:none;margin-bottom:8px;">
@@ -1271,8 +1271,8 @@ const PRESET_AVATARS = [
   "https://api.dicebear.com/7.x/bottts/svg?seed=Shadow",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Aimbot",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Viper",
-  "https://api.dicebear.com/7.x/bottts/svg?seed=Admin",
-  "https://api.dicebear.com/7.x/bottts/svg?seed=Admin",
+  "https://api.dicebear.com/7.x/bottts/svg?seed=ADMIN",
+  "https://api.dicebear.com/7.x/bottts/svg?seed=ADMIN",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Zero",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Hunter",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Immortal",
@@ -1474,7 +1474,7 @@ async function doCustomerLogin() {
 
     let rawName = (matchedLic.used_by || matchedLic.user || matchedLic.note || "").trim();
       let customerName = rawName || ("Kunde_" + matchedLic.key.slice(-4));
-    if(keyInput === "MASTER-ADMIN") customerName = "Admin";
+    if(keyInput === "MASTER-ADMIN") customerName = "ADMIN";
 
     CURRENT_USER = {
       name: customerName,
@@ -2300,14 +2300,14 @@ async function loadHighlights(silent = false, notify = false) {
           title: "Valorant Immortal 1v5 Clutch Ace",
           game: "valorant",
           desc: "Smooth 12, Head only FOV 4",
-          author: "Admin",
+          author: "ADMIN",
           isCensored: false,
           rank: "admin",
           videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
           videoType: "direct",
           date: "05.09.2026 04:30",
           likes: 24,
-          likedBy: ["Admin", "Admin"]
+          likedBy: ["ADMIN", "ADMIN"]
         }
       ];
       filterHighlights();
