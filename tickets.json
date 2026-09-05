@@ -6,11 +6,20 @@
     "topic": "HWID",
     "game": "KEYAUTH & LIZENZ",
     "description": "einmal bitte hwid reset",
-    "status": "open",
-    "claimedBy": null,
-    "claimedByRank": null,
+    "status": "claimed",
+    "claimedBy": "Admin",
+    "claimedByRank": "Inhaber",
     "createdAt": "05.09.2026 07:48",
     "closedAt": null,
-    "messages": []
+    "messages": [
+      {
+        "id": "tmsg_1788587295247",
+        "user": "Admin",
+        "rank": "Inhaber",
+        "is_staff": true,
+        "text": "Hallo marc! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?",
+        "time": "07:48"
+      }
+    ]
   }
 ]
