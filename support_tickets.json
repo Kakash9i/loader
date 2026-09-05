@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "TICK-MTO5X7OY",
+    "customerName": "marc",
+    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
+    "topic": "Loader & Crash",
+    "description": "safa",
+    "status": "open",
+    "assignedTo": null,
+    "createdAt": "2026-09-05T09:10:33.778Z",
+    "closedAt": null,
+    "messages": [
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "[Ticket Erstellt: Loader & Crash]\nsafa",
+        "time": "11:10",
+        "timestamp": 1788599433780
+      }
+    ]
+  }
+]
