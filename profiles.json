@@ -15,6 +15,8 @@
       "co-admin",
       "developer",
       "moderator",
+      "elite",
+      "vip",
       "premium"
     ],
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=ADMIN",
