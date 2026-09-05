@@ -1,1 +1,32 @@
-[{"id":"cfg_1","name":"Valorant Immortal Legit Aimbot + ESP","game":"valorant","filename":"valorant_immortal.cfg","author":"Kovak","user":"Kovak","rank":"admin","date":"05.09.2026","downloads":42,"likes":18,"content":"[Aimbot]\nFOV=4.5\nSmooth=12.0\nHitbox=Head\nRCS=True\n\n[Visuals]\nBox=True\nSkeleton=True\nHealth=True\nDistance=True\nSnaplines=False\nChams=True\n\n[Misc]\nTriggerbot=True\nTriggerDelay=15\nBunnyhop=True","contentB64":"W0FpbWJvdF0KRk9WPTQuNQpTbW9vdGg9MTIuMApIaXRib3g9SGVhZApSQ1M9VHJ1ZQoKW1Zpc3VhbHNdCkJveD1UcnVlClNrZWxldG9uPVRydWUKSGVhbHRoPVRydWUKRGlzdGFuY2U9VHJ1ZQpTbmFwbGluZXM9RmFsc2UKQ2hhbXM9VHJ1ZQoKW01pc2NdClRyaWdnZXJib3Q9VHJ1ZQpUcmlnZ2VyRGVsYXk9MTUKQnVubnlob3A9VHJ1ZQ=="},{"id":"cfg_2","name":"CS2 Global Elite Semi-Rage Preset","game":"cs2","filename":"cs2_global.ini","author":"HySchool","user":"HySchool","rank":"admin","date":"04.09.2026","downloads":89,"likes":35,"content":"[Aimbot]\nFov=7.0\nSmooth=6.5\nAutoShoot=True\nAutoPistol=True\n\n[ESP]\nBox=Corner\nGlow=True\nArmor=True\nDefuseCheck=True","contentB64":"W0FpbWJvdF0KRm92PTcuMApTbW9vdGg9Ni41CkF1dG9TaG9vdD1UcnVlCkF1dG9QaXN0b2w9VHJ1ZQoKW0VTUF0KQm94PUNvcm5lcgpHbG93PVRydWUKQXJtb3I9VHJ1ZQpEZWZ1c2VDaGVjaz1UcnVl"},{"id":"cfg_3","name":"Apex Legends Predator Smooth Tracking","game":"apex","filename":"apex_pred.cfg","author":"Marc","user":"Marc","rank":"moderator","date":"03.09.2026","downloads":27,"likes":12,"content":"[Tracking]\nPrediction=True\nSpeed=8.5\nFOV=6.0\n\n[Glow]\nPlayerGlow=True\nItemGlow=True","contentB64":"W1RyYWNraW5nXQpQcmVkaWN0aW9uPVRydWUKU3BlZWQ9OC41CkZPVj02LjAKCltHbG93XQpQbGF5ZXJHbG93PVRydWUKSXRlbUdsb3c9VHJ1ZQ=="},{"id":"cfg_4","name":"Fortnite Chapter 5 Softaim \u0026 ESP","game":"fortnite","filename":"fn_softaim.json","author":"SupportTeam","user":"SupportTeam","rank":"supporter","date":"02.09.2026","downloads":56,"likes":21,"content":"{\n  \"aimbot\": {\n    \"enabled\": true,\n    \"fov\": 5.0,\n    \"smooth\": 14.0\n  },\n  \"esp\": {\n    \"boxes\": true,\n    \"distance\": true,\n    \"loot\": true\n  }\n}","contentB64":"ewogICJhaW1ib3QiOiB7CiAgICAiZW5hYmxlZCI6IHRydWUsCiAgICAiZm92IjogNS4wLAogICAgInNtb290aCI6IDE0LjAKICB9LAogICJlc3AiOiB7CiAgICAiYm94ZXMiOiB0cnVlLAogICAgImRpc3RhbmNlIjogdHJ1ZSwKICAgICJsb290IjogdHJ1ZQogIH0KfQ=="}]
+[
+  {
+    "id": "cfg_semi_immortal",
+    "key": "HYS-VAL-1D-HS9E-F0KL",
+    "user": "Admin",
+    "author": "Admin",
+    "role": "Inhaber",
+    "game": "valorant",
+    "name": "SEMI - IMMORTAL",
+    "desc": "Keine Beschreibung",
+    "filename": "semi.css",
+    "size": 2048,
+    "date": "05.09.2026",
+    "timestamp": 1788597000000,
+    "contentB64": "LyogSHlTY2hvb2wgU0VNSSAtIElNTU9SVEFMIFZhbG9yYW50IENvbmZpZyAqLwouYWltYm90LWZvdj17IDQuMCB9OwouYWltYm90LXNtb290aD17IDEyLjAgfTsKLmVzcC1ib3g9eyB0cnVlIH07Ci5lc3Atc2tlbGV0b249eyB0cnVlIH07Ci5yY3M9eyB0cnVlIH07"
+  },
+  {
+    "id": "cfg_immo",
+    "key": "HYS-VAL-1D-HS9E-F0KL",
+    "user": "Admin",
+    "author": "Admin",
+    "role": "Inhaber",
+    "game": "valorant",
+    "name": "Immo",
+    "desc": "Keine Beschreibung",
+    "filename": "default.css",
+    "size": 2048,
+    "date": "05.09.2026",
+    "timestamp": 1788596000000,
+    "contentB64": "LyogSHlTY2hvb2wgSW1tbyBWYWxvcmFudCBDb25maWcgKi8KLmFpbWJvdC1mb3Y9eyAzLjUgfTsKLmFpbWJvdC1zbW9vdGg9eyAxNS4wIH07Ci5lc3AtYm94PXsgdHJ1ZSB9OwouZXNwLXZpc2libGUtb25seT17IHRydWUgfTs="
+  }
+]
