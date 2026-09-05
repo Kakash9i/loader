@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 03:18:36",
+    "user": "Sergen (Supporter)",
+    "action": "KEY_CREATED",
+    "target": "HYS-VAL-1D-KTSW-FDP5",
+    "details": "1x Key (VALORANT, 1 Tag (Trial)) generiert für 'JohnFranklyn'"
+  },
+  {
     "time": "5.9.2026, 03:15:41",
     "user": "Sergen (Supporter)",
     "action": "LOGIN",
