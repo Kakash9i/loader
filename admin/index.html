@@ -1025,12 +1025,12 @@
     <div class="modal-field-group">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <label style="margin-bottom:0;">ABLAUFDATUM &amp; UHRZEIT</label>
-        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+        <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:6px;margin-bottom:8px;">
           <button type="button" class="quick-pill-btn" onclick="addDaysToModalExpiry(1)">+1 Tag</button>
           <button type="button" class="quick-pill-btn" onclick="addDaysToModalExpiry(7)">+7 Tage</button>
           <button type="button" class="quick-pill-btn" onclick="addDaysToModalExpiry(30)">+30 Tage</button>
-          <button type="button" class="quick-pill-btn" onclick="setModalExpiryLifetime()">♾️ Lifetime</button>
-          <button type="button" class="quick-pill-btn" onclick="resetModalExpiryToUnused()">🔄 Unbenutzt</button>
+          <button type="button" class="quick-pill-btn" onclick="setModalExpiryLifetime()">&#9854; Lifetime</button>
+          <button type="button" class="quick-pill-btn" onclick="resetModalExpiryToUnused()">&#128260; Unbenutzt</button>
         </div>
       </div>
       <input type="text" id="edit-lic-expires" placeholder="z.B. 12.10.2026 18:30 oder LIFETIME oder leer" />
@@ -3523,39 +3523,39 @@ async function deleteAllUserLogs() {
 
 // PERMISSIONS HELPER: Ermittelt Standardberechtigungen anhand des Keys / Lizenztyps
 function getDefaultPermissionsForKey(key, lic) {
+  const prod = lic && lic.product ? String(lic.product).toUpperCase() : "";
+  const pName = lic && lic.product_name ? String(lic.product_name).toUpperCase() : "";
   const k = (key || "").toUpperCase();
-  const prod = lic && lic.product ? lic.product.toUpperCase() : "";
 
-  if (k.includes("HYS-ALL") || prod === "ALL") {
+  if (prod === "ALL" || pName.includes("ALL CHEATS")) {
     return { valorant: true, apex: true, tft_helper: true, naraka: true, coc: true };
   }
-  if (k.includes("HYS-VAL") || prod === "VALORANT") {
+  if (prod === "VALORANT" || pName === "VALORANT") {
     return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
   }
-  if (k.includes("HYS-APEX") || k.includes("HYS-AI") || prod === "APEX") {
+  if (prod === "APEX" || prod === "AI" || pName.includes("AI HYSCHOOL")) {
     return { valorant: false, apex: true, tft_helper: false, naraka: false, coc: false };
   }
-  if (k.includes("HYS-TFT") || prod === "TFT_HELPER") {
+  if (prod === "TFT_HELPER" || prod === "TFT" || pName.includes("TFT")) {
     return { valorant: false, apex: false, tft_helper: true, naraka: false, coc: false };
   }
-  if (k.includes("HYS-NAR") || prod === "NARAKA") {
+  if (prod === "NARAKA" || pName.includes("NARAKA")) {
     return { valorant: false, apex: false, tft_helper: false, naraka: true, coc: false };
   }
-  if (k.includes("HYS-COC") || prod === "COC") {
+  if (prod === "COC" || pName.includes("CLASH")) {
     return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: true };
   }
-
-  // Falls lic.product gesetzt ist (z. B. kombinierte Produkte)
-  if (lic && lic.product) {
-    const p = lic.product.toLowerCase();
-    return {
-      valorant: p.includes("valorant"),
-      apex: p.includes("apex") || p.includes("ai"),
-      tft_helper: p.includes("tft"),
-      naraka: p.includes("naraka"),
-      coc: p.includes("coc")
-    };
+  if (prod === "NONE" || pName.includes("GESPERRT")) {
+    return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: false };
   }
+
+  // Fallback to key prefix if product is not set
+  if (k.includes("HYS-ALL")) return { valorant: true, apex: true, tft_helper: true, naraka: true, coc: true };
+  if (k.includes("HYS-VAL")) return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
+  if (k.includes("HYS-APEX") || k.includes("HYS-AI")) return { valorant: false, apex: true, tft_helper: false, naraka: false, coc: false };
+  if (k.includes("HYS-TFT")) return { valorant: false, apex: false, tft_helper: true, naraka: false, coc: false };
+  if (k.includes("HYS-NAR")) return { valorant: false, apex: false, tft_helper: false, naraka: true, coc: false };
+  if (k.includes("HYS-COC")) return { valorant: false, apex: false, tft_helper: false, naraka: false, coc: true };
 
   return { valorant: true, apex: false, tft_helper: false, naraka: false, coc: false };
 }
@@ -3674,16 +3674,7 @@ async function saveUserPermissions(fromDom = true) {
   const allKeys = new Set();
   ALL_LICENSES.forEach(l => { if(l.key) allKeys.add(l.key); });
 
-  const prodNamesMap = {
-    "valorant": "VALORANT",
-    "apex": "AI HYSCHOOL",
-    "tft_helper": "TFT HELPER",
-    "naraka": "NARAKA",
-    "coc": "CLASH OF CLANS"
-  };
-
   const newPerms = {};
-  let licenseChangesMade = false;
   const p = CURRENT_USER.permissions || {};
   const editScope = p.edit_scope || "own";
 
@@ -3719,53 +3710,51 @@ async function saveUserPermissions(fromDom = true) {
       coc: cocChecked
     };
 
-    if(fromDom) {
-      const lic = ALL_LICENSES.find(l => l.key === k);
-      if (lic) {
-        const activeCheats = [];
-        if(valChecked) activeCheats.push("valorant");
-        if(apexChecked) activeCheats.push("apex");
-        if(tftChecked) activeCheats.push("tft_helper");
-        if(narChecked) activeCheats.push("naraka");
-        if(cocChecked) activeCheats.push("coc");
+    if(fromDom && lic && canEditThisKey) {
+      const activeCheats = [];
+      if(valChecked) activeCheats.push("VALORANT");
+      if(apexChecked) activeCheats.push("AI HYSCHOOL");
+      if(tftChecked) activeCheats.push("TFT HELPER");
+      if(narChecked) activeCheats.push("NARAKA");
+      if(cocChecked) activeCheats.push("CLASH OF CLANS");
 
-        if (activeCheats.length === 5) {
-          lic.product = "ALL";
-          lic.product_name = "ALL CHEATS";
-        } else if (activeCheats.length === 0) {
-          lic.product = "NONE";
-          lic.product_name = "KEINE CHEATS (GESPERRT)";
-        } else if (activeCheats.length === 1) {
-          lic.product = activeCheats[0];
-          lic.product_name = prodNamesMap[activeCheats[0]] || activeCheats[0];
-        } else {
-          lic.product = activeCheats.join(",");
-          lic.product_name = activeCheats.map(c => prodNamesMap[c] || c).join(" + ");
-        }
-        licenseChangesMade = true;
+      if(activeCheats.length === 5) {
+        lic.product = "ALL";
+        lic.product_name = "ALL CHEATS";
+      } else if(activeCheats.length === 0) {
+        lic.product = "NONE";
+        lic.product_name = "GESPERRT";
+      } else if(activeCheats.length === 1) {
+        if(valChecked) { lic.product = "valorant"; lic.product_name = "VALORANT"; }
+        else if(apexChecked) { lic.product = "apex"; lic.product_name = "AI HYSCHOOL"; }
+        else if(tftChecked) { lic.product = "tft_helper"; lic.product_name = "TFT HELPER"; }
+        else if(narChecked) { lic.product = "naraka"; lic.product_name = "NARAKA BLADEPOINT"; }
+        else if(cocChecked) { lic.product = "coc"; lic.product_name = "CLASH OF CLANS"; }
+      } else {
+        lic.product = "CUSTOM";
+        lic.product_name = activeCheats.join(" + ");
       }
     }
   });
 
+  USER_PERMISSIONS = newPerms;
+  try { localStorage.setItem("hyschool_perms_cache", JSON.stringify(USER_PERMISSIONS)); } catch(_) {}
+  try { localStorage.setItem("hyschool_licenses_cache", JSON.stringify(ALL_LICENSES)); } catch(_) {}
+  
+  filterLicenses();
+
+  if(fromDom) {
+    showToast("Cheat-Permissions & Lizenzen erfolgreich gespeichert!", "ok");
+    logAdminAction("PERMISSIONS_UPDATED", "GLOBAL", "Cheat-Rechte fr Keys aktualisiert");
+    await saveLicenses(false);
+  }
+
   try {
-    const jsonStr = JSON.stringify(newPerms, null, 2);
+    const jsonStr = JSON.stringify(USER_PERMISSIONS, null, 2);
     const b64 = utf8_to_b64(jsonStr);
-
-    try { localStorage.setItem("hyschool_perms_cache", jsonStr); } catch(_) {}
-    
-    await uploadFileToGitHub("permissions.json", b64, "Update key permissions via Admin Panel");
-
-    USER_PERMISSIONS = newPerms;
-
-    if (licenseChangesMade && fromDom) {
-      await saveLicenses();
-    }
-
-    if(fromDom) {
-      showToast("Key-Berechtigungen & Lizenz-Spiele erfolgreich synchronisiert!", "ok");
-    }
+    await uploadFileToGitHub("permissions.json", b64, "Update permissions.json via Cheat-Permissions");
   } catch(e) {
-    showToast("Fehler beim Speichern der Berechtigungen: " + e.message, "err");
+    console.error("Permissions sync error:", e);
   }
 }
 
@@ -4565,7 +4554,7 @@ function resetModalExpiryToUnused() {
   if(stSelect) stSelect.value = "unused";
 }
 
-async function saveEditLicModal() {
+async async function saveEditLicModal() {
   if(!_editingLicKey) return;
   if(!CURRENT_USER.is_admin && isAdminAccountKey(_editingLicKey)) {
     alert("Das ist der ADMIN Account! Hier darfst du nichts ändern!");
@@ -4620,6 +4609,9 @@ async function saveEditLicModal() {
   if(isAdmin || perms.edit_allow_product) {
     lic.product = prod;
     lic.product_name = prodNames[prod] || prod;
+    
+    // Bidirectional sync: Update Cheat-Permissions for this key immediately!
+    USER_PERMISSIONS[lic.key] = getDefaultPermissionsForKey(lic.key, lic);
   }
 
   if(isAdmin || perms.edit_allow_duration !== false) {
@@ -4679,11 +4671,6 @@ async function saveEditLicModal() {
     }
   }
 
-  // Synchronize permissions for this key automatically (Only for Admin or when allowed)
-  if(isAdmin || perms.edit_allow_product) {
-    USER_PERMISSIONS[lic.key] = getDefaultPermissionsForKey(lic.key, lic);
-  }
-
   closeEditLicModal();
   try { localStorage.setItem("hyschool_licenses_cache", JSON.stringify(ALL_LICENSES)); } catch(_) {}
   try { localStorage.setItem("hyschool_perms_cache", JSON.stringify(USER_PERMISSIONS)); } catch(_) {}
@@ -4692,11 +4679,8 @@ async function saveEditLicModal() {
   logAdminAction("KEY_EDITED", lic.key, `Produkt: ${lic.product_name}, Dauer: ${lic.duration_label}, Ablauf: '${exp || 'Unbenutzt'}', Status: ${st}`);
   showToast(`Key '${lic.key}' erfolgreich aktualisiert (Cheat: ${lic.product_name})!`, "ok");
 
-  const syncPromises = [saveLicenses(false)];
-  if(isAdmin || perms.edit_allow_product) {
-    syncPromises.push(saveUserPermissions(false));
-  }
-  Promise.all(syncPromises);
+  await saveLicenses(false);
+  await saveUserPermissions(false);
 }
 
 // HWID MODAL HANDLERS
