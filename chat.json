@@ -1,76 +1,18 @@
 [
   {
-    "id": "msg_1788560166140_a1w2",
-    "user": "Sergen",
-    "role": "Supporter",
-    "is_admin": false,
-    "text": "hey",
-    "time": "00:16 (05.09.)",
-    "timestamp": 1788560166140
-  },
-  {
-    "id": "msg_1788563990048_izho",
-    "user": "Admin",
+    "sender": "Kovak",
+    "rank": "admin",
     "role": "Inhaber",
-    "is_admin": true,
-    "text": "hey",
-    "time": "01:19 (05.09.)",
-    "timestamp": 1788563990049
+    "text": "Willkommen im HySchool Community & Live Support Chat!",
+    "time": "12:00",
+    "timestamp": 1725500000000
   },
   {
-    "id": "msg_1788570964651_dzrq",
-    "user": "Sergen",
-    "role": "Supporter",
-    "is_admin": false,
-    "text": "tomek stinkt",
-    "time": "03:16 (05.09.)",
-    "timestamp": 1788570964652
-  },
-  {
-    "id": "msg_1788570970275_3m7a",
-    "user": "Admin",
-    "role": "Inhaber",
-    "is_admin": true,
-    "text": "was laberst du",
-    "time": "03:16 (05.09.)",
-    "timestamp": 1788570970275
-  },
-  {
-    "id": "msg_1788571354328_mlsf",
-    "user": "Sergen",
-    "role": "Supporter",
-    "is_admin": false,
-    "text": "https://i.makeagif.com/media/11-05-2019/ib42mr.gif",
-    "time": "03:22 (05.09.)",
-    "timestamp": 1788571354328
-  },
-  {
-    "id": "msg_1788571777691_lj20",
-    "user": "Senator Crane",
-    "role": "Co-Admin",
-    "is_admin": false,
-    "text": "Ich bin der Echte Senator Crane",
-    "time": "03:29 (05.09.)",
-    "timestamp": 1788571777691
-  },
-  {
-    "id": "msg_1788574775824_1pfi",
-    "user": "marc",
-    "role": "Kunde",
-    "is_admin": false,
-    "is_customer": true,
-    "text": "hey",
-    "time": "04:19 (05.09.)",
-    "timestamp": 1788574775824
-  },
-  {
-    "id": "msg_1788576928567_fn61",
-    "user": "ADMIN",
-    "role": "Kunde",
-    "is_admin": false,
-    "is_customer": true,
-    "text": "kolex0731",
-    "time": "04:55 (05.09.)",
-    "timestamp": 1788576928567
+    "sender": "System",
+    "rank": "admin",
+    "role": "Bot",
+    "text": "Live Synchronisierung aktiv. Bei Problemen kÃ¶nnt ihr im Support-Tab ein Ticket Ã¶ffnen.",
+    "time": "12:05",
+    "timestamp": 1725500300000
   }
 ]
