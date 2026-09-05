@@ -17,9 +17,9 @@
       "max_pause_duration": "30",
       "can_reset_hwid": true,
       "can_delete_keys": true,
-      "can_manage_cheats": true,
+      "can_manage_cheats": false,
       "can_view_logs": true,
-      "can_manage_staff": true
+      "can_manage_staff": false
     }
   },
   {
