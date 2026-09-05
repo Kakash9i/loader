@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.9.2026, 11:15:48",
+    "user": "Admin (Inhaber)",
+    "action": "CONFIG_UPLOAD",
+    "target": "a.css",
+    "details": "Config \"a\" für valorant hochgeladen von Admin"
+  },
+  {
     "time": "5.9.2026, 11:15:33",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
