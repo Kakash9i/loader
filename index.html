@@ -2020,7 +2020,7 @@ function filterUserConfigs() {
     if(ext === "css") extBadge = `<span class="badge-ext badge-ext-css">CSS</span>`;
 
     const isOwn = (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.name.toLowerCase() === "admin";
-    const authorAvatar = getAvatarUrl(c.user);
+    const authorAvatar = getAvatarUrl(authorName);
 
     return `
       <tr>
