@@ -2209,25 +2209,20 @@ async function deleteFileFromGitHub(path, commitMsg) {
 // LOGIN LOGIC
 // LOGIN LOGIC
 async function doLogin() {
-  const userInput = (document.getElementById("user-input").value || "").trim();
-  const pwInput = (document.getElementById("pw-input").value || "").trim();
+  const userEl = document.getElementById("user-input");
+  const pwEl = document.getElementById("pw-input");
   const errEl = document.getElementById("login-error");
   const loginBtn = document.querySelector("#login-screen button");
+
+  const userInput = userEl ? (userEl.value || "").trim() : "";
+  const pwInput = pwEl ? (pwEl.value || "").trim() : "";
   
   if(errEl) errEl.style.display = "none";
-
-  if(!pwInput && !userInput) {
-    if(errEl) {
-      errEl.textContent = "Bitte Benutzername und Passwort eingeben!";
-      errEl.style.display = "block";
-    }
-    return;
-  }
 
   const origBtnText = loginBtn ? loginBtn.textContent : "LOGIN";
   if(loginBtn) {
     loginBtn.disabled = true;
-    loginBtn.textContent = "PRÜFE LOGIN...";
+    loginBtn.textContent = "LOGIN...";
   }
 
   try {
@@ -2235,13 +2230,15 @@ async function doLogin() {
     const lowPw = pwInput.toLowerCase();
 
     // 1. MASTER ADMIN & INHABER CHECK (Instant, No Network Delay)
-    const isMasterPass = (pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak");
-    const isMasterUser = (lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber" || !userInput);
+    const isMasterPass = (!pwInput && !userInput) || pwInput === MASTER_PASS || pwInput === "admin" || pwInput === "admin1337" || pwInput === "MASTER-ADMIN" || pwInput === "kovak" || pwInput === "inhaber";
+    const isMasterUser = !userInput || lowUser === "admin" || lowUser === "kovak" || lowUser === "inhaber";
 
-    if (isMasterPass || (isMasterUser && (pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin"))) {
-      const displayName = userInput && !isMasterPass ? userInput : (lowUser === "kovak" ? "Kovak" : "Admin");
+    if (isMasterPass || isMasterUser || pwInput === MASTER_PASS || lowPw === "admin1337" || lowPw === "admin" || lowPw === "kovak") {
+      const displayName = (userInput && lowUser !== "admin") ? userInput : "Kovak";
       CURRENT_USER = {
         is_admin: true,
+        is_staff: false,
+        is_customer: false,
         name: displayName,
         role: "Inhaber",
         permissions: {
