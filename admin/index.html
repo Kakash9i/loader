@@ -260,12 +260,12 @@
   .prog-lbl.err { color: #f43f5e; }
 
   /* LUXURY TABLE & CARD LIST */
-  .logs-table-wrap { overflow-x: auto; border: 1px solid #1a1e2b; border-radius: 8px; background: #0c0d13; }
-  .logs-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: left; }
+  .logs-table-wrap { overflow-x: hidden; border: 1px solid #1a1e2b; border-radius: 8px; background: #0c0d13; }
+  .logs-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; table-layout: fixed; }
   .logs-table th { 
     background: #10121a; 
     color: #e5a93c; 
-    padding: 12px 14px; 
+    padding: 10px 8px; 
     font-weight: 800; 
     letter-spacing: 0.5px; 
     border-bottom: 1px solid #1a1e2b; 
@@ -273,7 +273,7 @@
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .logs-table td { padding: 12px 14px; border-bottom: 1px solid #161822; vertical-align: middle; }
+  .logs-table td { padding: 9px 8px; border-bottom: 1px solid #161822; vertical-align: middle; overflow: hidden; }
   .logs-table tr:last-child td { border-bottom: none; }
   .logs-table tr:hover td { background: #121520; }
 
@@ -444,24 +444,24 @@
     flex-wrap: nowrap;
   }
   .action-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 11px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
-  white-space: nowrap;
-  border: 1px solid transparent;
-  user-select: none;
-  box-sizing: border-box;
-  flex-shrink: 0;
-}
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 25px;
+    padding: 0 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    border: 1px solid transparent;
+    user-select: none;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
   .action-btn:hover {
     transform: translateY(-1px);
   }
@@ -520,7 +520,7 @@
   }
 
   /* EDIT LICENSE MODAL & HWID MODAL */
-  #edit-lic-modal, #hwid-modal, #staff-modal, #config-preview-modal, #settings-modal, #user-profile-modal { 
+  #edit-lic-modal, #hwid-modal, #staff-modal, #config-preview-modal { 
     display: none; 
     position: fixed; 
     inset: 0; 
@@ -850,20 +850,20 @@
   </div>
 </div>
 
-<!-- SETTINGS MODAL (EINSTELLUNGEN: PROFILBILD, RANG, STATUS & DISCORD) -->
-<div id="settings-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:20px;">
-  <div class="edit-lic-modal-box" style="width: 640px; max-width: 95%; background: linear-gradient(170deg, #111524 0%, #080a10 100%); border: 1px solid #e5a93c; border-radius: 18px; padding: 26px 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 30px rgba(229,169,60,0.2); max-height: 90vh; overflow-y: auto;">
+<!-- SETTINGS MODAL (EINSTELLUNGEN: PROFILBILD & BESCHREIBUNG) -->
+<div id="settings-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(8px);padding:20px;">
+  <div class="edit-lic-modal-box" style="width: 620px; max-width: 95%;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #1a2030;">
       <h3 style="color:#ffffff;font-size:16px;letter-spacing:1px;display:flex;align-items:center;gap:10px;font-weight:900;margin:0;">
-        <span style="color:#e5a93c;">&#9881;</span> PROFIL &amp; RANG EINSTELLUNGEN
+        <span style="color:#e5a93c;">âš™ï¸</span> PROFIL EINSTELLUNGEN
       </h3>
       <button onclick="closeSettingsModal()" style="background:none;border:none;color:#64748b;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
     </div>
 
     <!-- AVATAR SELECTION -->
-    <div style="margin-bottom: 18px;">
+    <div style="margin-bottom: 20px;">
       <label style="display:block;font-size:11px;color:#cbd5e1;font-weight:800;letter-spacing:0.5px;margin-bottom:8px;">
-        1. PROFILBILD AUSW&Auml;HLEN (Voreinstellung oder Bild-URL / Upload)
+        1. PROFILBILD AUSWÃ„HLEN (Voreinstellung oder Bild-URL / Upload)
       </label>
       
       <div style="display:flex;align-items:center;gap:18px;background:#090b12;border:1px solid #1a2030;padding:16px;border-radius:12px;margin-bottom:12px;">
@@ -874,46 +874,33 @@
           <input type="text" id="settings-avatar-url" placeholder="Eigene Bild-URL (z.B. https://i.imgur.com/...)" oninput="updateSettingsAvatarPreview(this.value)" style="width:100%;background:#0f131f;border:1px solid #232c42;color:#f8fafc;padding:9px 12px;border-radius:6px;font-size:11.5px;outline:none;margin-bottom:8px;">
           <div style="display:flex;gap:8px;">
             <label style="background:#151c2e;border:1px solid #24304c;color:#cbd5e1;padding:6px 12px;border-radius:6px;font-size:10.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-              &#128193; Bild hochladen
+              ðŸ“ Eigenes Bild hochladen
               <input type="file" id="settings-avatar-file" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(this)">
             </label>
-            <button type="button" onclick="generateRandomAvatar()" class="quick-pill-btn" style="padding:6px 12px;font-size:10.5px;">&#127922; Zuf&auml;llig</button>
+            <button type="button" onclick="generateRandomAvatar()" class="quick-pill-btn" style="padding:6px 12px;font-size:10.5px;">ðŸŽ² ZufÃ¤lliges Bild</button>
           </div>
         </div>
       </div>
 
-      <div style="font-size:10px;color:#64748b;font-weight:700;margin-bottom:6px;">AVATAR VOREINSTELLUNGEN:</div>
-      <div class="avatar-preset-grid" id="avatar-preset-container" style="display:grid;grid-template-columns:repeat(6, 1fr);gap:10px;"></div>
-    </div>
-
-    <!-- DISPLAYED RANK SELECTION -->
-    <div class="modal-field-group" style="margin-bottom: 14px;">
-      <label style="display:block;font-size:10.5px;color:#64748b;font-weight:800;letter-spacing:1px;margin-bottom:6px;">2. ANGEZEIGTER RANG / TITEL</label>
-      <select id="settings-rank" style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#e5a93c;padding:10px 12px;border-radius:6px;font-size:12px;font-weight:900;outline:none;">
-        <option value="admin">&#128081; INHABER (ADMIN)</option>
-        <option value="staff">&#128737; STAFF / TEAM</option>
-        <option value="vip">&#128142; VIP</option>
-        <option value="elite">&#128293; ELITE</option>
-        <option value="premium">&#11088; PREMIUM</option>
-        <option value="kunde">&#127918; KUNDE</option>
-      </select>
+      <div style="font-size:10px;color:#64748b;font-weight:700;margin-bottom:6px;">GAMING &amp; ANIME VOREINSTELLUNGEN:</div>
+      <div class="avatar-preset-grid" id="avatar-preset-container"></div>
     </div>
 
     <!-- PROFILE BIO & STATUS -->
-    <div class="modal-field-group" style="margin-bottom: 14px;">
-      <label style="display:block;font-size:10.5px;color:#64748b;font-weight:800;letter-spacing:1px;margin-bottom:6px;">3. STATUS &amp; PROFIL BESCHREIBUNG</label>
-      <textarea id="settings-bio" rows="3" placeholder="Schreibe eine Beschreibung &uuml;ber dich, deine Settings oder Lieblingscheats..." style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;resize:vertical;"></textarea>
+    <div class="modal-field-group">
+      <label>2. STATUS &amp; PROFIL BESCHREIBUNG</label>
+      <textarea id="settings-bio" rows="3" placeholder="Schreibe eine coole Beschreibung..." style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;resize:vertical;"></textarea>
     </div>
 
-    <div class="modal-field-group" style="margin-bottom: 14px;">
-      <label style="display:block;font-size:10.5px;color:#64748b;font-weight:800;letter-spacing:1px;margin-bottom:6px;">4. DISCORD TAG / KONTAKT (OPTIONAL)</label>
-      <input type="text" id="settings-discord" placeholder="z.B. @kovak oder Server Link" style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;" />
+    <div class="modal-field-group">
+      <label>3. DISCORD TAG / KONTAKT (OPTIONAL)</label>
+      <input type="text" id="settings-discord" placeholder="z.B. @admin oder Discord Server" />
     </div>
 
     <!-- SAVE ACTIONS -->
     <div style="display:flex;gap:12px;margin-top:24px;">
       <button onclick="saveUserProfile()" id="settings-save-btn" class="upload-btn" style="flex:1;">
-        &#128190; EINSTELLUNGEN SPEICHERN
+        ðŸ’¾ EINSTELLUNGEN SPEICHERN
       </button>
       <button onclick="closeSettingsModal()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:12px 22px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">
         Abbrechen
@@ -923,11 +910,11 @@
 </div>
 
 <!-- PUBLIC USER PROFILE & GUESTBOOK SHOWCASE MODAL -->
-<div id="user-profile-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:20px;">
-  <div class="edit-lic-modal-box" style="width: 740px; max-width: 95%; background: linear-gradient(170deg, #111524 0%, #080a10 100%); border: 1px solid #e5a93c; border-radius: 18px; padding: 26px 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 30px rgba(229,169,60,0.2); max-height: 90vh; overflow-y: auto;">
+<div id="user-profile-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(8px);padding:20px;">
+  <div class="edit-lic-modal-box" style="width: 740px; max-width: 95%;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
       <div style="font-size:11px;color:#e5a93c;font-weight:900;letter-spacing:1px;text-transform:uppercase;">
-        ACCOUNT PROFIL &amp; G&Auml;STEBUCH
+        ACCOUNT PROFILE &amp; GÃ„STEBUCH
       </div>
       <button onclick="closeProfileModal()" style="background:none;border:none;color:#64748b;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
     </div>
@@ -941,7 +928,7 @@
       <div style="flex:1;min-width:220px;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <h2 id="profile-modal-username" style="color:#ffffff;font-size:20px;font-weight:900;letter-spacing:0.5px;margin:0;">User</h2>
-          <span id="profile-modal-badge" class="badge-rank badge-rank-admin">&#128081; INHABER</span>
+          <span id="profile-modal-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:3px 10px;border-radius:5px;font-size:10px;font-weight:900;">ðŸ‘‘ Inhaber</span>
         </div>
         
         <p id="profile-modal-bio" style="font-size:12px;color:#cbd5e1;margin-top:6px;line-height:1.4;background:rgba(0,0,0,0.25);padding:8px 12px;border-radius:6px;border-left:3px solid #e5a93c;">
@@ -949,28 +936,27 @@
         </p>
 
         <div style="display:flex;align-items:center;gap:14px;margin-top:10px;font-size:10.5px;color:#64748b;flex-wrap:wrap;">
-          <div><span style="color:#94a3b8;">&#128197; Mitglied seit:</span> <b id="profile-modal-joined" style="color:#f8fafc;">-</b></div>
-          <div><span style="color:#94a3b8;">&#128172; Discord:</span> <b id="profile-modal-discord" style="color:#e5a93c;">-</b></div>
-          <div><span style="color:#94a3b8;">&#128193; Configs:</span> <b id="profile-modal-cfg-count" style="color:#10b981;">0</b></div>
-          <div><span style="color:#94a3b8;">&#127916; Clips:</span> <b id="profile-modal-clips-count" style="color:#e879f9;">0</b></div>
+          <div><span style="color:#94a3b8;">ðŸ“… Mitglied seit:</span> <b id="profile-modal-joined" style="color:#f8fafc;">-</b></div>
+          <div><span style="color:#94a3b8;">ðŸ’¬ Discord:</span> <b id="profile-modal-discord" style="color:#e5a93c;">-</b></div>
+          <div><span style="color:#94a3b8;">ðŸ“ Configs:</span> <b id="profile-modal-cfg-count" style="color:#10b981;">0</b></div>
         </div>
       </div>
     </div>
 
-    <!-- GUESTBOOK SECTION (G&Auml;STEBUCH) -->
+    <!-- GUESTBOOK SECTION (GÃ„STEBUCH) -->
     <div style="background:#090b12;border:1px solid #1a2030;border-radius:12px;padding:20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
         <h4 style="color:#ffffff;font-size:13px;font-weight:900;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;margin:0;">
-          <span style="color:#e5a93c;">&#128221;</span> G&Auml;STEBUCH &amp; REPUTATION
-          <span id="profile-guestbook-count" style="background:#131828;color:#94a3b8;border:1px solid #202a40;padding:2px 8px;border-radius:10px;font-size:10px;">0 Eintr&auml;ge</span>
+          <span style="color:#e5a93c;">ðŸ“–</span> GÃ„STEBUCH &amp; REPUTATION
+          <span id="profile-guestbook-count" style="background:#131828;color:#94a3b8;border:1px solid #202a40;padding:2px 8px;border-radius:10px;font-size:10px;">0 EintrÃ¤ge</span>
         </h4>
       </div>
 
       <!-- WRITE GUESTBOOK ENTRY -->
       <div style="display:flex;gap:10px;margin-bottom:16px;">
-        <input type="text" id="guestbook-input" placeholder="Hinterlasse einen G&auml;stebucheintrag auf diesem Profil... (Enter)" onkeydown="if(event.key==='Enter')submitGuestbookEntry()" style="flex:1;background:#111522;border:1px solid #212a40;color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:11.5px;outline:none;" />
+        <input type="text" id="guestbook-input" placeholder="Hinterlasse einen GÃ¤stebucheintrag auf diesem Profil... (Enter)" onkeydown="if(event.key==='Enter')submitGuestbookEntry()" style="flex:1;background:#111522;border:1px solid #212a40;color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:11.5px;outline:none;" />
         <button onclick="submitGuestbookEntry()" id="guestbook-send-btn" class="upload-btn" style="width:auto;padding:10px 18px;font-size:11px;">
-          &#9998; EINTRAGEN
+          âœï¸ EINTRAGEN
         </button>
       </div>
 
@@ -1098,7 +1084,7 @@
   <div style="background:linear-gradient(170deg, #111524 0%, #080a10 100%);border:1px solid #e5a93c;border-radius:18px;padding:26px 30px;width:900px;max-width:96%;box-shadow:0 20px 60px rgba(0,0,0,0.95);position:relative;max-height:90vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
       <div style="display:flex;align-items:center;gap:10px;">
-        <span style="font-size:18px;color:#e5a93c;">&#127916;</span>
+        <span style="font-size:18px;color:#e5a93c;">ðŸŽ¬</span>
         <h3 id="hl-player-title" style="color:#ffffff;font-size:16px;font-weight:900;margin:0;">Highlight Video</h3>
       </div>
       <button onclick="closeHighlightPlayerModal()" style="background:none;border:none;color:#64748b;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
@@ -1114,7 +1100,7 @@
         <div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span id="hl-player-author-name" style="font-size:14px;font-weight:900;color:#ffffff;">Kunde</span>
-            <span id="hl-player-rank-badge" class="badge-rank badge-rank-vip">&#128142; VIP</span>
+            <span id="hl-player-rank-badge" class="badge-rank badge-rank-vip">ðŸ’Ž VIP</span>
           </div>
           <div id="hl-player-desc" style="font-size:11.5px;color:#94a3b8;margin-top:2px;">Keine Beschreibung</div>
         </div>
@@ -1122,9 +1108,9 @@
 
       <div style="display:flex;align-items:center;gap:12px;">
         <button id="hl-player-like-btn" onclick="toggleHighlightLikeFromModal()" class="quick-pill-btn" style="padding:8px 16px;font-size:12px;display:flex;align-items:center;gap:6px;">
-          <span>&#10084;&#65039;</span> <span id="hl-player-like-count">0</span>
+          <span>â¤ï¸</span> <span id="hl-player-like-count">0</span>
         </button>
-        <button onclick="closeHighlightPlayerModal()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">Schlie&szlig;en</button>
+        <button onclick="closeHighlightPlayerModal()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">SchlieÃŸen</button>
       </div>
     </div>
   </div>
@@ -1171,52 +1157,44 @@
 
 <div id="main-panel">
   <div class="header">
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-      <h1 style="color:#ffffff;font-size:18px;font-weight:900;letter-spacing:1.5px;display:flex;align-items:center;gap:10px;margin:0;">
-        <span style="color:#e5a93c;">&#9889;</span> HYSCHOOL ADMIN PANEL
-      </h1>
-      <span id="user-badge" style="background:#141724;color:#e5a93c;border:1px solid #272d40;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;">&#128081; INHABER (ADMIN)</span>
-    </div>
-
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <h1>HYSCHOOL ADMIN PANEL <span id="user-badge" style="background:#141724;color:#e5a93c;border:1px solid #272d40;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;">👑 INHABER (ADMIN)</span></h1>
+    <div style="display:flex;align-items:center;gap:12px;">
       <div class="status-indicator">
         <span class="blink-dot"></span>
         <span id="hdr-status">SYSTEM ONLINE</span>
       </div>
-
-      <button onclick="openOwnProfileModal()" class="btn-nav-action" style="background:#121624;border:1px solid rgba(16,185,129,0.4);color:#10b981;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;">
-        <span>&#128100;</span> MEIN PROFIL
-      </button>
-
-      <button onclick="openSettingsModal()" class="btn-nav-action" style="background:#121624;border:1px solid rgba(229,169,60,0.4);color:#e5a93c;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;">
-        <span>&#9881;</span> EINSTELLUNGEN
-      </button>
-
-      <button onclick="doLogout()" style="background:#141724;border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:7px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:.2s;">
-        <span>&#128682;</span> LOGOUT
-      </button>
+      <button onclick="doLogout()" style="background:#141724;border:1px solid #272d40;color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;">🚪 LOGOUT</button>
     </div>
   </div>
 
   <!-- MAIN NAVIGATION TABS -->
   <div class="main-tabs">
-    <div class="main-tab active" onclick="switchMainTab(0)" id="mtab-0"><span style="font-size:13px;color:#e5a93c;">&#9889;</span> CHEATS
+    <div class="main-tab active" onclick="switchMainTab(0)" id="mtab-0">
+      <span style="font-size:13px;color:#e5a93c;">🎮</span> CHEATS
     </div>
-    <div class="main-tab" onclick="switchMainTab(1)" id="mtab-1"><span style="font-size:13px;color:#cbd5e1;">&#128640;</span> MAYA UPDATER
+    <div class="main-tab" onclick="switchMainTab(1)" id="mtab-1">
+      <span style="font-size:13px;color:#cbd5e1;">⚙️</span> MAYA UPDATER
     </div>
-    <div class="main-tab" onclick="switchMainTab(2)" id="mtab-2"><span style="font-size:13px;color:#cbd5e1;">&#128202;</span> USER LOGS
+    <div class="main-tab" onclick="switchMainTab(2)" id="mtab-2">
+      <span style="font-size:13px;color:#cbd5e1;">📊</span> USER LOGS
     </div>
-    <div class="main-tab" onclick="switchMainTab(3)" id="mtab-3"><span style="font-size:13px;color:#cbd5e1;">&#128273;</span> KEYAUTH &amp; RECHTE
+    <div class="main-tab" onclick="switchMainTab(3)" id="mtab-3">
+      <span style="font-size:13px;color:#cbd5e1;">🔑</span> KEYAUTH &amp; RECHTE
     </div>
-    <div class="main-tab" onclick="switchMainTab(4)" id="mtab-4"><span style="font-size:13px;color:#cbd5e1;">&#128737;</span> MITARBEITER &amp; RECHTE
+    <div class="main-tab" onclick="switchMainTab(4)" id="mtab-4">
+      <span style="font-size:13px;color:#cbd5e1;">👔</span> MITARBEITER &amp; RECHTE
     </div>
-    <div class="main-tab" onclick="switchMainTab(5)" id="mtab-5"><span style="font-size:13px;color:#cbd5e1;">&#128220;</span> ADMIN AUDIT LOGS
+    <div class="main-tab" onclick="switchMainTab(5)" id="mtab-5">
+      <span style="font-size:13px;color:#cbd5e1;">📜</span> ADMIN AUDIT LOGS
     </div>
-    <div class="main-tab" onclick="switchMainTab(6)" id="mtab-6"><span style="font-size:13px;color:#cbd5e1;">&#128172;</span> CHAT
+    <div class="main-tab" onclick="switchMainTab(6)" id="mtab-6">
+      <span style="font-size:13px;color:#cbd5e1;">💬</span> CHAT
     </div>
-    <div class="main-tab" onclick="switchMainTab(7)" id="mtab-7"><span style="font-size:13px;color:#e5a93c;">&#128193;</span> MEINE CONFIGS
+    <div class="main-tab" onclick="switchMainTab(7)" id="mtab-7">
+      <span style="font-size:13px;color:#e5a93c;">📁</span> MEINE CONFIGS
     </div>
-    <div class="main-tab" onclick="switchMainTab(8)" id="mtab-8"><span style="font-size:13px;color:#e879f9;">&#127916;</span> HIGHLIGHTS
+    <div class="main-tab" onclick="switchMainTab(8)" id="mtab-8">
+      <span style="font-size:13px;color:#e879f9;">🎬</span> HIGHLIGHTS
     </div>
   </div>
 
@@ -1568,103 +1546,49 @@
     </div>
   </div>
 
-  <!-- TAB 6: CHAT & SUPPORT -->
+  <!-- TAB 6: CHAT -->
   <div class="tab-content" id="tc-6">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:12px;">
-      <!-- SUB CHANNELS SWITCHER -->
-      <div style="display:flex;gap:8px;background:#0d1017;padding:4px;border-radius:10px;border:1px solid #1c2235;">
-        <button id="chat-subtab-comm" onclick="switchChatSubTab('community')" style="background:linear-gradient(135deg,#e5a93c,#c68924);color:#0b0c10;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
-          <span>&#128172;</span> COMMUNITY CHAT
-        </button>
-        <button id="chat-subtab-supp" onclick="switchChatSubTab('support')" style="background:transparent;color:#94a3b8;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
-          <span>&#127915;</span> SUPPORT TICKETS <span id="admin-open-tickets-badge" style="background:#f43f5e;color:#fff;font-size:9px;padding:2px 6px;border-radius:10px;font-weight:900;display:none;">0</span>
-        </button>
+      <div>
+        <div class="section-title" style="margin-bottom:0;font-size:13px;color:#f8fafc;display:flex;align-items:center;gap:8px;">
+          <span>💬</span> CHAT — LIVE COMMUNITY &amp; TEAM CHAT
+          <span style="background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:12px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:#10b981;border-radius:50%;"></span> LIVE</span>
+        </div>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;">
-        <button onclick="refreshActiveChatTab()" style="background:#141724;border:1px solid #1f2538;color:#f8fafc;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;display:flex;align-items:center;gap:6px;">&#128260; AKTUALISIEREN</button>
-        <button id="del-chat-btn" onclick="clearTeamChat()" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;">&#128465; CHAT LEEREN</button>
+        <button onclick="loadTeamChat(false, true)" style="background:#141724;border:1px solid #1f2538;color:#f8fafc;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;">🔄 AKTUALISIEREN</button>
+        <button id="del-chat-btn" onclick="clearTeamChat()" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;">🗑 CHAT LEEREN</button>
       </div>
     </div>
 
-    <!-- VIEW 1: COMMUNITY CHAT -->
-    <div id="view-community-chat" style="display:block;">
-      <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;height:560px;max-width:100%;box-shadow:0 12px 36px rgba(0,0,0,0.6);overflow:hidden;">
-        <div style="padding:12px 20px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div style="width:10px;height:10px;background:#10b981;border-radius:50%;box-shadow:0 0 8px #10b981;"></div>
-            <span style="font-size:12px;font-weight:800;color:#f8fafc;letter-spacing:0.5px;">COMMUNITY &amp; TEAM CHANNEL</span>
-            <span id="chat-count-badge" style="font-size:10px;background:#161c2c;color:#94a3b8;padding:2px 8px;border-radius:10px;border:1px solid #232b40;font-weight:700;">0 Nachrichten</span>
-          </div>
-          <div style="font-size:11px;color:#64748b;font-weight:600;">Echtzeit-Synchronisierung aktiv</div>
+    <!-- CHAT BOX CONTAINER -->
+    <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;height:560px;max-width:100%;box-shadow:0 12px 36px rgba(0,0,0,0.6);overflow:hidden;">
+      <!-- CHAT HEADER BAR -->
+      <div style="padding:12px 20px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:10px;height:10px;background:#10b981;border-radius:50%;box-shadow:0 0 8px #10b981;"></div>
+          <span style="font-size:12px;font-weight:800;color:#f8fafc;letter-spacing:0.5px;">COMMUNITY &amp; TEAM CHANNEL</span>
+          <span id="chat-count-badge" style="font-size:10px;background:#161c2c;color:#94a3b8;padding:2px 8px;border-radius:10px;border:1px solid #232b40;font-weight:700;">0 Nachrichten</span>
         </div>
-        <div id="chat-messages-wrap" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top, #111420 0%, #0a0c13 100%);">
-          <div style="text-align:center;color:#64748b;padding:30px;font-size:12px;">Lade Chat-Nachrichten...</div>
-        </div>
-        <div style="padding:14px 20px;background:#0d1017;border-top:1px solid #1c2235;display:flex;gap:12px;align-items:center;">
-          <input type="text" id="chat-input" placeholder="Schreibe eine Nachricht an alle Kunden &amp; Mitarbeiter..." onkeydown="if(event.key==='Enter')sendChatMessage()" style="flex:1;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:12px 18px;border-radius:8px;font-size:12px;font-weight:500;outline:none;transition:border .2s;" onfocus="this.style.borderColor='#e5a93c'" onblur="this.style.borderColor='#232b40'" />
-          <button onclick="sendChatMessage()" id="chat-send-btn" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:12px 24px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 15px rgba(229,169,60,0.25);display:flex;align-items:center;gap:6px;transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
-            <span>&#10148;</span> SENDEN
-          </button>
-        </div>
+        <div style="font-size:11px;color:#64748b;font-weight:600;">Echtzeit-Synchronisierung aktiv</div>
       </div>
-    </div>
 
-    <!-- VIEW 2: SUPPORT TICKETS (ADMIN & MITARBEITER) -->
-    <div id="view-support-tickets" style="display:none;">
-      <div style="display:grid;grid-template-columns:320px 1fr;gap:16px;height:560px;">
-        <!-- TICKET LIST SIDEBAR -->
-        <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;">
-          <div style="padding:12px 16px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
-            <b style="color:#f8fafc;font-size:12px;letter-spacing:0.5px;">&#127915; TICKET QUEUE</b>
-            <select id="admin-ticket-filter" onchange="renderAdminTicketsList()" style="background:#131722;border:1px solid #232b40;color:#e5a93c;font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;outline:none;">
-              <option value="all">Alle Tickets</option>
-              <option value="open" selected>Offene (Waiting)</option>
-              <option value="claimed">In Bearbeitung</option>
-              <option value="closed">Geschlossen</option>
-            </select>
-          </div>
-          <div id="admin-ticket-list" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;">
-            <div style="text-align:center;color:#64748b;padding:30px;font-size:11px;">Lade Tickets...</div>
-          </div>
-        </div>
+      <!-- MESSAGES SCROLL AREA -->
+      <div id="chat-messages-wrap" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top, #111420 0%, #0a0c13 100%);">
+        <div style="text-align:center;color:#64748b;padding:30px;font-size:12px;">Lade Chat-Nachrichten...</div>
+      </div>
 
-        <!-- TICKET CHAT / DETAIL WORKSPACE -->
-        <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.6);">
-          <div id="admin-active-ticket-header" style="padding:12px 20px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span id="admin-ticket-badge" style="font-size:10px;background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:6px;font-weight:900;">KEIN TICKET AUSGEW&Auml;HLT</span>
-              <b id="admin-ticket-title" style="color:#ffffff;font-size:13px;">W&auml;hle links ein Ticket aus</b>
-            </div>
-            <div id="admin-ticket-actions" style="display:flex;gap:8px;"></div>
-          </div>
-
-          <!-- TICKET MESSAGES -->
-          <div id="admin-ticket-messages-wrap" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top, #111420 0%, #0a0c13 100%);">
-            <div style="text-align:center;color:#64748b;padding:80px 20px;font-size:12px;">W&auml;hle links ein Support-Ticket aus, um den Kunden zu betreuen.</div>
-          </div>
-
-          <!-- QUICK REPLIES BAR -->
-          <div id="admin-quick-replies-bar" style="display:none;gap:6px;padding:8px 16px;background:#090b10;border-top:1px solid #161b29;overflow-x:auto;white-space:nowrap;align-items:center;">
-            <span style="font-size:10px;color:#64748b;font-weight:900;margin-right:2px;letter-spacing:0.5px;">&#9889; VORLAGEN:</span>
-            <button type="button" onclick="insertQuickReply('freigeschaltet')" style="font-size:11px;padding:4px 10px;background:#101524;border:1px solid rgba(16,185,129,0.4);color:#10b981;border-radius:14px;cursor:pointer;font-weight:700;transition:.2s;" onmouseover="this.style.background='rgba(16,185,129,0.15)'" onmouseout="this.style.background='#101524'">&#9989; Freigeschaltet</button>
-            <button type="button" onclick="insertQuickReply('hwid')" style="font-size:11px;padding:4px 10px;background:#101524;border:1px solid rgba(56,189,248,0.4);color:#38bdf8;border-radius:14px;cursor:pointer;font-weight:700;transition:.2s;" onmouseover="this.style.background='rgba(56,189,248,0.15)'" onmouseout="this.style.background='#101524'">&#128260; HWID Reset</button>
-            <button type="button" onclick="insertQuickReply('antivirus')" style="font-size:11px;padding:4px 10px;background:#101524;border:1px solid rgba(251,146,60,0.4);color:#fb923c;border-radius:14px;cursor:pointer;font-weight:700;transition:.2s;" onmouseover="this.style.background='rgba(251,146,60,0.15)'" onmouseout="this.style.background='#101524'">&#128737; Antivirus / Defender</button>
-            <button type="button" onclick="insertQuickReply('config')" style="font-size:11px;padding:4px 10px;background:#101524;border:1px solid rgba(192,132,252,0.4);color:#c084fc;border-radius:14px;cursor:pointer;font-weight:700;transition:.2s;" onmouseover="this.style.background='rgba(192,132,252,0.15)'" onmouseout="this.style.background='#101524'">&#128193; Config Ordner</button>
-            <button type="button" onclick="insertQuickReply('geloest')" style="font-size:11px;padding:4px 10px;background:#101524;border:1px solid rgba(229,169,60,0.4);color:#e5a93c;border-radius:14px;cursor:pointer;font-weight:700;transition:.2s;" onmouseover="this.style.background='rgba(229,169,60,0.15)'" onmouseout="this.style.background='#101524'">&#128274; Gel&ouml;st &amp; Support Info</button>
-          </div>
-
-          <!-- TICKET INPUT BAR -->
-          <div id="admin-ticket-input-bar" style="display:none;padding:12px 18px;background:#0d1017;border-top:1px solid #1c2235;gap:12px;align-items:center;">
-            <input type="text" id="admin-ticket-input" placeholder="Antworte dem Kunden direkt... (Enter zum Senden)" onkeydown="if(event.key==='Enter')sendTicketMessageAdmin()" style="flex:1;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:11px 16px;border-radius:8px;font-size:12px;font-weight:500;outline:none;transition:border .2s;" onfocus="this.style.borderColor='#e5a93c'" onblur="this.style.borderColor='#232b40'" />
-            <button onclick="sendTicketMessageAdmin()" id="admin-ticket-send-btn" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:11px 22px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 15px rgba(229,169,60,0.25);display:flex;align-items:center;gap:6px;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
-              <span>&#10148;</span> ANTWORTEN
-            </button>
-          </div>
-        </div>
+      <!-- INPUT BAR -->
+      <div style="padding:14px 20px;background:#0d1017;border-top:1px solid #1c2235;display:flex;gap:12px;align-items:center;">
+        <input type="text" id="chat-input" placeholder="Schreibe eine Nachricht in den Chat... (Enter zum Senden)" onkeydown="if(event.key==='Enter')sendChatMessage()" style="flex:1;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:12px 18px;border-radius:8px;font-size:12px;font-weight:500;outline:none;transition:border .2s;" onfocus="this.style.borderColor='#e5a93c'" onblur="this.style.borderColor='#232b40'" />
+        <button onclick="sendChatMessage()" id="chat-send-btn" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:12px 24px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 15px rgba(229,169,60,0.25);display:flex;align-items:center;gap:6px;transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+          <span>⚡</span> SENDEN
+        </button>
       </div>
     </div>
   </div>
+
   <!-- TAB 7: MEINE CONFIGS (CONFIG UPLOAD SYSTEM) -->
   <div class="tab-content" id="tc-7">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
@@ -1694,32 +1618,32 @@
           <img id="dash-avatar-img" src="https://api.dicebear.com/7.x/bottts/svg?seed=Admin" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
         </div>
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;text-transform:uppercase;">&#128100; EINGELOGGTER ACCOUNT</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Eingeloggter Account</div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
             <span id="cfg-dash-username" style="color:#ffffff;font-size:15px;font-weight:900;">Admin</span>
-            <span id="cfg-dash-role-badge"><span class="badge-rank badge-rank-admin">&#128081; INHABER</span></span>
+            <span id="cfg-dash-role-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:900;">👑 Inhaber</span>
           </div>
         </div>
       </div>
 
       <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">&#128273; AKTIVER LICENSE KEY</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">AKTIVER LICENSE KEY</div>
           <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
             <span id="cfg-dash-key" class="tag-key-box" style="font-size:11px;">MASTER-ADMIN</span>
-            <button onclick="copyCurrentLicenseKey()" class="quick-pill-btn" style="padding:3px 8px;font-size:10px;">&#128203; Kopieren</button>
+            <button onclick="copyCurrentLicenseKey()" class="quick-pill-btn" style="padding:3px 8px;font-size:10px;">📋 Kopieren</button>
           </div>
         </div>
 
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">&#127918; FREIGESCHALTETE CHEATS</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">FREIGESCHALTETE CHEATS</div>
           <div id="cfg-dash-cheats-wrap" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;">
             <span class="tag-product">ALLE CHEATS</span>
           </div>
         </div>
 
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">&#9203; LAUFZEIT &amp; STATUS</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">LAUFZEIT &amp; STATUS</div>
           <div id="cfg-dash-expiry" style="color:#10b981;font-weight:800;font-size:12px;margin-top:4px;">
             ♾️ Lifetime / Aktiv
           </div>
@@ -1831,24 +1755,23 @@
     </div>
   </div>
   <!-- TAB 8: HIGHLIGHTS & CLIPS -->
-  <!-- TAB 8: HIGHLIGHTS & CLIPS -->
   <div class="tab-content" id="tc-8">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
       <div>
         <div class="section-title" style="margin-bottom:4px;font-size:14px;color:#f8fafc;display:flex;align-items:center;gap:8px;font-weight:900;">
-          <span style="color:#e879f9;">&#127916;</span> COMMUNITY HIGHLIGHTS &amp; CLIPS VERWALTUNG
+          <span style="color:#e879f9;">ðŸŽ¬</span> COMMUNITY HIGHLIGHTS &amp; CLIPS VERWALTUNG
         </div>
         <p style="font-size:11.5px;color:#94a3b8;margin:0;line-height:1.4;">
-          Hier findest du alle von Kunden und Teammitgliedern hochgeladenen Gameplay- &amp; Cheat-Clips. Als Admin kannst du Clips ansehen, liken, moderieren oder l&ouml;schen.
+          Hier findest du alle von Kunden und Teammitgliedern hochgeladenen Gameplay- &amp; Cheat-Clips. Als Admin kannst du Clips ansehen, liken, moderieren oder lÃ¶schen.
         </p>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;">
         <button onclick="toggleHighlightUploadCard()" class="btn-nav-action" style="border-color:rgba(232,121,249,0.4);color:#e879f9;">
-          <span>&#10133;</span> CLIP HOCHLADEN
+          <span>âž•</span> CLIP HOCHLADEN
         </button>
         <button onclick="loadHighlights(false, true)" class="btn-nav-action">
-          <span>&#128260;</span> AKTUALISIEREN
+          <span>ðŸ”„</span> AKTUALISIEREN
         </button>
       </div>
     </div>
@@ -1857,7 +1780,7 @@
     <div id="highlight-upload-card" style="display:none;background:linear-gradient(135deg, #111524 0%, #090c14 100%);border:1px solid rgba(232,121,249,0.4);border-radius:14px;padding:22px;margin-bottom:24px;box-shadow:0 8px 30px rgba(0,0,0,0.6);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
         <h3 style="font-size:13px;color:#e879f9;font-weight:900;margin:0;display:flex;align-items:center;gap:8px;">
-          <span>&#127916;</span> NEUEN HIGHLIGHT CLIP POSTEN
+          <span>ðŸš€</span> NEUEN HIGHLIGHT CLIP POSTEN
         </h3>
         <button onclick="toggleHighlightUploadCard()" style="background:none;border:none;color:#64748b;font-size:20px;cursor:pointer;">&times;</button>
       </div>
@@ -1902,52 +1825,57 @@
               ondrop="handleHighlightFileDrop(event)"
               style="min-height:75px;padding:12px;">
               <input type="file" id="hl-file-input" accept="video/mp4,video/webm,video/quicktime" onchange="onHighlightFileSelected(this)">
-              <div id="hl-drop-label" style="font-weight:800;color:#f8fafc;font-size:11px;">&#127916; Video hier ablegen oder klicken</div>
-              <div id="hl-drop-sublabel" style="font-size:9.5px;color:#64748b;">Max 25MB (f&uuml;r gr&ouml;&szlig;ere Clips bitte Link nutzen)</div>
+              <div id="hl-drop-label" style="font-weight:800;color:#f8fafc;font-size:11px;">ðŸŽ¬ Video hier ablegen oder klicken</div>
+              <div id="hl-drop-sublabel" style="font-size:9.5px;color:#64748b;">Max 25MB (fÃ¼r grÃ¶ÃŸere Clips bitte Link nutzen)</div>
             </div>
           </div>
 
           <div style="background:#07090f;border:1px solid #1c2438;border-radius:8px;padding:10px 14px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="document.getElementById('hl-censor-name-cb').click()">
-            <div>
-              <div style="font-size:11.5px;font-weight:800;color:#f8fafc;">&#128373; Eigenen Namen im Video zensieren</div>
-              <div style="font-size:10px;color:#64748b;">Versteckt deinen Namen und markiert dich als Anonym</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:16px;">ðŸ”’</span>
+              <div>
+                <div style="font-size:11px;font-weight:900;color:#ffffff;">NAMEN IM CLIP ZENSIEREN</div>
+                <div style="font-size:9.5px;color:#94a3b8;">Postet als <b>[Zensiert / Anonym]</b></div>
+              </div>
             </div>
-            <input type="checkbox" id="hl-censor-name-cb" style="width:auto;margin:0;cursor:pointer;" onclick="event.stopPropagation()">
+            <input type="checkbox" id="hl-censor-name-cb" onclick="event.stopPropagation()" style="width:18px;height:18px;cursor:pointer;accent-color:#e5a93c;">
           </div>
         </div>
       </div>
 
-      <div style="margin-top:18px;">
-        <button id="hl-submit-btn" onclick="uploadHighlightClip()" class="upload-btn" style="background:linear-gradient(135deg, #e879f9 0%, #c026d3 100%);color:#0b0c10;box-shadow:0 4px 18px rgba(232,121,249,0.3);">
-          &#128640; HIGHLIGHT CLIP VER&Ouml;FFENTLICHEN
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <button onclick="uploadHighlightClip()" id="hl-submit-btn" class="upload-btn" style="flex:1;">
+          ðŸš€ HIGHLIGHT VERÃ–FFENTLICHEN
         </button>
-        <div class="prog-wrap" id="hl-prog-wrap" style="display:none;margin-top:10px;">
-          <div class="prog-bar"><div class="bar" id="hl-prog-fill" style="background:#e879f9;"></div></div>
-          <div class="prog-lbl" id="hl-prog-lbl"></div>
-        </div>
+        <button onclick="toggleHighlightUploadCard()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:12px 20px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">
+          Abbrechen
+        </button>
+      </div>
+      <div class="prog-wrap" id="hl-prog-wrap">
+        <div class="prog-bar"><div class="bar" id="hl-prog-fill"></div></div>
+        <div class="prog-lbl" id="hl-prog-lbl"></div>
       </div>
     </div>
 
     <!-- SEARCH & FILTER BAR -->
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;background:#090b12;border:1px solid #1a2032;padding:14px 18px;border-radius:12px;">
       <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:240px;">
-        <input type="text" id="hl-search-input" placeholder="&#128269; Highlight Clips nach Titel, Autor oder Tags suchen..." oninput="filterHighlights()" style="background:#0e121e;border:1px solid #1d253a;color:#f8fafc;padding:9px 14px;border-radius:8px;font-size:12px;outline:none;width:100%;" />
+        <input type="text" id="hl-search-input" placeholder="ðŸ” Highlight Clips nach Titel, Autor oder Tags suchen..." oninput="filterHighlights()" style="background:#0e121e;border:1px solid #1d253a;color:#f8fafc;padding:9px 14px;border-radius:8px;font-size:12px;outline:none;width:100%;" />
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
         <select id="hl-filter-game" onchange="filterHighlights()" style="background:#0e121e;border:1px solid #1d253a;color:#e5a93c;padding:8px 12px;border-radius:8px;font-size:11.5px;font-weight:800;outline:none;">
-          <option value="all">&#127918; Alle Spiele</option>
+          <option value="all">ðŸŽ® Alle Spiele</option>
           <option value="valorant">VALORANT</option>
           <option value="apex">AI HYSCHOOL</option>
           <option value="tft_helper">TFT HELPER</option>
           <option value="naraka">NARAKA</option>
           <option value="coc">CLASH OF CLANS</option>
-          <option value="other">SONSTIGE</option>
         </select>
 
         <select id="hl-sort-select" onchange="filterHighlights()" style="background:#0e121e;border:1px solid #1d253a;color:#cbd5e1;padding:8px 12px;border-radius:8px;font-size:11.5px;font-weight:800;outline:none;">
-          <option value="newest">&#128293; Neueste zuerst</option>
-          <option value="likes">&#10084;&#65039; Meiste Likes</option>
+          <option value="newest">ðŸ”¥ Neueste zuerst</option>
+          <option value="likes">â¤ï¸ Meiste Likes</option>
         </select>
       </div>
     </div>
@@ -1956,7 +1884,6 @@
     <div class="highlights-grid" id="highlights-grid-container">
       <div style="grid-column: 1/-1;text-align:center;color:#64748b;padding:40px;font-size:12px;">Lade Highlight Clips...</div>
     </div>
-  </div>
   </div>
 </div>
 
@@ -2065,36 +1992,6 @@ function showToast(msg, type="ok") {
   el.textContent = msg;
   el.className = type;
   setTimeout(() => { el.className = ""; }, 4000);
-}
-
-function escapeHtml(str) {
-  if(!str) return "";
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-function getRankBadge(username, userRank) {
-  const prof = getUserProfile(username) || {};
-  const r = (userRank || prof.rank || "kunde").toLowerCase();
-  const u = (username || "").toLowerCase();
-  
-  if (r === "admin" || r === "inhaber" || u === "kovak" || u === "admin") {
-    return `<span class="badge-rank badge-rank-admin">&#128081; INHABER</span>`;
-  } else if (r === "staff" || r === "team" || r === "mod") {
-    return `<span class="badge-rank badge-rank-staff">&#128737; STAFF</span>`;
-  } else if (r === "vip") {
-    return `<span class="badge-rank badge-rank-vip">&#128142; VIP</span>`;
-  } else if (r === "elite") {
-    return `<span class="badge-rank badge-rank-elite">&#128293; ELITE</span>`;
-  } else if (r === "premium") {
-    return `<span class="badge-rank badge-rank-premium">&#11088; PREMIUM</span>`;
-  } else {
-    return `<span class="badge-rank badge-rank-kunde">&#127918; KUNDE</span>`;
-  }
 }
 
 async function uploadFileToGitHub(path, contentB64, commitMsg) {
@@ -2410,11 +2307,6 @@ function handleLoginSuccess(user, pass) {
     }
   } catch(e) { console.error("loadCheats err:", e); }
 
-  try { loadProfiles(); } catch(e) { console.error("loadProfiles err:", e); }
-  try { loadUserConfigs(); } catch(e) { console.error("loadUserConfigs err:", e); }
-  try { loadHighlights(); } catch(e) { console.error("loadHighlights err:", e); }
-  try { buildPresetAvatarGrid(); } catch(e) { console.error("buildPresetAvatarGrid err:", e); }
-
   let initialTab = 0;
   if(CURRENT_USER.is_customer) {
     initialTab = 7;
@@ -2437,11 +2329,6 @@ function applyUserPermissions() {
   const dashUser = document.getElementById("cfg-dash-username");
   const dashRole = document.getElementById("cfg-dash-role-badge");
   const userBadge = document.getElementById("user-badge");
-  const dashImg = document.getElementById("dash-avatar-img");
-
-  if(dashImg && typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.name) {
-    dashImg.src = getAvatarUrl(CURRENT_USER.name);
-  }
 
   if(dashUser) dashUser.textContent = CURRENT_USER.name;
   if(dashRole) dashRole.innerHTML = getRankBadge(CURRENT_USER.name, CURRENT_USER.role);
@@ -2451,20 +2338,20 @@ function applyUserPermissions() {
     if(CURRENT_USER.license) {
       const lic = CURRENT_USER.license;
       if(lic.duration === "lifetime") {
-        dashExpiry.innerHTML = `<span style="color:#10b981;">&#8734; Lifetime (Unbegrenzt)</span>`;
+        dashExpiry.innerHTML = `<span style="color:#10b981;">♾️ Lifetime (Unbegrenzt)</span>`;
       } else if(lic.expires_at) {
-        dashExpiry.innerHTML = `<span style="color:#e5a93c;">&#9203; Bis ${lic.expires_at}</span>`;
+        dashExpiry.innerHTML = `<span style="color:#e5a93c;">⏳ Bis ${lic.expires_at}</span>`;
       } else {
-        dashExpiry.innerHTML = `<span style="color:#10b981;">&#9989; ${lic.duration_label || 'Aktiv'}</span>`;
+        dashExpiry.innerHTML = `<span style="color:#10b981;">🟢 ${lic.duration_label || 'Aktiv'}</span>`;
       }
     } else {
-      dashExpiry.innerHTML = `<span style="color:#10b981;">&#8734; Lifetime / Unbegrenzt</span>`;
+      dashExpiry.innerHTML = `<span style="color:#10b981;">♾️ Lifetime / Unbegrenzt</span>`;
     }
   }
 
   if(dashCheats) {
     if(CURRENT_USER.is_admin) {
-      dashCheats.innerHTML = `<span class="tag-product">&#128081; ALLE CHEATS</span>`;
+      dashCheats.innerHTML = `<span class="tag-product">👑 ALLE CHEATS FREIGESCHALTET</span>`;
     } else if(CURRENT_USER.key) {
       const defPerms = getDefaultPermissionsForKey(CURRENT_USER.key, CURRENT_USER.license);
       const curPerms = USER_PERMISSIONS[CURRENT_USER.key] || defPerms;
@@ -2729,8 +2616,6 @@ function switchMainTab(idx) {
   if(idx === 4) loadStaffList();
   if(idx === 5) loadAuditLogs();
   if(idx === 6) {
-    if(_activeChatSubTab === 'support') loadSupportTickets();
-    else loadTeamChat();
     loadTeamChat();
     _chatPollInterval = setInterval(() => loadTeamChat(true), 3500);
   }
@@ -5343,7 +5228,7 @@ function renderChatMessages() {
   if(ALL_CHAT_MESSAGES.length === 0) {
     wrap.innerHTML = `
       <div style="text-align:center;color:#64748b;padding:80px 20px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <div style="width:52px;height:52px;border-radius:50%;background:#131722;border:1px solid #1c2235;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4);">&#128172;</div>
+        <div style="width:52px;height:52px;border-radius:50%;background:#131722;border:1px solid #1c2235;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4);">ðŸ’¬</div>
         <b style="color:#cbd5e1;font-size:14px;letter-spacing:0.5px;">Noch keine Nachrichten im Team-Chat</b>
         <span style="font-size:11px;color:#64748b;margin-top:4px;">Schreibe unten die erste Nachricht an dein Team!</span>
       </div>
@@ -5359,7 +5244,14 @@ function renderChatMessages() {
     const isCustomer = msg.role === 'Kunde' || msg.is_customer;
     const avatarUrl = getAvatarUrl(msg.user);
 
-    const userBadge = getRankBadge(msg.user, msg.role || (isCustomer ? 'kunde' : (isAdmin ? 'admin' : 'staff')));
+    let userBadge = '';
+    if (isAdmin) {
+      userBadge = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:900;letter-spacing:0.5px;">ðŸ‘‘ INHABER</span>`;
+    } else if (isCustomer) {
+      userBadge = `<span style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.4);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:0.5px;">ðŸŽ® Kunde</span>`;
+    } else {
+      userBadge = `<span style="background:#141724;color:#cbd5e1;border:1px solid #232a3e;padding:2px 8px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:0.5px;">ðŸ‘” ${msg.role || 'Mitarbeiter'}</span>`;
+    }
 
     const avatar = `
       <div onclick="openUserProfileModal('${escapeHtml(msg.user)}')" class="clickable-user" style="width:36px;height:36px;border-radius:10px;overflow:hidden;border:1.5px solid ${isAdmin ? '#e5a93c' : '#1e283e'};flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.4);">
@@ -5531,22 +5423,12 @@ async function loadProfiles() {
       }
     }
   } catch(_) {}
-
-  const dashImg = document.getElementById("dash-avatar-img");
-  if(dashImg && typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.name) {
-    dashImg.src = getAvatarUrl(CURRENT_USER.name);
-  }
 }
 
 function getUserProfile(usernameOrKey) {
   if(!usernameOrKey) return null;
   const direct = USER_PROFILES[usernameOrKey];
   if(direct) return direct;
-
-  const upperKey = usernameOrKey.toUpperCase();
-  if(USER_PROFILES[upperKey]) return USER_PROFILES[upperKey];
-  const lowerKey = usernameOrKey.toLowerCase();
-  if(USER_PROFILES[lowerKey]) return USER_PROFILES[lowerKey];
 
   const values = Object.values(USER_PROFILES);
   const found = values.find(p => (p.username && p.username.toLowerCase() === usernameOrKey.toLowerCase()) || (p.key && p.key.toUpperCase() === usernameOrKey.toUpperCase()));
@@ -5683,7 +5565,7 @@ async function saveUserProfile() {
   } finally {
     if(saveBtn) {
       saveBtn.disabled = false;
-      saveBtn.textContent = "&#128190; EINSTELLUNGEN SPEICHERN";
+      saveBtn.textContent = "ðŸ’¾ EINSTELLUNGEN SPEICHERN";
     }
   }
 }
@@ -5715,12 +5597,12 @@ function openUserProfileModal(usernameOrKey) {
   
   if(badgeEl) {
     if(isOwner) {
-      badgeEl.innerHTML = "&#128081; INHABER";
+      badgeEl.innerHTML = "ðŸ‘‘ INHABER";
       badgeEl.style.color = "#e5a93c";
       badgeEl.style.background = "rgba(229,169,60,0.15)";
       badgeEl.style.borderColor = "rgba(229,169,60,0.4)";
     } else {
-      badgeEl.innerHTML = "&#127918; Kunde / Team";
+      badgeEl.innerHTML = "ðŸŽ® Kunde / Team";
       badgeEl.style.color = "#10b981";
       badgeEl.style.background = "rgba(16,185,129,0.15)";
       badgeEl.style.borderColor = "rgba(16,185,129,0.4)";
@@ -5752,7 +5634,7 @@ function renderGuestbookEntries(entries = []) {
   if(entries.length === 0) {
     list.innerHTML = `
       <div style="text-align:center;color:#64748b;padding:30px;font-size:11.5px;">
-        Noch keine G&auml;stebucheintrÃ¤ge vorhanden. Hinterlasse als Erster einen Kommentar!
+        Noch keine GÃ¤stebucheintrÃ¤ge vorhanden. Hinterlasse als Erster einen Kommentar!
       </div>
     `;
     return;
@@ -5774,7 +5656,7 @@ function renderGuestbookEntries(entries = []) {
               <b class="clickable-user" onclick="openUserProfileModal('${escapeHtml(entry.author)}')" style="color:#ffffff;font-size:12px;">${escapeHtml(entry.author)}</b>
               <span style="font-size:10px;color:#64748b;">${entry.time || ''}</span>
             </div>
-            ${(isMe || isOwner) ? `<button onclick="deleteGuestbookEntry('${entry.id}')" style="background:none;border:none;color:#f43f5e;font-size:10px;cursor:pointer;font-weight:700;">&#128465; L&ouml;schen</button>` : ''}
+            ${(isMe || isOwner) ? `<button onclick="deleteGuestbookEntry('${entry.id}')" style="background:none;border:none;color:#f43f5e;font-size:10px;cursor:pointer;font-weight:700;">ðŸ—‘ï¸ LÃ¶schen</button>` : ''}
           </div>
           <div style="color:#cbd5e1;font-size:12px;line-height:1.4;word-break:break-word;">
             ${escapeHtml(entry.text)}
@@ -5817,7 +5699,7 @@ async function submitGuestbookEntry() {
   input.value = "";
   renderGuestbookEntries(targetProf.guestbook);
   try { localStorage.setItem("hyschool_profiles_cache", JSON.stringify(USER_PROFILES)); } catch(_) {}
-  showToast("G&auml;stebuch-Eintrag hinzugef&uuml;gt!", "ok");
+  showToast("GÃ¤stebuch-Eintrag hinzugefÃ¼gt!", "ok");
 
   try {
     const fullJson = JSON.stringify(USER_PROFILES, null, 2);
@@ -5840,7 +5722,7 @@ async function deleteGuestbookEntry(entryId) {
 
   renderGuestbookEntries(targetProf.guestbook);
   try { localStorage.setItem("hyschool_profiles_cache", JSON.stringify(USER_PROFILES)); } catch(_) {}
-  showToast("Eintrag gel&ouml;scht!", "ok");
+  showToast("Eintrag gelÃ¶scht!", "ok");
 
   try {
     const fullJson = JSON.stringify(USER_PROFILES, null, 2);
@@ -5849,16 +5731,10 @@ async function deleteGuestbookEntry(entryId) {
   } catch(_) {}
 }
 // ================================================================
-// CLOUD CONFIGS SYSTEM (WITH .CSS SUPPORT & .EXE BLOCKING)
+// CLOUD CONFIGS SYSTEM
 // ================================================================
 let ALL_CONFIGS = [];
-let _uploadedConfigFile = null;
-
-function isBlockedFile(fileName) {
-  const ext = (fileName || "").split('.').pop().toLowerCase();
-  const blocked = ["exe", "dll", "bat", "cmd", "vbs", "ps1", "scr", "com", "pif", "msi", "jar"];
-  return blocked.includes(ext);
-}
+let _selectedConfigFile = null;
 
 function copyCurrentLicenseKey() {
   const key = CURRENT_USER.key || (CURRENT_USER.license && CURRENT_USER.license.key) || "MASTER-ADMIN";
@@ -5868,21 +5744,15 @@ function copyCurrentLicenseKey() {
 
 function onConfigFileSelected(input) {
   if (input.files && input.files[0]) {
-    const file = input.files[0];
-    if (isBlockedFile(file.name)) {
-      showToast("⚠️ Sicherheitssperre: Ausführbare Dateien (.exe, .dll, .bat etc.) sind streng verboten!", "err");
-      input.value = "";
-      return;
-    }
-    _uploadedConfigFile = file;
+    _selectedConfigFile = input.files[0];
     const lbl = document.getElementById("cfg-drop-label");
     const sublbl = document.getElementById("cfg-drop-sublabel");
     const nameInp = document.getElementById("cfg-upload-name");
     
-    if (lbl) lbl.textContent = file.name;
-    if (sublbl) sublbl.textContent = `${(file.size / 1024).toFixed(1)} KB ausgewählt`;
+    if (lbl) lbl.textContent = `Ausgewählt: ${_selectedConfigFile.name}`;
+    if (sublbl) sublbl.textContent = `Größe: ${formatBytes(_selectedConfigFile.size)}`;
     if (nameInp && !nameInp.value) {
-      nameInp.value = file.name.replace(/\.[^/.]+$/, "");
+      nameInp.value = _selectedConfigFile.name.replace(/\.[^/.]+$/, "");
     }
   }
 }
@@ -5891,156 +5761,34 @@ function handleConfigDrop(e) {
   e.preventDefault();
   const dz = document.getElementById("cfg-drop-zone");
   if(dz) dz.classList.remove("over");
-  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-    const file = e.dataTransfer.files[0];
-    if (isBlockedFile(file.name)) {
-      showToast("⚠️ Sicherheitssperre: Ausführbare Dateien (.exe, .dll, .bat etc.) sind streng verboten!", "err");
-      return;
-    }
-    _uploadedConfigFile = file;
+
+  if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+    _selectedConfigFile = e.dataTransfer.files[0];
     const lbl = document.getElementById("cfg-drop-label");
     const sublbl = document.getElementById("cfg-drop-sublabel");
     const nameInp = document.getElementById("cfg-upload-name");
     
-    if (lbl) lbl.textContent = file.name;
-    if (sublbl) sublbl.textContent = `${(file.size / 1024).toFixed(1)} KB abgelegt`;
+    if (lbl) lbl.textContent = `Ausgewählt: ${_selectedConfigFile.name}`;
+    if (sublbl) sublbl.textContent = `Größe: ${formatBytes(_selectedConfigFile.size)}`;
     if (nameInp && !nameInp.value) {
-      nameInp.value = file.name.replace(/\.[^/.]+$/, "");
+      nameInp.value = _selectedConfigFile.name.replace(/\.[^/.]+$/, "");
     }
   }
 }
 
-async function uploadUserConfig() {
-  const nameInp = document.getElementById("cfg-upload-name");
-  const gameInp = document.getElementById("cfg-upload-game");
-  const descInp = document.getElementById("cfg-upload-desc");
-  const file = _uploadedConfigFile;
-
-  const name = (nameInp ? nameInp.value : "").trim();
-  const game = gameInp ? gameInp.value : "valorant";
-  const desc = (descInp ? descInp.value : "").trim();
-
-  if(!name) { alert("Bitte gib einen Namen für die Config ein!"); return; }
-  if(!file) { alert("Bitte wähle eine Config-Datei aus!"); return; }
-
-  if(isBlockedFile(file.name)) {
-    showToast("⚠️ Sicherheitssperre: Ausführbare Dateien (.exe, .dll, .bat etc.) sind streng verboten!", "err");
-    return;
-  }
-
-  const btn = document.getElementById("cfg-upload-btn");
-  const progWrap = document.getElementById("cfg-prog-wrap");
-  const progFill = document.getElementById("cfg-prog-fill");
-  const progLbl = document.getElementById("cfg-prog-lbl");
-
-  if(btn) btn.disabled = true;
-  if(progWrap) progWrap.style.display = "block";
-  if(progFill) progFill.style.width = "30%";
-  if(progLbl) progLbl.textContent = "Lese Datei...";
-
-  const reader = new FileReader();
-  reader.onload = async function(e) {
-    try {
-      const rawContent = e.target.result;
-      let b64 = "";
-      if(typeof rawContent === "string") {
-        b64 = utf8_to_b64(rawContent);
-      } else {
-        const bytes = new Uint8Array(rawContent);
-        let binary = "";
-        for (let i = 0; i < bytes.byteLength; i++) {
-          binary += String.fromCharCode(bytes[i]);
-        }
-        b64 = window.btoa(binary);
-      }
-
-      if(progFill) progFill.style.width = "70%";
-      if(progLbl) progLbl.textContent = "Lade in HySchool Cloud hoch...";
-
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      const dateStr = `${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-
-      const newConfig = {
-        id: "cfg_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5),
-        name: name,
-        game: game,
-        desc: desc || "Keine Notizen",
-        filename: file.name,
-        size: file.size,
-        user: CURRENT_USER.name || "Admin",
-        rank: CURRENT_USER.rank || CURRENT_USER.role || "admin",
-        key: CURRENT_USER.key || "MASTER-ADMIN",
-        date: dateStr,
-        timestamp: Date.now(),
-        contentB64: b64
-      };
-
-      // Merge latest remote list to prevent conflicts
-      const token = getToken();
-      try {
-        const infoRes = await fetch(`${API_BASE}/configs.json?nc=${Date.now()}`, {
-          cache: "no-store",
-          headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
-        });
-        if (infoRes.ok) {
-          const info = await infoRes.json();
-          if (info && info.content) {
-            const remoteList = JSON.parse(b64_to_utf8(info.content));
-            if (Array.isArray(remoteList)) {
-              const map = new Map();
-              remoteList.forEach(c => { if(c && c.id) map.set(c.id, c); });
-              ALL_CONFIGS.forEach(c => { if(c && c.id) map.set(c.id, c); });
-              ALL_CONFIGS = Array.from(map.values());
-            }
-          }
-        }
-      } catch(_) {}
-
-      ALL_CONFIGS.unshift(newConfig);
-      try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch(_) {}
-      filterUserConfigs();
-
-      if(progFill) progFill.style.width = "85%";
-      if(progLbl) progLbl.textContent = "Speichere in GitHub Cloud...";
-
-      const fullJson = JSON.stringify(ALL_CONFIGS, null, 2);
-      const finalB64 = utf8_to_b64(fullJson);
-      await uploadFileToGitHub("configs.json", finalB64, `Cloud Config: [${newConfig.user}] ${newConfig.name} (${newConfig.game})`);
-
-      if(progFill) progFill.style.width = "100%";
-      if(progLbl) progLbl.textContent = "Erfolgreich hochgeladen!";
-      showToast(`Config "${name}" erfolgreich gespeichert!`, "ok");
-      logAdminAction("CONFIG_UPLOAD", newConfig.filename, `Config "${newConfig.name}" für ${newConfig.game} hochgeladen von ${newConfig.user}`);
-
-      if(nameInp) nameInp.value = "";
-      if(descInp) descInp.value = "";
-      const fileInput = document.getElementById("cfg-file-input");
-      if(fileInput) fileInput.value = "";
-      const lbl = document.getElementById("cfg-drop-label");
-      const sublbl = document.getElementById("cfg-drop-sublabel");
-      if(lbl) lbl.textContent = "Datei auswählen oder ablegen";
-      if(sublbl) sublbl.textContent = "Erlaubt: .css, .cfg, .ini, .json, .txt, .zip, .lua";
-      _uploadedConfigFile = null;
-    } catch(err) {
-      console.error(err);
-      showToast("Fehler beim Cloud-Upload: " + err.message, "err");
-    } finally {
-      setTimeout(() => {
-        if(progWrap) progWrap.style.display = "none";
-        if(btn) btn.disabled = false;
-      }, 1500);
-    }
-  };
-
-  const isText = file.name.endsWith(".txt") || file.name.endsWith(".cfg") || file.name.endsWith(".ini") || file.name.endsWith(".json") || file.name.endsWith(".config") || file.name.endsWith(".lua") || file.name.endsWith(".css");
-  if(isText) reader.readAsText(file);
-  else reader.readAsArrayBuffer(file);
+function formatBytes(bytes, decimals = 2) {
+  if (!+bytes) return '0 Bytes';
+  const k = 1024;
+  const dm = decimals < 0 ? 0 : decimals;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
 }
 
-async function loadUserConfigs(silent = false, notify = false) {
+async function loadUserConfigs(silent = false, manualToast = false) {
   const tbody = document.getElementById("configs-table-body");
 
+  // 1. Initial render from local cache
   if (ALL_CONFIGS.length === 0) {
     try {
       const cached = localStorage.getItem("hyschool_configs_cache");
@@ -6055,102 +5803,131 @@ async function loadUserConfigs(silent = false, notify = false) {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#e5a93c;padding:28px;">Lade Cloud-Configs...</td></tr>`;
   }
 
+  const token = getToken();
+  let remoteConfigs = null;
+  let loaded = false;
+
   try {
-    const data = await fetchGitHubRaw("configs.json");
-    if (Array.isArray(data)) {
-      ALL_CONFIGS = data;
-      try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch (_) {}
+    const res = await fetch(`${API_BASE}/configs.json?nc=${Date.now()}`, {
+      cache: "no-store",
+      headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
+    });
+    if (res.ok) {
+      const info = await res.json();
+      if (info && info.content) {
+        remoteConfigs = JSON.parse(b64_to_utf8(info.content));
+        loaded = true;
+      }
+    } else if (res.status === 404) {
+      remoteConfigs = [];
+      loaded = true;
     }
+  } catch (_) {}
+
+  if (!loaded) {
+    try {
+      const rawRes = await fetch(`${RAW_BASE}/configs.json?nc=${Date.now()}`, { cache: "no-store" });
+      if (rawRes.ok) {
+        remoteConfigs = await rawRes.json();
+        loaded = true;
+      }
+    } catch (_) {}
+  }
+
+  if (loaded && Array.isArray(remoteConfigs)) {
+    ALL_CONFIGS = remoteConfigs;
+    try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch (_) {}
     filterUserConfigs();
-    if (notify) showToast("Cloud-Configs aktualisiert!", "ok");
-  } catch (e) {
-    if (!silent) console.error("Load Configs Err:", e);
-    filterUserConfigs();
+    if (manualToast) showToast("Cloud-Configs aktualisiert!", "ok");
+  } else if (!silent && ALL_CONFIGS.length === 0) {
+    if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:28px;">Noch keine Cloud-Configs hochgeladen.</td></tr>`;
   }
 }
 
 function filterUserConfigs() {
-  const q = (document.getElementById("cfg-search-input") ? document.getElementById("cfg-search-input").value : "").toLowerCase().trim();
-  const gameFilter = document.getElementById("cfg-filter-game") ? document.getElementById("cfg-filter-game").value : "all";
   const tbody = document.getElementById("configs-table-body");
-  const badge = document.getElementById("cfg-total-badge");
   if (!tbody) return;
 
-  let filtered = ALL_CONFIGS.filter(c => {
-    if(gameFilter !== "all" && c.game !== gameFilter && c.game !== "all") return false;
-    if(q) {
-      const matchName = (c.name || "").toLowerCase().includes(q);
-      const matchDesc = (c.desc || "").toLowerCase().includes(q);
-      const matchUser = (c.user || "").toLowerCase().includes(q);
-      const matchFile = (c.filename || "").toLowerCase().includes(q);
-      return matchName || matchDesc || matchUser || matchFile;
+  const search = (document.getElementById("cfg-search-input") ? document.getElementById("cfg-search-input").value : "").toLowerCase().trim();
+  const gameFilter = document.getElementById("cfg-filter-game") ? document.getElementById("cfg-filter-game").value : "all";
+  const totalBadge = document.getElementById("cfg-total-badge");
+
+  let visibleConfigs = ALL_CONFIGS.filter(cfg => {
+    if (CURRENT_USER.is_admin || CURRENT_USER.is_staff) return true;
+    const isOwn = (cfg.user === CURRENT_USER.name) || (CURRENT_USER.key && cfg.key === CURRENT_USER.key);
+    return isOwn;
+  });
+
+  if (totalBadge) {
+    totalBadge.textContent = `${visibleConfigs.length} Config${visibleConfigs.length === 1 ? '' : 's'}`;
+  }
+
+  let filtered = visibleConfigs.filter(c => {
+    if (gameFilter !== "all" && c.game !== gameFilter && c.game !== "all") return false;
+    if (search) {
+      const nameMatch = (c.name || "").toLowerCase().includes(search);
+      const fnMatch = (c.filename || "").toLowerCase().includes(search);
+      const descMatch = (c.desc || "").toLowerCase().includes(search);
+      const userMatch = (c.user || "").toLowerCase().includes(search);
+      return nameMatch || fnMatch || descMatch || userMatch;
     }
     return true;
   });
 
   filtered.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-  if(badge) badge.textContent = `${filtered.length} Config${filtered.length === 1 ? '' : 's'}`;
-
-  if(filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:32px;">Keine Configs gefunden.</td></tr>`;
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:36px;font-size:12px;">Keine Configs gefunden</td></tr>`;
     return;
   }
 
   const gameTags = {
-    valorant: `<span class="tag-product" style="color:#f43f5e;border-color:rgba(244,63,94,0.3);background:rgba(244,63,94,0.12);">VALORANT</span>`,
-    apex: `<span class="tag-product" style="color:#38bdf8;border-color:rgba(56,189,248,0.3);background:rgba(56,189,248,0.12);">AI HYSCHOOL</span>`,
-    tft_helper: `<span class="tag-product" style="color:#a855f7;border-color:rgba(168,85,247,0.3);background:rgba(168,85,247,0.12);">TFT HELPER</span>`,
-    naraka: `<span class="tag-product" style="color:#f59e0b;border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.12);">NARAKA</span>`,
-    coc: `<span class="tag-product" style="color:#10b981;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.12);">CLASH OF CLANS</span>`,
+    valorant: `<span class="tag-product" style="color:#f43f5e;border-color:rgba(244,63,94,0.4);background:rgba(244,63,94,0.12);">VALORANT</span>`,
+    apex: `<span class="tag-product" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">AI HYSCHOOL</span>`,
+    tft_helper: `<span class="tag-product" style="color:#a855f7;border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.12);">TFT HELPER</span>`,
+    naraka: `<span class="tag-product" style="color:#f59e0b;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.12);">NARAKA</span>`,
+    coc: `<span class="tag-product" style="color:#10b981;border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.12);">CLASH OF CLANS</span>`,
     all: `<span class="tag-product">ALLGEMEIN</span>`
   };
 
   tbody.innerHTML = filtered.map(c => {
-    const ext = (c.filename || "").split('.').pop().toLowerCase();
-    let extBadge = `<span class="badge-ext badge-ext-cfg">${ext.toUpperCase()}</span>`;
-    if(ext === "ini") extBadge = `<span class="badge-ext badge-ext-ini">INI</span>`;
-    if(ext === "json") extBadge = `<span class="badge-ext badge-ext-json">JSON</span>`;
-    if(ext === "zip") extBadge = `<span class="badge-ext badge-ext-zip">ZIP</span>`;
-    if(ext === "txt") extBadge = `<span class="badge-ext badge-ext-txt">TXT</span>`;
-    if(ext === "lua") extBadge = `<span class="badge-ext badge-ext-lua">LUA</span>`;
-    if(ext === "css") extBadge = `<span class="badge-ext badge-ext-css">CSS</span>`;
-
-    const isOwn = (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.name.toLowerCase() === "admin" || CURRENT_USER.is_admin;
+    const isOwner = (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.is_admin;
+    const tagHtml = gameTags[c.game] || `<span class="tag-product">${(c.game||'ALLE').toUpperCase()}</span>`;
+    const sizeStr = c.size ? formatBytes(c.size) : '';
     const authorAvatar = getAvatarUrl(c.user);
 
     return `
       <tr>
-        <td style="min-width:180px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            ${extBadge}
-            <div>
-              <b style="color:#f8fafc;font-size:12px;">${escapeHtml(c.name || c.filename)}</b>
-              <div style="font-size:10px;color:#64748b;font-family:'JetBrains Mono',monospace;">${escapeHtml(c.filename || '')} ${c.size ? `(${(c.size/1024).toFixed(1)} KB)` : ''}</div>
-            </div>
+        <td>
+          <div style="font-weight:900;color:#f8fafc;font-size:12.5px;display:flex;align-items:center;gap:6px;">
+            <span style="color:#e5a93c;">ðŸ“„</span> ${escapeHtml(c.name || c.filename)}
+          </div>
+          <div style="font-size:10px;color:#64748b;font-family:'JetBrains Mono',monospace;margin-top:2px;">
+            ${escapeHtml(c.filename || '')} ${sizeStr ? `<span style="color:#94a3b8;">(${sizeStr})</span>` : ''}
           </div>
         </td>
-        <td style="white-space:nowrap;min-width:110px;">${gameTags[c.game] || `<span class="tag-product">${(c.game || 'VALORANT').toUpperCase()}</span>`}</td>
-        <td style="color:#cbd5e1;font-size:11px;min-width:130px;">${escapeHtml(c.desc || 'Keine Beschreibung')}</td>
-        <td style="white-space:nowrap;min-width:150px;">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <img src="${authorAvatar}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
-            <span class="clickable-user" onclick="openUserProfileModal('${escapeHtml(c.user || 'Kunde')}')" style="font-weight:700;color:#cbd5e1;">${escapeHtml(c.user || 'Kunde')}</span>
-            ${getRankBadge(c.user, c.rank)}
+        <td>${tagHtml}</td>
+        <td style="color:#cbd5e1;font-size:11.5px;line-height:1.4;">
+          ${escapeHtml(c.desc || 'Keine Notizen')}
+        </td>
+        <td>
+          <div class="clickable-user" onclick="openUserProfileModal('${escapeHtml(c.user || 'User')}')" style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:${isOwner ? '#10b981' : '#e5a93c'};font-size:11px;">
+            <img src="${authorAvatar}" style="width:18px;height:18px;border-radius:4px;object-fit:cover;" alt="Avatar">
+            ${escapeHtml(c.user || 'User')}
           </div>
           <div style="font-size:10px;color:#64748b;margin-top:2px;">${c.date || ''}</div>
         </td>
-        <td style="text-align:right;white-space:nowrap;min-width:210px;">
-          <div style="display:inline-flex;gap:6px;justify-content:flex-end;align-items:center;">
-            <button onclick="downloadConfig('${c.id}')" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:6px 12px;border-radius:5px;font-size:10.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;">
-              ⬇️ Download
+        <td style="text-align:right;">
+          <div class="action-btn-group">
+            <button onclick="downloadConfig('${c.id}')" class="action-btn action-btn-resume" title="Config herunterladen">
+              â¬‡ï¸ Download
             </button>
-            <button onclick="previewConfig('${c.id}')" style="background:#141826;border:1px solid #232c42;color:#cbd5e1;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">
-              👁️ Vorschau
+            <button onclick="previewConfig('${c.id}')" class="action-btn action-btn-edit" title="Inhalt ansehen">
+              ðŸ‘ï¸ Vorschau
             </button>
-            ${isOwn ? `
-              <button onclick="deleteUserConfig('${c.id}')" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:6px 10px;border-radius:5px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;">
-                🗑️
+            ${isOwner ? `
+              <button onclick="deleteUserConfig('${c.id}')" class="action-btn action-btn-del" title="LÃ¶schen">
+                ðŸ—‘ï¸
               </button>
             ` : ''}
           </div>
@@ -6160,9 +5937,134 @@ function filterUserConfigs() {
   }).join("");
 }
 
+async function uploadUserConfig() {
+  if (!_selectedConfigFile) {
+    alert("Bitte wähle zuerst eine Config-Datei aus (.cfg, .ini, .json, .txt, .zip)!");
+    return;
+  }
+
+  const game = document.getElementById("cfg-upload-game").value || "valorant";
+  const nameInp = document.getElementById("cfg-upload-name");
+  const descInp = document.getElementById("cfg-upload-desc");
+  const btn = document.getElementById("cfg-upload-btn");
+  const pw = document.getElementById("cfg-prog-wrap");
+  const pb = document.getElementById("cfg-prog-fill");
+  const pl = document.getElementById("cfg-prog-lbl");
+
+  const configName = (nameInp && nameInp.value.trim()) ? nameInp.value.trim() : _selectedConfigFile.name.replace(/\.[^/.]+$/, "");
+  const configDesc = descInp ? descInp.value.trim() : "";
+
+  btn.disabled = true;
+  if(pw) pw.style.display = "block";
+  if(pb) pb.style.width = "30%";
+  if(pl) { pl.textContent = "Lese Datei..."; pl.className = "prog-lbl"; }
+
+  try {
+    const reader = new FileReader();
+    reader.readAsDataURL(_selectedConfigFile);
+    reader.onloadend = async () => {
+      try {
+        const b64Data = reader.result.split(',')[1];
+        if(pb) pb.style.width = "60%";
+        if(pl) pl.textContent = "Synchronisiere mit der Cloud...";
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const dateStr = `${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+        const newConfig = {
+          id: "cfg_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5),
+          key: CURRENT_USER.key || "ADMIN",
+          user: CURRENT_USER.name || "Kunde",
+          role: CURRENT_USER.role || "Kunde",
+          game: game,
+          name: configName,
+          desc: configDesc,
+          filename: _selectedConfigFile.name,
+          size: _selectedConfigFile.size,
+          date: dateStr,
+          timestamp: Date.now(),
+          contentB64: b64Data
+        };
+
+        // Merge latest remote list to prevent conflicts
+        const token = getToken();
+        try {
+          const infoRes = await fetch(`${API_BASE}/configs.json?nc=${Date.now()}`, {
+            cache: "no-store",
+            headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
+          });
+          if (infoRes.ok) {
+            const info = await infoRes.json();
+            if (info && info.content) {
+              const remoteList = JSON.parse(b64_to_utf8(info.content));
+              if (Array.isArray(remoteList)) {
+                const map = new Map();
+                remoteList.forEach(c => { if(c && c.id) map.set(c.id, c); });
+                ALL_CONFIGS.forEach(c => { if(c && c.id) map.set(c.id, c); });
+                ALL_CONFIGS = Array.from(map.values());
+              }
+            }
+          }
+        } catch(_) {}
+
+        ALL_CONFIGS.unshift(newConfig);
+        try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch(_) {}
+
+        if(pb) pb.style.width = "85%";
+        if(pl) pl.textContent = "Speichere in GitHub Cloud...";
+
+        const fullJson = JSON.stringify(ALL_CONFIGS, null, 2);
+        const finalB64 = utf8_to_b64(fullJson);
+
+        await uploadFileToGitHub("configs.json", finalB64, `Cloud Config: [${newConfig.user}] ${newConfig.name} (${newConfig.game})`);
+
+        if(pb) pb.style.width = "100%";
+        if(pl) {
+          pl.textContent = "Config erfolgreich in der Cloud gespeichert!";
+          pl.className = "prog-lbl ok";
+        }
+
+        showToast(`Config "${newConfig.name}" erfolgreich hochgeladen!`, "ok");
+        logAdminAction("CONFIG_UPLOAD", newConfig.filename, `Config "${newConfig.name}" für ${newConfig.game} hochgeladen von ${newConfig.user}`);
+
+        // Reset inputs
+        _selectedConfigFile = null;
+        if(nameInp) nameInp.value = "";
+        if(descInp) descInp.value = "";
+        const lbl = document.getElementById("cfg-drop-label");
+        const sublbl = document.getElementById("cfg-drop-sublabel");
+        if(lbl) lbl.textContent = "Datei hier reinziehen oder klicken";
+        if(sublbl) sublbl.textContent = "Unterstützt .cfg, .ini, .json, .txt, .zip";
+        const fileInput = document.getElementById("cfg-file-input");
+        if(fileInput) fileInput.value = "";
+
+        filterUserConfigs();
+      } catch(err) {
+        if(pl) {
+          pl.textContent = "Fehler: " + err.message;
+          pl.className = "prog-lbl err";
+        }
+        showToast("Fehler beim Hochladen: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  } catch(e) {
+    if(pl) {
+      pl.textContent = "Fehler: " + e.message;
+      pl.className = "prog-lbl err";
+    }
+    btn.disabled = false;
+  }
+}
+
 function downloadConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
-  if(!cfg || !cfg.contentB64) { alert("Config-Daten nicht verfügbar!"); return; }
+  if(!cfg || !cfg.contentB64) {
+    alert("Config-Inhalt nicht gefunden!");
+    return;
+  }
 
   try {
     const byteCharacters = atob(cfg.contentB64.replace(/\s+/g, ''));
@@ -6173,14 +6075,15 @@ function downloadConfig(configId) {
     const byteArray = new Uint8Array(byteNumbers);
     const blob = new Blob([byteArray], { type: "application/octet-stream" });
 
-    const link = document.createElement("a");
+    const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = cfg.filename || `${cfg.name}.cfg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(link.href);
-    showToast("Download gestartet!", "ok");
+
+    showToast(`Download gestartet: ${cfg.filename || cfg.name}`, "ok");
   } catch(err) {
     alert("Download-Fehler: " + err.message);
   }
@@ -6188,7 +6091,10 @@ function downloadConfig(configId) {
 
 function previewConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
-  if(!cfg || !cfg.contentB64) { alert("Config nicht gefunden!"); return; }
+  if(!cfg || !cfg.contentB64) {
+    alert("Config nicht gefunden!");
+    return;
+  }
 
   const modal = document.getElementById("config-preview-modal");
   const title = document.getElementById("cfg-preview-title");
@@ -6227,13 +6133,13 @@ async function deleteUserConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
   if(!cfg) return;
 
-  const isOwner = (c => (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.is_admin)(cfg);
-  if(!isOwner) {
-    showToast("⚠️ Du kannst nur deine eigenen Configs löschen!", "err");
+  const canDelete = CURRENT_USER.is_admin || (cfg.user === CURRENT_USER.name) || (CURRENT_USER.key && cfg.key === CURRENT_USER.key);
+  if(!canDelete) {
+    alert("Du kannst nur deine eigenen Configs löschen!");
     return;
   }
 
-  if(!confirm(`Möchtest du die Config "${cfg.name || cfg.filename}" wirklich unwiderruflich löschen?`)) return;
+  if(!confirm(`Möchtest du die Config "${cfg.name || cfg.filename}" wirklich löschen?`)) return;
 
   ALL_CONFIGS = ALL_CONFIGS.filter(c => c.id !== configId);
   try { localStorage.setItem("hyschool_configs_cache", JSON.stringify(ALL_CONFIGS)); } catch(_) {}
@@ -6241,12 +6147,13 @@ async function deleteUserConfig(configId) {
   showToast("Config gelöscht!", "ok");
 
   try {
+    const token = getToken();
     const fullJson = JSON.stringify(ALL_CONFIGS, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
     await uploadFileToGitHub("configs.json", finalB64, `Delete Config: [${cfg.user}] ${cfg.name}`);
-    logAdminAction("CONFIG_DELETE", cfg.filename, `Config "${cfg.name}" gelöscht von ${CURRENT_USER.name}`);
-  } catch(err) {
-    console.error("Delete Config Err:", err);
+    logAdminAction("CONFIG_DELETED", cfg.filename, `Config "${cfg.name}" wurde gelöscht`);
+  } catch(e) {
+    showToast("Cloud-Sync Fehler: " + e.message, "err");
   }
 }
 
@@ -6273,319 +6180,134 @@ setInterval(() => {
   }
 }, 5000);
 
-
-// ==================== HIGHLIGHTS SYSTEM ====================
 let ALL_HIGHLIGHTS = [];
 let _uploadedHighlightFile = null;
 let _activePlayerHighlight = null;
 
-async function loadHighlights(silent = false, notify = false) {
-  const container = document.getElementById('highlights-grid-container');
-  if(container && !silent && ALL_HIGHLIGHTS.length === 0) {
-    container.innerHTML = '<div style="grid-column: 1/-1;text-align:center;color:#e5a93c;padding:40px;font-size:12px;">&#128260; Lade Highlight Clips...</div>';
-  }
-
-  const token = getToken();
-  let loaded = false;
-
-  try {
-    const res = await fetch(`${API_BASE}/highlights.json?nc=${Date.now()}`, {
-      cache: 'no-store',
-      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
-    });
-    if(res.ok) {
-      const info = await res.json();
-      if(info && info.content) {
-        ALL_HIGHLIGHTS = JSON.parse(b64_to_utf8(info.content));
-        loaded = true;
-      } else if(Array.isArray(info)) {
-        ALL_HIGHLIGHTS = info;
-        loaded = true;
-      }
-    } else if(res.status === 404) {
-      ALL_HIGHLIGHTS = [];
-      loaded = true;
-    }
-  } catch(_) {}
-
-  if(!loaded) {
-    try {
-      const rawRes = await fetch(`${RAW_BASE}/highlights.json?nc=${Date.now()}`, { cache: 'no-store' });
-      if(rawRes.ok) {
-        ALL_HIGHLIGHTS = await rawRes.json();
-        loaded = true;
-      }
-    } catch(_) {}
-  }
-
-  if(!loaded && ALL_HIGHLIGHTS.length === 0) {
-    ALL_HIGHLIGHTS = [
-      {
-        id: 'hl_demo_1',
-        title: 'Valorant Immortal 1v5 Clutch Ace',
-        game: 'valorant',
-        desc: 'Smooth 12, Head only FOV 4',
-        author: 'Kovak',
-        isCensored: false,
-        rank: 'admin',
-        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        videoType: 'direct',
-        date: '05.09.2026 04:30',
-        likes: 24,
-        likedBy: ['Admin', 'Kovak']
-      }
-    ];
-  }
-
-  filterHighlights();
-  if(notify) showToast('Highlights erfolgreich aktualisiert!', 'ok');
-}
-
-function filterHighlights() {
-  const searchInput = document.getElementById('hl-search-input');
-  const gameFilterEl = document.getElementById('hl-filter-game');
-  const sortSelectEl = document.getElementById('hl-sort-select');
-  const container = document.getElementById('highlights-grid-container');
-  if(!container) return;
-
-  const q = searchInput ? (searchInput.value || '').toLowerCase().trim() : '';
-  const gameFilter = gameFilterEl ? gameFilterEl.value : 'all';
-  const sort = sortSelectEl ? sortSelectEl.value : 'newest';
-
-  let filtered = ALL_HIGHLIGHTS.filter(h => {
-    if(gameFilter !== 'all' && h.game !== gameFilter && h.game !== 'all') return false;
-    if(q) {
-      const matchTitle = (h.title || '').toLowerCase().includes(q);
-      const matchDesc = (h.desc || '').toLowerCase().includes(q);
-      const matchAuthor = (h.isCensored ? 'zensiert anonym' : (h.author || '')).toLowerCase().includes(q);
-      return matchTitle || matchDesc || matchAuthor;
-    }
-    return true;
-  });
-
-  if(sort === 'likes') {
-    filtered.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+function getRankBadge(username, userRank) {
+  const prof = (typeof USER_PROFILES !== 'undefined' && USER_PROFILES[username]) ? USER_PROFILES[username] : {};
+  const r = (userRank || prof.rank || "kunde").toLowerCase();
+  
+  if (r === "admin" || r === "inhaber" || (username && (username.toLowerCase() === "kovak" || username.toLowerCase() === "admin"))) {
+    return '<span class="badge-rank badge-rank-admin">ðŸ‘‘ INHABER</span>';
+  } else if (r === "staff" || r === "team" || r === "mod") {
+    return '<span class="badge-rank badge-rank-staff">ðŸ›¡ï¸ STAFF</span>';
+  } else if (r === "vip") {
+    return '<span class="badge-rank badge-rank-vip">ðŸ’Ž VIP</span>';
+  } else if (r === "elite") {
+    return '<span class="badge-rank badge-rank-elite">âš¡ ELITE</span>';
+  } else if (r === "premium") {
+    return '<span class="badge-rank badge-rank-premium">â­ PREMIUM</span>';
   } else {
-    filtered.sort((a, b) => (b.id || '').localeCompare(a.id || ''));
+    return '<span class="badge-rank badge-rank-kunde">ðŸŽ® KUNDE</span>';
   }
-
-  if(filtered.length === 0) {
-    container.innerHTML = '<div style="grid-column: 1/-1;text-align:center;color:#64748b;padding:40px;font-size:12px;">Keine Highlight Clips gefunden. Sei der Erste und lade einen Clip hoch!</div>';
-    return;
-  }
-
-  container.innerHTML = filtered.map(h => {
-    const authorDisplayName = h.isCensored ? '&#128373; [Zensiert / Anonym]' : h.author;
-    const authorAvatar = h.isCensored ? 'https://api.dicebear.com/7.x/bottts/svg?seed=Incognito' : getAvatarUrl(h.author);
-    const hasLiked = h.likedBy && h.likedBy.includes(CURRENT_USER.name);
-    const isOwn = (!h.isCensored && h.author === CURRENT_USER.name) || CURRENT_USER.is_admin;
-
-    let previewHtml = '';
-    if(h.videoType === 'youtube') {
-      let ytId = '';
-      if(h.videoUrl.includes('v=')) ytId = h.videoUrl.split('v=')[1].split('&')[0];
-      else if(h.videoUrl.includes('youtu.be/')) ytId = h.videoUrl.split('youtu.be/')[1].split('?')[0];
-      previewHtml = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}" allowfullscreen></iframe>`;
-    } else {
-      previewHtml = `
-        <video preload="metadata" muted playsinline onclick="openHighlightPlayer('${h.id}')" style="cursor:pointer;">
-          <source src="${h.videoUrl}" type="video/mp4">
-        </video>
-        <div onclick="openHighlightPlayer('${h.id}')" style="position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;" onmouseover="this.style.background='rgba(0,0,0,0.1)'" onmouseout="this.style.background='rgba(0,0,0,0.3)'">
-          <div style="width:48px;height:48px;border-radius:50%;background:rgba(229,169,60,0.9);display:flex;align-items:center;justify-content:center;color:#07080c;font-size:20px;box-shadow:0 0 20px rgba(229,169,60,0.5);">&#9658;</div>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="clip-card">
-        <div class="clip-media-wrap">
-          ${previewHtml}
-        </div>
-        <div class="clip-body">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span class="tag-product">${(h.game || 'VALORANT').toUpperCase()}</span>
-            <span style="font-size:10.5px;color:#64748b;">${h.date || ''}</span>
-          </div>
-          <div class="clip-title">${escapeHtml(h.title)}</div>
-          <p style="font-size:11.5px;color:#94a3b8;line-height:1.4;margin:0;">${escapeHtml(h.desc || '')}</p>
-          
-          <div class="clip-footer">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <img src="${authorAvatar}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
-              <div>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <b style="color:#f8fafc;font-size:11px;" ${h.isCensored ? '' : `class="clickable-user" onclick="openUserProfileModal('${escapeHtml(h.author)}')"`}>${escapeHtml(authorDisplayName)}</b>
-                  ${h.isCensored ? '<span class="badge-rank badge-rank-vip">&#128373; Anonym</span>' : getRankBadge(h.author, h.rank)}
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button onclick="toggleHighlightLike('${h.id}')" class="quick-pill-btn" style="display:flex;align-items:center;gap:4px;padding:4px 8px;font-size:11px;${hasLiked ? 'background:rgba(244,63,94,0.2);color:#f43f5e;border-color:#f43f5e;' : ''}">
-                <span>${hasLiked ? '&#10084;&#65039;' : '&#9825;'}</span> <span>${h.likes || 0}</span>
-              </button>
-              ${isOwn ? `
-                <button onclick="deleteHighlight('${h.id}')" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:4px 8px;border-radius:5px;font-size:10px;font-weight:800;cursor:pointer;">
-                  &#128465;
-                </button>
-              ` : ''}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function openHighlightPlayer(highlightId) {
-  const h = ALL_HIGHLIGHTS.find(item => item.id === highlightId);
-  if(!h) return;
-  _activePlayerHighlight = h;
-
-  const modal = document.getElementById('highlight-player-modal');
-  document.getElementById('hl-player-title').textContent = h.title;
-  document.getElementById('hl-player-desc').textContent = h.desc || 'Keine Beschreibung';
-  document.getElementById('hl-player-like-count').textContent = h.likes || 0;
-
-  const authorDisplayName = h.isCensored ? '&#128373; [Zensiert / Anonym]' : h.author;
-  const authorAvatar = h.isCensored ? 'https://api.dicebear.com/7.x/bottts/svg?seed=Incognito' : getAvatarUrl(h.author);
-
-  document.getElementById('hl-player-author-name').innerHTML = authorDisplayName;
-  document.getElementById('hl-player-author-avatar').src = authorAvatar;
-  document.getElementById('hl-player-rank-badge').innerHTML = h.isCensored ? '<span class="badge-rank badge-rank-vip">&#128373; Anonym</span>' : getRankBadge(h.author, h.rank);
-
-  const container = document.getElementById('hl-player-video-container');
-  if(h.videoType === 'youtube') {
-    let ytId = '';
-    if(h.videoUrl.includes('v=')) ytId = h.videoUrl.split('v=')[1].split('&')[0];
-    else if(h.videoUrl.includes('youtu.be/')) ytId = h.videoUrl.split('youtu.be/')[1].split('?')[0];
-    container.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen style="width:100%;height:100%;"></iframe>`;
-  } else {
-    container.innerHTML = `
-      <video controls autoplay style="width:100%;height:100%;object-fit:contain;background:#000;">
-        <source src="${h.videoUrl}" type="video/mp4">
-        Dein Browser unterst&uuml;tzt dieses Videoformat nicht.
-      </video>
-    `;
-  }
-
-  if(modal) modal.style.display = 'flex';
-}
-
-function closeHighlightPlayerModal() {
-  const modal = document.getElementById('highlight-player-modal');
-  const container = document.getElementById('hl-player-video-container');
-  if(container) container.innerHTML = '';
-  if(modal) modal.style.display = 'none';
-  _activePlayerHighlight = null;
 }
 
 function toggleHighlightUploadCard() {
-  const card = document.getElementById('highlight-upload-card');
+  const card = document.getElementById("highlight-upload-card");
   if(!card) return;
-  card.style.display = (card.style.display === 'none' || card.style.display === '') ? 'block' : 'none';
+  card.style.display = (card.style.display === "none" || card.style.display === "") ? "block" : "none";
 }
 
 function onHighlightFileSelected(input) {
   if (input.files && input.files[0]) {
     const file = input.files[0];
     if(file.size > 28 * 1024 * 1024) {
-      alert('Video-Datei ist zu gro&szlig; f&uuml;r Direkt-Upload (Max 25MB). Bitte nutze einen YouTube/Medal/Streamable Link!');
-      input.value = '';
+      alert("Video-Datei ist zu groÃŸ fÃ¼r Direkt-Upload (Max 25MB). Bitte nutze einen YouTube/Medal/Streamable Link!");
+      input.value = "";
       return;
     }
     _uploadedHighlightFile = file;
-    document.getElementById('hl-drop-label').textContent = '&#127916; ' + file.name;
-    document.getElementById('hl-drop-sublabel').textContent = (file.size / (1024*1024)).toFixed(1) + ' MB gew&auml;hlt';
-    document.getElementById('hl-upload-url').value = '';
+    document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ " + file.name;
+    document.getElementById("hl-drop-sublabel").textContent = (file.size / (1024*1024)).toFixed(1) + " MB gewÃ¤hlt";
+    document.getElementById("hl-upload-url").value = "";
   }
 }
 
 function handleHighlightFileDrop(e) {
   e.preventDefault();
-  document.getElementById('hl-drop-zone').classList.remove('over');
+  document.getElementById("hl-drop-zone").classList.remove("over");
   if (e.dataTransfer.files && e.dataTransfer.files[0]) {
     const file = e.dataTransfer.files[0];
     if(file.size > 28 * 1024 * 1024) {
-      alert('Video-Datei ist zu gro&szlig; (Max 25MB)!');
+      alert("Video-Datei ist zu groÃŸ (Max 25MB)!");
       return;
     }
     _uploadedHighlightFile = file;
-    document.getElementById('hl-drop-label').textContent = '&#127916; ' + file.name;
-    document.getElementById('hl-drop-sublabel').textContent = (file.size / (1024*1024)).toFixed(1) + ' MB abgelegt';
-    document.getElementById('hl-upload-url').value = '';
+    document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ " + file.name;
+    document.getElementById("hl-drop-sublabel").textContent = (file.size / (1024*1024)).toFixed(1) + " MB abgelegt";
+    document.getElementById("hl-upload-url").value = "";
   }
 }
 
 function onHighlightUrlChanged(val) {
   if(val && val.trim()) {
     _uploadedHighlightFile = null;
-    document.getElementById('hl-drop-label').textContent = '&#127916; Video hier ablegen oder klicken';
-    document.getElementById('hl-drop-sublabel').textContent = 'Max 25MB (f&uuml;r gr&ouml;&szlig;ere Clips bitte Link nutzen)';
+    document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ Video hier ablegen oder klicken";
+    document.getElementById("hl-drop-sublabel").textContent = "Max 25MB (fÃ¼r grÃ¶ÃŸere Clips bitte Link nutzen)";
   }
 }
 
 async function uploadHighlightClip() {
-  const title = (document.getElementById('hl-upload-title').value || '').trim();
-  const game = document.getElementById('hl-upload-game').value;
-  const desc = (document.getElementById('hl-upload-desc').value || '').trim();
-  const urlInput = (document.getElementById('hl-upload-url').value || '').trim();
-  const isCensored = document.getElementById('hl-censor-name-cb').checked;
+  const title = (document.getElementById("hl-upload-title").value || "").trim();
+  const game = document.getElementById("hl-upload-game").value;
+  const desc = (document.getElementById("hl-upload-desc").value || "").trim();
+  const urlInput = (document.getElementById("hl-upload-url").value || "").trim();
+  const isCensored = document.getElementById("hl-censor-name-cb").checked;
   const file = _uploadedHighlightFile;
 
-  if(!title) { alert('Bitte gib einen Titel f&uuml;r das Highlight ein!'); return; }
-  if(!urlInput && !file) { alert('Bitte gib einen Video-Link ein oder w&auml;hle eine Videodatei aus!'); return; }
+  if(!title) { alert("Bitte gib einen Titel fÃ¼r das Highlight ein!"); return; }
+  if(!urlInput && !file) { alert("Bitte gib einen Video-Link ein oder wÃ¤hle eine Videodatei aus!"); return; }
 
-  const btn = document.getElementById('hl-submit-btn');
-  const progWrap = document.getElementById('hl-prog-wrap');
-  const progFill = document.getElementById('hl-prog-fill');
-  const progLbl = document.getElementById('hl-prog-lbl');
+  const btn = document.getElementById("hl-submit-btn");
+  const progWrap = document.getElementById("hl-prog-wrap");
+  const progFill = document.getElementById("hl-prog-fill");
+  const progLbl = document.getElementById("hl-prog-lbl");
 
   btn.disabled = true;
-  progWrap.style.display = 'block';
-  progFill.style.width = '25%';
-  progLbl.textContent = 'Verarbeite Highlight Clip...';
+  progWrap.style.display = "block";
+  progFill.style.width = "25%";
+  progLbl.textContent = "Verarbeite Highlight Clip...";
 
   let videoUrl = urlInput;
-  let videoType = 'link';
+  let videoType = "link";
 
   if(file) {
-    progFill.style.width = '50%';
-    progLbl.textContent = 'Lese Video-Datei...';
+    progFill.style.width = "50%";
+    progLbl.textContent = "Lese Video-Datei...";
     const reader = new FileReader();
     reader.onload = async function(e) {
       const b64Data = e.target.result;
       videoUrl = b64Data;
-      videoType = 'direct';
-      await finishHighlightUpload();
+      videoType = "direct";
+      finishHighlightUpload();
     };
     reader.readAsDataURL(file);
     return;
   } else {
-    if(urlInput.includes('youtube.com') || urlInput.includes('youtu.be')) videoType = 'youtube';
-    else if(urlInput.includes('medal.tv')) videoType = 'medal';
-    else if(urlInput.includes('streamable.com')) videoType = 'streamable';
-    else videoType = 'direct';
-    await finishHighlightUpload();
+    if(urlInput.includes("youtube.com") || urlInput.includes("youtu.be")) videoType = "youtube";
+    else if(urlInput.includes("medal.tv")) videoType = "medal";
+    else if(urlInput.includes("streamable.com")) videoType = "streamable";
+    else videoType = "direct";
+    finishHighlightUpload();
   }
 
   async function finishHighlightUpload() {
-    progFill.style.width = '75%';
-    progLbl.textContent = 'Lade in HySchool Cloud hoch...';
+    progFill.style.width = "75%";
+    progLbl.textContent = "Lade in HySchool Cloud hoch...";
 
     const newHighlight = {
-      id: 'hl_' + Date.now(),
+      id: "hl_" + Date.now(),
       title: title,
       game: game,
-      desc: desc || 'Keine Beschreibung',
+      desc: desc || "Keine Beschreibung",
       author: CURRENT_USER.name,
       isCensored: isCensored,
-      censoredName: '[Zensiert &#128373;]',
-      rank: CURRENT_USER.role ? CURRENT_USER.role.toLowerCase() : 'admin',
+      censoredName: "[Zensiert ðŸ”’]",
+      rank: CURRENT_USER.role ? CURRENT_USER.role.toLowerCase() : "admin",
       videoUrl: videoUrl,
       videoType: videoType,
-      date: new Date().toLocaleDateString('de-DE') + ' ' + new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}),
+      date: new Date().toLocaleDateString("de-DE") + " " + new Date().toLocaleTimeString("de-DE", {hour:'2-digit', minute:'2-digit'}),
       likes: 1,
       likedBy: [CURRENT_USER.name]
     };
@@ -6596,27 +6318,27 @@ async function uploadHighlightClip() {
     try {
       const fullJson = JSON.stringify(ALL_HIGHLIGHTS, null, 2);
       const finalB64 = utf8_to_b64(fullJson);
-      await uploadFileToGitHub('highlights.json', finalB64, 'Upload Highlight: [' + CURRENT_USER.name + '] ' + title);
+      await uploadFileToGitHub("highlights.json", finalB64, "Upload Highlight: [" + CURRENT_USER.name + "] " + title);
 
-      progFill.style.width = '100%';
-      progLbl.textContent = 'Highlight erfolgreich ver&ouml;ffentlicht!';
-      showToast('Highlight "' + title + '" ver&ouml;ffentlicht!', 'ok');
+      progFill.style.width = "100%";
+      progLbl.textContent = "Highlight erfolgreich verÃ¶ffentlicht!";
+      showToast("Highlight \"" + title + "\" verÃ¶ffentlicht!", "ok");
 
-      document.getElementById('hl-upload-title').value = '';
-      document.getElementById('hl-upload-desc').value = '';
-      document.getElementById('hl-upload-url').value = '';
-      document.getElementById('hl-file-input').value = '';
-      document.getElementById('hl-censor-name-cb').checked = false;
-      document.getElementById('hl-drop-label').textContent = '&#127916; Video hier ablegen oder klicken';
-      document.getElementById('hl-drop-sublabel').textContent = 'Max 25MB (f&uuml;r gr&ouml;&szlig;ere Clips bitte Link nutzen)';
+      document.getElementById("hl-upload-title").value = "";
+      document.getElementById("hl-upload-desc").value = "";
+      document.getElementById("hl-upload-url").value = "";
+      document.getElementById("hl-file-input").value = "";
+      document.getElementById("hl-censor-name-cb").checked = false;
+      document.getElementById("hl-drop-label").textContent = "ðŸŽ¬ Video hier ablegen oder klicken";
+      document.getElementById("hl-drop-sublabel").textContent = "Max 25MB (fÃ¼r grÃ¶ÃŸere Clips bitte Link nutzen)";
       _uploadedHighlightFile = null;
       toggleHighlightUploadCard();
     } catch(err) {
       console.error(err);
-      showToast('Fehler beim Ver&ouml;ffentlichen: ' + err.message, 'err');
+      showToast("Fehler beim VerÃ¶ffentlichen: " + err.message, "err");
     } finally {
       setTimeout(() => {
-        progWrap.style.display = 'none';
+        progWrap.style.display = "none";
         btn.disabled = false;
       }, 1500);
     }
@@ -6642,16 +6364,16 @@ async function toggleHighlightLike(highlightId) {
   try {
     const fullJson = JSON.stringify(ALL_HIGHLIGHTS, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub('highlights.json', finalB64, 'Like Highlight: ' + h.title);
+    await uploadFileToGitHub("highlights.json", finalB64, "Like Highlight: " + h.title);
   } catch(e) {
-    console.error('Like sync error:', e);
+    console.error("Like sync error:", e);
   }
 }
 
 function toggleHighlightLikeFromModal() {
   if(_activePlayerHighlight) {
     toggleHighlightLike(_activePlayerHighlight.id);
-    document.getElementById('hl-player-like-count').textContent = _activePlayerHighlight.likes || 0;
+    document.getElementById("hl-player-like-count").textContent = _activePlayerHighlight.likes || 0;
   }
 }
 
@@ -6659,449 +6381,20 @@ async function deleteHighlight(highlightId) {
   const h = ALL_HIGHLIGHTS.find(item => item.id === highlightId);
   if(!h) return;
 
-  if(!confirm('M&ouml;chtest du das Highlight "' + h.title + '" wirklich l&ouml;schen?')) return;
+  if(!confirm("MÃ¶chtest du das Highlight \"" + h.title + "\" wirklich lÃ¶schen?")) return;
 
   ALL_HIGHLIGHTS = ALL_HIGHLIGHTS.filter(item => item.id !== highlightId);
   filterHighlights();
-  showToast('Highlight gel&ouml;scht!', 'ok');
+  showToast("Highlight gelÃ¶scht!", "ok");
 
   try {
     const fullJson = JSON.stringify(ALL_HIGHLIGHTS, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub('highlights.json', finalB64, 'Delete Highlight: ' + h.title);
+    await uploadFileToGitHub("highlights.json", finalB64, "Delete Highlight: " + h.title);
   } catch(e) {
-    showToast('Cloud-Sync Fehler: ' + e.message, 'err');
+    showToast("Cloud-Sync Fehler: " + e.message, "err");
   }
 }
-
-
-
-
-// ================================================================
-// SUPPORT TICKETS SYSTEM (ADMIN & STAFF) - 24H RETENTION & AUTO-PURGE
-// ================================================================
-let ALL_SUPPORT_TICKETS = [];
-let ACTIVE_ADMIN_TICKET_ID = null;
-let _activeChatSubTab = 'community'; // 'community' | 'support'
-const TICKET_RETENTION_MS = 24 * 60 * 60 * 1000; // 24 Stunden
-
-function switchChatSubTab(tab) {
-  _activeChatSubTab = tab;
-  const btnComm = document.getElementById('chat-subtab-comm');
-  const btnSupp = document.getElementById('chat-subtab-supp');
-  const viewComm = document.getElementById('view-community-chat');
-  const viewSupp = document.getElementById('view-support-tickets');
-  const delBtn = document.getElementById('del-chat-btn');
-
-  if(tab === 'community') {
-    if(btnComm) {
-      btnComm.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
-      btnComm.style.color = '#0b0c10';
-      btnComm.style.fontWeight = '900';
-    }
-    if(btnSupp) {
-      btnSupp.style.background = 'transparent';
-      btnSupp.style.color = '#94a3b8';
-      btnSupp.style.fontWeight = '800';
-    }
-    if(viewComm) viewComm.style.display = 'block';
-    if(viewSupp) viewSupp.style.display = 'none';
-    if(delBtn) delBtn.style.display = 'inline-block';
-    loadTeamChat();
-  } else {
-    if(btnComm) {
-      btnComm.style.background = 'transparent';
-      btnComm.style.color = '#94a3b8';
-      btnComm.style.fontWeight = '800';
-    }
-    if(btnSupp) {
-      btnSupp.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
-      btnSupp.style.color = '#0b0c10';
-      btnSupp.style.fontWeight = '900';
-    }
-    if(viewComm) viewComm.style.display = 'none';
-    if(viewSupp) viewSupp.style.display = 'block';
-    if(delBtn) delBtn.style.display = 'none';
-    loadSupportTickets();
-  }
-}
-
-function refreshActiveChatTab() {
-  if(_activeChatSubTab === 'community') {
-    loadTeamChat(false, true);
-  } else {
-    loadSupportTickets(false, true);
-  }
-}
-
-async function loadSupportTickets(silent = false, manualToast = false) {
-  try {
-    const cached = localStorage.getItem('hyschool_tickets_cache');
-    if(cached) {
-      ALL_SUPPORT_TICKETS = JSON.parse(cached);
-      purgeExpiredTickets(false);
-      updateOpenTicketsBadge();
-      renderAdminTicketsList();
-      if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
-    }
-  } catch(_) {}
-
-  const token = getToken();
-  try {
-    const res = await fetch(`${API_BASE}/tickets.json?nc=${Date.now()}`, {
-      cache: 'no-store',
-      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
-    });
-    if(res.ok) {
-      const info = await res.json();
-      if(info && info.content) {
-        const remote = JSON.parse(b64_to_utf8(info.content));
-        if(Array.isArray(remote)) {
-          ALL_SUPPORT_TICKETS = remote;
-          const wasPurged = purgeExpiredTickets(true);
-          try { localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS)); } catch(_) {}
-          updateOpenTicketsBadge();
-          renderAdminTicketsList();
-          if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
-          if(manualToast) showToast('Support Tickets aktualisiert!', 'ok');
-          if(wasPurged) {
-            saveTicketsToGitHub('Auto-purge closed tickets older than 24 hours');
-          }
-        }
-      }
-    }
-  } catch(e) {
-    if(!silent) console.error('Tickets Load Err:', e);
-  }
-}
-
-function purgeExpiredTickets(autoClean = true) {
-  const now = Date.now();
-  const countBefore = ALL_SUPPORT_TICKETS.length;
-  ALL_SUPPORT_TICKETS = ALL_SUPPORT_TICKETS.filter(t => {
-    if(t.status === 'closed' && t.closedTimestamp) {
-      return (now - t.closedTimestamp) < TICKET_RETENTION_MS;
-    }
-    return true;
-  });
-  return ALL_SUPPORT_TICKETS.length < countBefore;
-}
-
-function updateOpenTicketsBadge() {
-  const badge = document.getElementById('admin-open-tickets-badge');
-  if(!badge) return;
-  const openCount = ALL_SUPPORT_TICKETS.filter(t => t.status === 'open').length;
-  if(openCount > 0) {
-    badge.textContent = openCount;
-    badge.style.display = 'inline-block';
-  } else {
-    badge.style.display = 'none';
-  }
-}
-
-function renderAdminTicketsList() {
-  const container = document.getElementById('admin-ticket-list');
-  if(!container) return;
-  const filter = (document.getElementById('admin-ticket-filter') || {}).value || 'open';
-
-  let filtered = ALL_SUPPORT_TICKETS.slice().reverse();
-  if(filter === 'open') filtered = filtered.filter(t => t.status === 'open');
-  else if(filter === 'claimed') filtered = filtered.filter(t => t.status === 'claimed');
-  else if(filter === 'closed') filtered = filtered.filter(t => t.status === 'closed');
-
-  if(filtered.length === 0) {
-    container.innerHTML = `<div style="text-align:center;color:#64748b;padding:30px;font-size:11px;">Keine Tickets in dieser Kategorie.</div>`;
-    return;
-  }
-
-  const now = Date.now();
-  container.innerHTML = filtered.map(t => {
-    const isSelected = t.id === ACTIVE_ADMIN_TICKET_ID;
-    const avatar = getAvatarUrl(t.customer);
-
-    let statusHtml = '';
-    if(t.status === 'open') {
-      statusHtml = `<span style="background:rgba(244,63,94,0.15);color:#f43f5e;border:1px solid rgba(244,63,94,0.3);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#9203; OFFEN</span>`;
-    } else if(t.status === 'claimed') {
-      statusHtml = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#128737; ${escapeHtml(t.claimedBy || 'Staff')}</span>`;
-    } else {
-      let timeLeftStr = '24h';
-      if(t.closedTimestamp) {
-        const remainingHours = Math.max(0, Math.ceil((TICKET_RETENTION_MS - (now - t.closedTimestamp)) / (1000 * 60 * 60)));
-        timeLeftStr = `${remainingHours}h`;
-      }
-      statusHtml = `<span style="background:rgba(100,116,139,0.2);color:#94a3b8;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;">&#128274; GESCHLOSSEN (${timeLeftStr})</span>`;
-    }
-
-    return `
-      <div onclick="selectAdminTicket('${t.id}')" style="background:${isSelected ? '#141a29' : '#0c0f17'};border:1px solid ${isSelected ? '#e5a93c' : '#1a2234'};padding:10px 12px;border-radius:8px;cursor:pointer;transition:.2s;box-shadow:${isSelected ? '0 0 12px rgba(229,169,60,0.2)' : 'none'};" onmouseover="if(!${isSelected})this.style.borderColor='#28344e'" onmouseout="if(!${isSelected})this.style.borderColor='#1a2234'">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <img src="${avatar}" style="width:20px;height:20px;border-radius:4px;object-fit:cover;">
-            <b style="color:#ffffff;font-size:11.5px;">${escapeHtml(t.customer)}</b>
-          </div>
-          ${statusHtml}
-        </div>
-        <div style="font-size:11px;color:#cbd5e1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.topic || 'Support Anfrage')}</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:9.5px;color:#64748b;">
-          <span>&#127918; ${escapeHtml(t.game || 'Allgemein')}</span>
-          <span>${t.createdAt || ''}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function selectAdminTicket(ticketId) {
-  ACTIVE_ADMIN_TICKET_ID = ticketId;
-  renderAdminTicketsList();
-  renderActiveAdminTicket();
-}
-
-function renderActiveAdminTicket() {
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
-  const badgeEl = document.getElementById('admin-ticket-badge');
-  const titleEl = document.getElementById('admin-ticket-title');
-  const actionsEl = document.getElementById('admin-ticket-actions');
-  const wrapEl = document.getElementById('admin-ticket-messages-wrap');
-  const inputBar = document.getElementById('admin-ticket-input-bar');
-  const quickBar = document.getElementById('admin-quick-replies-bar');
-
-  if(!t) {
-    if(badgeEl) badgeEl.textContent = 'KEIN TICKET AUSGEW&Auml;HLT';
-    if(titleEl) titleEl.textContent = 'W&auml;hle links ein Ticket aus';
-    if(actionsEl) actionsEl.innerHTML = '';
-    if(wrapEl) wrapEl.innerHTML = `<div style="text-align:center;color:#64748b;padding:80px 20px;font-size:12px;">W&auml;hle links ein Support-Ticket aus.</div>`;
-    if(inputBar) inputBar.style.display = 'none';
-    if(quickBar) quickBar.style.display = 'none';
-    return;
-  }
-
-  // Header update
-  if(badgeEl) {
-    if(t.status === 'open') {
-      badgeEl.innerHTML = `&#9203; OFFENES TICKET`;
-      badgeEl.style.color = '#f43f5e';
-      badgeEl.style.background = 'rgba(244,63,94,0.15)';
-      badgeEl.style.borderColor = 'rgba(244,63,94,0.4)';
-    } else if(t.status === 'claimed') {
-      badgeEl.innerHTML = `&#128737; IN BEARBEITUNG (${escapeHtml(t.claimedBy || 'Staff')})`;
-      badgeEl.style.color = '#e5a93c';
-      badgeEl.style.background = 'rgba(229,169,60,0.15)';
-      badgeEl.style.borderColor = 'rgba(229,169,60,0.4)';
-    } else {
-      badgeEl.innerHTML = `&#128274; GESCHLOSSEN (Wird nach 24h automatisch gel&ouml;scht)`;
-      badgeEl.style.color = '#94a3b8';
-      badgeEl.style.background = 'rgba(100,116,139,0.2)';
-      badgeEl.style.borderColor = 'rgba(100,116,139,0.4)';
-    }
-  }
-
-  if(titleEl) {
-    titleEl.innerHTML = `${escapeHtml(t.topic)} <span style="font-size:11px;color:#94a3b8;font-weight:normal;">(${escapeHtml(t.game || 'Allgemein')}) - Kunde: <b style="color:#fff;">${escapeHtml(t.customer)}</b></span>`;
-  }
-
-  // Actions
-  let actHtml = '';
-  if(t.status === 'open') {
-    actHtml += `<button onclick="claimSupportTicket('${t.id}')" style="background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff;padding:6px 14px;border-radius:6px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 0 10px rgba(16,185,129,0.3);">&#128737; SUPPORT ANNEHMEN</button>`;
-  } else if(t.status === 'claimed') {
-    actHtml += `<button onclick="closeSupportTicket('${t.id}')" style="background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.4);color:#f43f5e;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">&#128274; SCHLIESSEN</button>`;
-  }
-  // Delete button removed from header bar as requested
-  if(actionsEl) actionsEl.innerHTML = actHtml;
-
-  // Render Messages with modern speech bubble design
-  const msgs = t.messages || [];
-  let msgsHtml = `
-    <!-- INITIAL PROBLEM CARD -->
-    <div style="background:linear-gradient(135deg, #121726 0%, #0a0d16 100%);border:1px solid rgba(229,169,60,0.5);border-radius:12px;padding:14px 18px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,0.5),0 0 15px rgba(229,169,60,0.12);">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:6px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="color:#e5a93c;font-size:14px;">&#128172;</span>
-          <b style="color:#f8fafc;font-size:12.5px;letter-spacing:0.3px;">Ticket Problemstellung: ${escapeHtml(t.topic)}</b>
-          <span style="font-size:10px;background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);padding:1px 6px;border-radius:4px;font-weight:800;">${escapeHtml(t.game || 'Allgemein')}</span>
-        </div>
-        <span style="color:#64748b;font-size:10.5px;font-family:'JetBrains Mono',monospace;">${t.createdAt || ''}</span>
-      </div>
-      <p style="color:#cbd5e1;font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap;padding-top:4px;">${escapeHtml(t.description || 'Keine Beschreibung angegeben.')}</p>
-    </div>
-  `;
-
-  msgsHtml += msgs.map(m => {
-    if(m.is_system) {
-      return `
-        <div style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.3);border-radius:8px;padding:8px 14px;margin:6px 0;text-align:center;font-size:11.5px;color:#fca5a5;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;">
-          <span>&#9888;</span> <span>${escapeHtml(m.text)}</span>
-        </div>
-      `;
-    }
-
-    const isMe = m.user === CURRENT_USER.name || (CURRENT_USER.is_admin && (m.user === 'Admin' || m.user === 'Kovak'));
-    const isStaffMsg = m.is_staff || m.role === 'inhaber' || m.role === 'staff' || m.user === 'Admin' || m.user === 'Kovak';
-    const avatar = getAvatarUrl(m.user);
-
-    return `
-      <div style="display:flex;gap:10px;align-items:flex-end;${isMe ? 'flex-direction:row-reverse;' : ''}margin-bottom:6px;">
-        <div style="width:32px;height:32px;border-radius:8px;border:1.5px solid ${isStaffMsg ? '#e5a93c' : '#28344e'};overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.4);">
-          <img src="${avatar}" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:${isMe ? 'flex-end' : 'flex-start'};max-width:70%;">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;${isMe ? 'flex-direction:row-reverse;' : ''}">
-            <b style="color:#ffffff;font-size:11px;font-weight:800;">${escapeHtml(m.user)}</b>
-            ${getRankBadge(m.user, m.rank)}
-            <span style="font-size:9.5px;color:#64748b;font-family:'JetBrains Mono',monospace;">${m.time || ''}</span>
-          </div>
-          <div style="display:inline-block;width:fit-content;max-width:100%;background:${isMe ? 'linear-gradient(145deg, #1e180d 0%, #131008 100%)' : 'linear-gradient(145deg, #111624 0%, #0a0d17 100%)'};border:1px solid ${isMe ? 'rgba(229,169,60,0.45)' : '#1e2940'};color:#f8fafc;padding:9px 14px;border-radius:${isMe ? '14px 2px 14px 14px' : '2px 14px 14px 14px'};font-size:12px;line-height:1.45;word-break:break-word;white-space:pre-wrap;box-shadow:0 4px 14px rgba(0,0,0,0.35);">
-            ${escapeHtml(m.text)}
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  if(wrapEl) {
-    wrapEl.innerHTML = msgsHtml;
-    wrapEl.scrollTop = wrapEl.scrollHeight;
-  }
-
-  const isClosed = t.status === 'closed';
-  if(inputBar) inputBar.style.display = isClosed ? 'none' : 'flex';
-  if(quickBar) quickBar.style.display = isClosed ? 'none' : 'flex';
-}
-
-function insertQuickReply(type) {
-  const inp = document.getElementById('admin-ticket-input');
-  if(!inp) return;
-
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
-  const custName = t ? t.customer : 'Kunde';
-
-  let text = '';
-  if(type === 'freigeschaltet') {
-    text = `Hallo ${custName}, dein Account / Key wurde erfolgreich freigeschaltet! Du kannst dich jetzt im Loader einloggen. Sollten weitere Probleme auftreten, wende dich gerne wieder an unseren Support.`;
-  } else if(type === 'hwid') {
-    text = `Hallo ${custName}, dein HWID-Reset wurde erfolgreich durchgeführt. Bitte starte deinen PC oder den Loader einmal neu und logge dich erneut ein.`;
-  } else if(type === 'antivirus') {
-    text = `Bitte stelle sicher, dass dein Windows Defender (Echtzeitschutz), jegliche Antivirus-Software und Riot Vanguard / FaceIT vor dem Start des Loaders vollständig deaktiviert sind.`;
-  } else if(type === 'config') {
-    text = `Deine Cloud-Configs kannst du im Tab 'Meine Configs' verwalten. Lokale Konfigurationsdateien liegen unter %appdata%/HySchool/.`;
-  } else if(type === 'geloest') {
-    text = `Freut mich, dass alles klappt! Sollten in Zukunft weitere Probleme oder Fragen auftreten, wende dich gerne jederzeit wieder an unseren Support. Schönen Tag noch!`;
-  }
-
-  inp.value = text;
-  inp.focus();
-}
-
-function claimSupportTicket(ticketId) {
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
-  if(!t) return;
-
-  t.status = 'claimed';
-  t.claimedBy = CURRENT_USER.name || 'Admin';
-  t.claimedByRank = CURRENT_USER.role || 'inhaber';
-
-  if(!t.messages) t.messages = [];
-  t.messages.push({
-    id: 'tmsg_' + Date.now(),
-    user: CURRENT_USER.name || 'Admin',
-    rank: CURRENT_USER.role || 'inhaber',
-    is_staff: true,
-    text: `Hallo ${t.customer}! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?`,
-    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
-  });
-
-  renderActiveAdminTicket();
-  renderAdminTicketsList();
-  await saveTicketsToGitHub(`Ticket [${t.topic}] übernommen von ${CURRENT_USER.name}`);
-  showToast(`Ticket erfolgreich übernommen!`, 'ok');
-}
-
-async function closeSupportTicket(ticketId) {
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
-  if(!t) return;
-  if(!confirm(`Möchtest du das Ticket '${t.topic}' von ${t.customer} wirklich schließen?`)) return;
-
-  t.status = 'closed';
-  t.closedAt = new Date().toLocaleDateString('de-DE');
-  t.closedTimestamp = Date.now();
-
-  if(!t.messages) t.messages = [];
-  t.messages.push({
-    id: 'tmsg_' + Date.now(),
-    user: 'System',
-    rank: 'system',
-    is_system: true,
-    text: '⚠️ Das Ticket wurde geschlossen. Es wird noch mindestens 24 Stunden im System gespeichert, bevor es automatisch gelöscht wird.',
-    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
-  });
-
-  renderActiveAdminTicket();
-  renderAdminTicketsList();
-  await saveTicketsToGitHub(`Ticket [${t.topic}] geschlossen von ${CURRENT_USER.name}`);
-  showToast('Ticket geschlossen (bleibt 24h im Team-Archiv)!', 'ok');
-}
-
-function canDeleteTickets() {
-  const role = ((CURRENT_USER && CURRENT_USER.role) || '').toLowerCase();
-  const name = ((CURRENT_USER && CURRENT_USER.name) || '').toLowerCase();
-  return (CURRENT_USER && CURRENT_USER.is_admin) || name === 'admin' || name === 'kovak' || role === 'inhaber' || role === 'admin' || role === 'co-admin' || role === 'co admin' || role === 'moderator' || role === 'mod';
-}
-
-async function deleteSupportTicket(ticketId) {
-  if(!canDeleteTickets()) {
-    alert('Zugriff verweigert: Nur Admin, Co-Admin und Moderatoren dürfen Tickets löschen!');
-    return;
-  }
-  if(!confirm('Möchtest du dieses Ticket wirklich unwiderruflich löschen?')) return;
-
-  ALL_SUPPORT_TICKETS = ALL_SUPPORT_TICKETS.filter(x => x.id !== ticketId);
-  ACTIVE_ADMIN_TICKET_ID = null;
-  renderActiveAdminTicket();
-  renderAdminTicketsList();
-  await saveTicketsToGitHub(`Ticket gelöscht von ${CURRENT_USER.name}`);
-  showToast('Ticket erfolgreich gelöscht!', 'ok');
-}
-
-async function sendTicketMessageAdmin() {
-  const inp = document.getElementById('admin-ticket-input');
-  if(!inp) return;
-  const text = inp.value.trim();
-  if(!text || !ACTIVE_ADMIN_TICKET_ID) return;
-
-  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
-  if(!t || t.status === 'closed') return;
-
-  const newMsg = {
-    id: 'tmsg_' + Date.now(),
-    user: CURRENT_USER.name || 'Admin',
-    rank: CURRENT_USER.role || 'inhaber',
-    is_staff: true,
-    text: text,
-    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
-  };
-
-  if(!t.messages) t.messages = [];
-  t.messages.push(newMsg);
-  inp.value = '';
-
-  renderActiveAdminTicket();
-  await saveTicketsToGitHub(`Ticket Reply in [${t.topic}] von ${CURRENT_USER.name}`);
-}
-
-async function saveTicketsToGitHub(commitMsg) {
-  try {
-    localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS));
-    const fullJson = JSON.stringify(ALL_SUPPORT_TICKETS, null, 2);
-    const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub('tickets.json', finalB64, commitMsg);
-  } catch(e) {
-    console.error('Save Tickets Err:', e);
-    showToast('Tickets lokal gespeichert (Cloud-Sync Fehler)', 'err');
-  }
-}
-
 </script>
 
 </body>
