@@ -5,8 +5,8 @@
     "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
     "topic": "Loader & Crash",
     "description": "safa",
-    "status": "open",
-    "assignedTo": null,
+    "status": "in_progress",
+    "assignedTo": "Admin",
     "createdAt": "2026-09-05T09:10:35.369Z",
     "closedAt": null,
     "messages": [
@@ -23,6 +23,13 @@
         "text": "hi",
         "time": "11:10",
         "timestamp": 1788599438124
+      },
+      {
+        "sender": "Admin",
+        "role": "Inhaber",
+        "text": "[Info: Admin hat das Support Ticket ü&#252;bernommen]",
+        "time": "11:10",
+        "timestamp": 1788599451392
       }
     ]
   },
