@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -581,7 +581,7 @@
 
     <div class="field">
       <label>4. DISCORD TAG / KONTAKT (OPTIONAL)</label>
-      <input type="text" id="settings-discord" placeholder="z.B. @kovak_boss oder Server Link" />
+      <input type="text" id="settings-discord" placeholder="z.B. @admin_boss oder Server Link" />
     </div>
 
     <!-- SAVE ACTIONS -->
@@ -1305,7 +1305,7 @@ function getRankBadge(username, userRank) {
   const prof = getUserProfile(username) || {};
   const r = (userRank || prof.rank || "kunde").toLowerCase();
   
-  if (r === "admin" || r === "inhaber" || username.toLowerCase() === "kovak" || username.toLowerCase() === "admin") {
+  if (r === "admin" || r === "inhaber" || username.toLowerCase() === "admin" || username.toLowerCase() === "admin") {
     return `<span class="badge-rank badge-rank-admin">👑 INHABER</span>`;
   } else if (r === "staff" || r === "team" || r === "mod") {
     return `<span class="badge-rank badge-rank-staff">🛡️ STAFF</span>`;
