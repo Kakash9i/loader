@@ -520,7 +520,7 @@
   }
 
   /* EDIT LICENSE MODAL & HWID MODAL */
-  #edit-lic-modal, #hwid-modal, #staff-modal, #config-preview-modal { 
+  #edit-lic-modal, #hwid-modal, #staff-modal, #config-preview-modal, #settings-modal, #user-profile-modal { 
     display: none; 
     position: fixed; 
     inset: 0; 
@@ -850,7 +850,6 @@
   </div>
 </div>
 
-<!-- SETTINGS MODAL (EINSTELLUNGEN: PROFILBILD & BESCHREIBUNG) -->
 <!-- SETTINGS MODAL (EINSTELLUNGEN: PROFILBILD, RANG, STATUS & DISCORD) -->
 <div id="settings-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:20px;">
   <div class="edit-lic-modal-box" style="width: 640px; max-width: 95%; background: linear-gradient(170deg, #111524 0%, #080a10 100%); border: 1px solid #e5a93c; border-radius: 18px; padding: 26px 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 30px rgba(229,169,60,0.2); max-height: 90vh; overflow-y: auto;">
@@ -923,34 +922,6 @@
   </div>
 </div>
 
-      <div style="font-size:10px;color:#64748b;font-weight:700;margin-bottom:6px;">GAMING &amp; ANIME VOREINSTELLUNGEN:</div>
-      <div class="avatar-preset-grid" id="avatar-preset-container"></div>
-    </div>
-
-    <!-- PROFILE BIO & STATUS -->
-    <div class="modal-field-group">
-      <label>2. STATUS &amp; PROFIL BESCHREIBUNG</label>
-      <textarea id="settings-bio" rows="3" placeholder="Schreibe eine coole Beschreibung..." style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;resize:vertical;"></textarea>
-    </div>
-
-    <div class="modal-field-group">
-      <label>3. DISCORD TAG / KONTAKT (OPTIONAL)</label>
-      <input type="text" id="settings-discord" placeholder="z.B. @admin oder Discord Server" />
-    </div>
-
-    <!-- SAVE ACTIONS -->
-    <div style="display:flex;gap:12px;margin-top:24px;">
-      <button onclick="saveUserProfile()" id="settings-save-btn" class="upload-btn" style="flex:1;">
-        ðŸ’¾ EINSTELLUNGEN SPEICHERN
-      </button>
-      <button onclick="closeSettingsModal()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:12px 22px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">
-        Abbrechen
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- PUBLIC USER PROFILE & GUESTBOOK SHOWCASE MODAL -->
 <!-- PUBLIC USER PROFILE & GUESTBOOK SHOWCASE MODAL -->
 <div id="user-profile-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:20px;">
   <div class="edit-lic-modal-box" style="width: 740px; max-width: 95%; background: linear-gradient(170deg, #111524 0%, #080a10 100%); border: 1px solid #e5a93c; border-radius: 18px; padding: 26px 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 30px rgba(229,169,60,0.2); max-height: 90vh; overflow-y: auto;">
@@ -1000,30 +971,6 @@
         <input type="text" id="guestbook-input" placeholder="Hinterlasse einen G&auml;stebucheintrag auf diesem Profil... (Enter)" onkeydown="if(event.key==='Enter')submitGuestbookEntry()" style="flex:1;background:#111522;border:1px solid #212a40;color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:11.5px;outline:none;" />
         <button onclick="submitGuestbookEntry()" id="guestbook-send-btn" class="upload-btn" style="width:auto;padding:10px 18px;font-size:11px;">
           &#9998; EINTRAGEN
-        </button>
-      </div>
-
-      <!-- GUESTBOOK LIST -->
-      <div id="profile-guestbook-list" style="display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto;padding-right:4px;"></div>
-    </div>
-  </div>
-</div>
-    </div>
-
-    <!-- GUESTBOOK SECTION (GÃ„STEBUCH) -->
-    <div style="background:#090b12;border:1px solid #1a2030;border-radius:12px;padding:20px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-        <h4 style="color:#ffffff;font-size:13px;font-weight:900;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;margin:0;">
-          <span style="color:#e5a93c;">ðŸ“–</span> GÃ„STEBUCH &amp; REPUTATION
-          <span id="profile-guestbook-count" style="background:#131828;color:#94a3b8;border:1px solid #202a40;padding:2px 8px;border-radius:10px;font-size:10px;">0 EintrÃ¤ge</span>
-        </h4>
-      </div>
-
-      <!-- WRITE GUESTBOOK ENTRY -->
-      <div style="display:flex;gap:10px;margin-bottom:16px;">
-        <input type="text" id="guestbook-input" placeholder="Hinterlasse einen GÃ¤stebucheintrag auf diesem Profil... (Enter)" onkeydown="if(event.key==='Enter')submitGuestbookEntry()" style="flex:1;background:#111522;border:1px solid #212a40;color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:11.5px;outline:none;" />
-        <button onclick="submitGuestbookEntry()" id="guestbook-send-btn" class="upload-btn" style="width:auto;padding:10px 18px;font-size:11px;">
-          âœï¸ EINTRAGEN
         </button>
       </div>
 
@@ -1151,7 +1098,7 @@
   <div style="background:linear-gradient(170deg, #111524 0%, #080a10 100%);border:1px solid #e5a93c;border-radius:18px;padding:26px 30px;width:900px;max-width:96%;box-shadow:0 20px 60px rgba(0,0,0,0.95);position:relative;max-height:90vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
       <div style="display:flex;align-items:center;gap:10px;">
-        <span style="font-size:18px;color:#e5a93c;">ðŸŽ¬</span>
+        <span style="font-size:18px;color:#e5a93c;">&#127916;</span>
         <h3 id="hl-player-title" style="color:#ffffff;font-size:16px;font-weight:900;margin:0;">Highlight Video</h3>
       </div>
       <button onclick="closeHighlightPlayerModal()" style="background:none;border:none;color:#64748b;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
@@ -1167,7 +1114,7 @@
         <div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span id="hl-player-author-name" style="font-size:14px;font-weight:900;color:#ffffff;">Kunde</span>
-            <span id="hl-player-rank-badge" class="badge-rank badge-rank-vip">ðŸ’Ž VIP</span>
+            <span id="hl-player-rank-badge" class="badge-rank badge-rank-vip">&#128142; VIP</span>
           </div>
           <div id="hl-player-desc" style="font-size:11.5px;color:#94a3b8;margin-top:2px;">Keine Beschreibung</div>
         </div>
@@ -1175,9 +1122,9 @@
 
       <div style="display:flex;align-items:center;gap:12px;">
         <button id="hl-player-like-btn" onclick="toggleHighlightLikeFromModal()" class="quick-pill-btn" style="padding:8px 16px;font-size:12px;display:flex;align-items:center;gap:6px;">
-          <span>â¤ï¸</span> <span id="hl-player-like-count">0</span>
+          <span>&#10084;&#65039;</span> <span id="hl-player-like-count">0</span>
         </button>
-        <button onclick="closeHighlightPlayerModal()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">SchlieÃŸen</button>
+        <button onclick="closeHighlightPlayerModal()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">Schlie&szlig;en</button>
       </div>
     </div>
   </div>
