@@ -34,8 +34,8 @@
   },
   {
     "key": "HYS-ALL-14D-UABB-8GXX",
-    "product": "valorant",
-    "product_name": "VALORANT",
+    "product": "ALL",
+    "product_name": "ALL CHEATS",
     "duration": "46",
     "duration_label": "46 Tage",
     "used": true,
@@ -50,8 +50,8 @@
   },
   {
     "key": "HYS-VAL-1D-HS9E-FOKL",
-    "product": "valorant",
-    "product_name": "VALORANT",
+    "product": "valorant,apex,tft_helper,naraka",
+    "product_name": "VALORANT + AI HYSCHOOL + TFT HELPER + NARAKA",
     "duration": "lifetime",
     "duration_label": "Lifetime",
     "used": true,
