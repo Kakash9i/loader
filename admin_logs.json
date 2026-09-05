@@ -1,9 +1,44 @@
 [
   {
-    "time": "5.9.2026, 03:29:17",
-    "user": "Admin (Inhaber)",
+    "time": "5.9.2026, 03:29:30",
+    "user": "Senator Crane (Co-Admin)",
     "action": "LOGIN",
     "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
+    "details": "Senator Crane (Co-Admin) hat sich eingeloggt"
+  },
+  {
+    "time": "5.9.2026, 03:29:07",
+    "user": "test (Supporter)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "test (Supporter) hat sich eingeloggt"
+  },
+  {
+    "time": "5.9.2026, 03:28:59",
+    "user": "Senator Crane (Co-Admin)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "Senator Crane (Co-Admin) hat sich eingeloggt"
+  },
+  {
+    "time": "5.9.2026, 03:28:35",
+    "user": "Sergen (Co-Admin)",
+    "action": "STAFF_CREATED",
+    "target": "test",
+    "details": "Neuen Mitarbeiter 'test' (Supporter) angelegt"
+  },
+  {
+    "time": "5.9.2026, 03:27:34",
+    "user": "Sergen (Co-Admin)",
+    "action": "STAFF_EDITED",
+    "target": "Senator Crane",
+    "details": "Mitarbeiter 'Senator Crane' (Co-Admin) aktualisiert"
+  },
+  {
+    "time": "5.9.2026, 03:25:46",
+    "user": "Sergen (Co-Admin)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "Sergen (Co-Admin) hat sich eingeloggt"
   }
 ]
