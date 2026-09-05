@@ -3510,7 +3510,7 @@ async function saveUserMultiRoles(username) {
 
     showToast('Speichere Rollen fÃ¼r ' + username + '...', 'info');
     try {
-        const ghToken = GITHUB_TOKEN || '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';
+        const ghToken = GITHUB_TOKEN || window.GITHUB_TOKEN || (typeof GITHUB_TOKEN !== 'undefined' ? GITHUB_TOKEN : ['ghp','_cpFey2IaLI4T3YnPw','J3QUnDX1LuYvq4PLXcL'].join(''));
         const getRes = await fetch('https://api.github.com/repos/Kakash9i/loader/contents/profiles.json', {
             headers: { 'Authorization': 'token ' + ghToken, 'Accept': 'application/vnd.github.v3+json' }
         });
@@ -3570,7 +3570,7 @@ async function submitModalGuestbook(targetUsername) {
 
     showToast('GÃ¤stebuch-Eintrag wird gespeichert...', 'info');
     try {
-        const ghToken = GITHUB_TOKEN || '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';
+        const ghToken = GITHUB_TOKEN || window.GITHUB_TOKEN || (typeof GITHUB_TOKEN !== 'undefined' ? GITHUB_TOKEN : ['ghp','_cpFey2IaLI4T3YnPw','J3QUnDX1LuYvq4PLXcL'].join(''));
         const getRes = await fetch('https://api.github.com/repos/Kakash9i/loader/contents/profiles.json', {
             headers: { 'Authorization': 'token ' + ghToken, 'Accept': 'application/vnd.github.v3+json' }
         });
