@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "hl_1788578869297",
+    "title": "CLIP",
+    "game": "valorant",
+    "desc": "Keine Beschreibung",
+    "author": "ADMIN",
+    "isCensored": false,
+    "censoredName": "[Zensiert 🔒]",
+    "rank": "vip",
+    "videoUrl": "https://youtu.be/Te0iJxfNx98?si=6TC-XATS7kbMCJ3K",
+    "videoType": "youtube",
+    "date": "5.9.2026 05:27",
+    "likes": 1,
+    "likedBy": [
+      "ADMIN"
+    ]
+  }
+]
