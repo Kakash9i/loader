@@ -295,6 +295,13 @@
         "text": "[Info: Ticket wurde von ADMIN wiedereröffnet]",
         "time": "23:10",
         "timestamp": 1788642643813
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Bitte stelle sicher, dass du deinen Windows Defender bzw. Antivirus deaktiviert oder eine Ausnahme für den Loader-Ordner hinzugefügt hast.",
+        "time": "23:10",
+        "timestamp": 1788642653701
       }
     ]
   }
