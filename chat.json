@@ -75,7 +75,7 @@
   },
   {
     "id": "msg_1788597841160_wp65",
-    "user": "Admin",
+    "user": "Kovak",
     "role": "Inhaber",
     "is_admin": true,
     "is_customer": false,
@@ -85,7 +85,7 @@
   },
   {
     "id": "msg_1788598184049_66xf",
-    "user": "Admin",
+    "user": "Kovak",
     "role": "Inhaber",
     "is_admin": true,
     "is_customer": false,
@@ -95,12 +95,22 @@
   },
   {
     "id": "msg_1788598409368_kiox",
-    "user": "Admin",
+    "user": "Kovak",
     "role": "Inhaber",
     "is_admin": true,
     "is_customer": false,
     "text": "moin",
     "time": "10:53 (05.09.)",
     "timestamp": 1788598409368
+  },
+  {
+    "id": "msg_1788598648581_uhc3",
+    "user": "Kovak",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "dxs",
+    "time": "10:57 (05.09.)",
+    "timestamp": 1788598648581
   }
 ]
