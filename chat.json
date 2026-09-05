@@ -8,5 +8,15 @@
     "text": "k",
     "time": "17:17 (05.09.)",
     "timestamp": 1788621468892
+  },
+  {
+    "id": "msg_1788627304940_dekh",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "hgm",
+    "time": "18:55 (05.09.)",
+    "timestamp": 1788627304940
   }
 ]
