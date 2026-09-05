@@ -4180,7 +4180,7 @@ function isAdminAccountKey(key, lic) {
   if(!lic) return false;
   const u = (lic.used_by || "").toLowerCase().trim();
   const n = (lic.note || "").toLowerCase().trim();
-  return u === "admin" || u === "kovak" || n === "admin" || n === "kovak" ||
+  return u === "admin" || u === "admin" || n === "admin" || n === "admin" ||
          u.startsWith("admin") || u.startsWith("kovak") ||
          n.startsWith("admin") || n.startsWith("kovak") ||
          u.includes("admin") || u.includes("kovak") ||
@@ -5339,8 +5339,8 @@ function renderChatMessages() {
   const isScrolledToBottom = wrap.scrollHeight - wrap.clientHeight <= wrap.scrollTop + 100;
 
   wrap.innerHTML = ALL_CHAT_MESSAGES.map(msg => {
-    const isMe = msg.user === CURRENT_USER.name || (CURRENT_USER.is_admin && (msg.user === 'Admin' || msg.user === 'Kovak'));
-    const isAdmin = msg.is_admin || msg.user === 'Admin' || msg.user === 'Kovak';
+    const isMe = msg.user === CURRENT_USER.name || (CURRENT_USER.is_admin && (msg.user === 'Admin' || msg.user === 'Admin'));
+    const isAdmin = msg.is_admin || msg.user === 'Admin' || msg.user === 'Admin';
     const isCustomer = msg.role === 'Kunde' || msg.is_customer;
     const avatarUrl = getAvatarUrl(msg.user);
 
@@ -5487,7 +5487,7 @@ let USER_PROFILES = {};
 
 const PRESET_AVATARS = [
   "https://api.dicebear.com/7.x/bottts/svg?seed=Shadow",
-  "https://api.dicebear.com/7.x/bottts/svg?seed=Kovak",
+  "https://api.dicebear.com/7.x/bottts/svg?seed=Admin",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Cyber",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Spectre",
   "https://api.dicebear.com/7.x/bottts/svg?seed=Viper",
@@ -5534,8 +5534,8 @@ function getUserProfile(usernameOrKey) {
   const found = values.find(p => (p.username && p.username.toLowerCase() === usernameOrKey.toLowerCase()) || (p.key && p.key.toUpperCase() === usernameOrKey.toUpperCase()));
   if(found) return found;
 
-  const isOwner = usernameOrKey === "Admin" || usernameOrKey === "Kovak";
-  const defaultAvatar = isOwner ? "https://api.dicebear.com/7.x/bottts/svg?seed=Kovak" : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(usernameOrKey)}`;
+  const isOwner = usernameOrKey === "Admin" || usernameOrKey === "Admin" || usernameOrKey === "ADMIN";
+  const defaultAvatar = isOwner ? "https://api.dicebear.com/7.x/bottts/svg?seed=Admin" : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(usernameOrKey)}`;
   return {
     username: usernameOrKey,
     key: "",
@@ -5550,8 +5550,8 @@ function getUserProfile(usernameOrKey) {
 function getAvatarUrl(usernameOrKey) {
   const prof = getUserProfile(usernameOrKey);
   if(prof && prof.avatar) return prof.avatar;
-  const isOwner = usernameOrKey === "Admin" || usernameOrKey === "Kovak";
-  return isOwner ? "https://api.dicebear.com/7.x/bottts/svg?seed=Kovak" : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(usernameOrKey || 'User')}`;
+  const isOwner = usernameOrKey === "Admin" || usernameOrKey === "Admin" || usernameOrKey === "ADMIN";
+  return isOwner ? "https://api.dicebear.com/7.x/bottts/svg?seed=Admin" : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(usernameOrKey || 'User')}`;
 }
 
 function buildPresetAvatarGrid() {
@@ -5689,7 +5689,7 @@ function openUserProfileModal(usernameOrKey) {
   const discordEl = document.getElementById("profile-modal-discord");
   const cfgCountEl = document.getElementById("profile-modal-cfg-count");
 
-  const isOwner = usernameOrKey === "Admin" || usernameOrKey === "ADMIN" || usernameOrKey === "Kovak" || CURRENT_USER.is_admin;
+  const isOwner = usernameOrKey === "Admin" || usernameOrKey === "ADMIN" || usernameOrKey === "Admin" || usernameOrKey === "ADMIN" || CURRENT_USER.is_admin;
   const userConfigs = ALL_CONFIGS.filter(c => c.user === (prof.username || usernameOrKey));
 
   if(avatarEl) avatarEl.src = prof.avatar || getAvatarUrl(usernameOrKey);
