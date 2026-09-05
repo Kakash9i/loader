@@ -15,16 +15,16 @@
   },
   "HYS-ALL-14D-UABB-8GXX": {
     "valorant": true,
-    "apex": true,
-    "tft_helper": true,
+    "apex": false,
+    "tft_helper": false,
     "naraka": false,
-    "coc": true
+    "coc": false
   },
   "HYS-VAL-1D-HS9E-FOKL": {
     "valorant": true,
-    "apex": true,
-    "tft_helper": true,
-    "naraka": true,
+    "apex": false,
+    "tft_helper": false,
+    "naraka": false,
     "coc": false
   }
 }
