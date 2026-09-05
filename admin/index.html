@@ -851,19 +851,20 @@
 </div>
 
 <!-- SETTINGS MODAL (EINSTELLUNGEN: PROFILBILD & BESCHREIBUNG) -->
-<div id="settings-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(8px);padding:20px;">
-  <div class="edit-lic-modal-box" style="width: 620px; max-width: 95%;">
+<!-- SETTINGS MODAL (EINSTELLUNGEN: PROFILBILD, RANG, STATUS & DISCORD) -->
+<div id="settings-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:20px;">
+  <div class="edit-lic-modal-box" style="width: 640px; max-width: 95%; background: linear-gradient(170deg, #111524 0%, #080a10 100%); border: 1px solid #e5a93c; border-radius: 18px; padding: 26px 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 30px rgba(229,169,60,0.2); max-height: 90vh; overflow-y: auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #1a2030;">
       <h3 style="color:#ffffff;font-size:16px;letter-spacing:1px;display:flex;align-items:center;gap:10px;font-weight:900;margin:0;">
-        <span style="color:#e5a93c;">âš™ï¸</span> PROFIL EINSTELLUNGEN
+        <span style="color:#e5a93c;">&#9881;</span> PROFIL &amp; RANG EINSTELLUNGEN
       </h3>
       <button onclick="closeSettingsModal()" style="background:none;border:none;color:#64748b;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
     </div>
 
     <!-- AVATAR SELECTION -->
-    <div style="margin-bottom: 20px;">
+    <div style="margin-bottom: 18px;">
       <label style="display:block;font-size:11px;color:#cbd5e1;font-weight:800;letter-spacing:0.5px;margin-bottom:8px;">
-        1. PROFILBILD AUSWÃ„HLEN (Voreinstellung oder Bild-URL / Upload)
+        1. PROFILBILD AUSW&Auml;HLEN (Voreinstellung oder Bild-URL / Upload)
       </label>
       
       <div style="display:flex;align-items:center;gap:18px;background:#090b12;border:1px solid #1a2030;padding:16px;border-radius:12px;margin-bottom:12px;">
@@ -874,13 +875,53 @@
           <input type="text" id="settings-avatar-url" placeholder="Eigene Bild-URL (z.B. https://i.imgur.com/...)" oninput="updateSettingsAvatarPreview(this.value)" style="width:100%;background:#0f131f;border:1px solid #232c42;color:#f8fafc;padding:9px 12px;border-radius:6px;font-size:11.5px;outline:none;margin-bottom:8px;">
           <div style="display:flex;gap:8px;">
             <label style="background:#151c2e;border:1px solid #24304c;color:#cbd5e1;padding:6px 12px;border-radius:6px;font-size:10.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-              ðŸ“ Eigenes Bild hochladen
+              &#128193; Bild hochladen
               <input type="file" id="settings-avatar-file" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(this)">
             </label>
-            <button type="button" onclick="generateRandomAvatar()" class="quick-pill-btn" style="padding:6px 12px;font-size:10.5px;">ðŸŽ² ZufÃ¤lliges Bild</button>
+            <button type="button" onclick="generateRandomAvatar()" class="quick-pill-btn" style="padding:6px 12px;font-size:10.5px;">&#127922; Zuf&auml;llig</button>
           </div>
         </div>
       </div>
+
+      <div style="font-size:10px;color:#64748b;font-weight:700;margin-bottom:6px;">AVATAR VOREINSTELLUNGEN:</div>
+      <div class="avatar-preset-grid" id="avatar-preset-container" style="display:grid;grid-template-columns:repeat(6, 1fr);gap:10px;"></div>
+    </div>
+
+    <!-- DISPLAYED RANK SELECTION -->
+    <div class="modal-field-group" style="margin-bottom: 14px;">
+      <label style="display:block;font-size:10.5px;color:#64748b;font-weight:800;letter-spacing:1px;margin-bottom:6px;">2. ANGEZEIGTER RANG / TITEL</label>
+      <select id="settings-rank" style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#e5a93c;padding:10px 12px;border-radius:6px;font-size:12px;font-weight:900;outline:none;">
+        <option value="admin">&#128081; INHABER (ADMIN)</option>
+        <option value="staff">&#128737; STAFF / TEAM</option>
+        <option value="vip">&#128142; VIP</option>
+        <option value="elite">&#128293; ELITE</option>
+        <option value="premium">&#11088; PREMIUM</option>
+        <option value="kunde">&#127918; KUNDE</option>
+      </select>
+    </div>
+
+    <!-- PROFILE BIO & STATUS -->
+    <div class="modal-field-group" style="margin-bottom: 14px;">
+      <label style="display:block;font-size:10.5px;color:#64748b;font-weight:800;letter-spacing:1px;margin-bottom:6px;">3. STATUS &amp; PROFIL BESCHREIBUNG</label>
+      <textarea id="settings-bio" rows="3" placeholder="Schreibe eine Beschreibung &uuml;ber dich, deine Settings oder Lieblingscheats..." style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;resize:vertical;"></textarea>
+    </div>
+
+    <div class="modal-field-group" style="margin-bottom: 14px;">
+      <label style="display:block;font-size:10.5px;color:#64748b;font-weight:800;letter-spacing:1px;margin-bottom:6px;">4. DISCORD TAG / KONTAKT (OPTIONAL)</label>
+      <input type="text" id="settings-discord" placeholder="z.B. @kovak oder Server Link" style="width:100%;background:#090a0f;border:1px solid #1e2333;color:#f8fafc;padding:10px 12px;border-radius:6px;font-size:12px;outline:none;box-sizing:border-box;" />
+    </div>
+
+    <!-- SAVE ACTIONS -->
+    <div style="display:flex;gap:12px;margin-top:24px;">
+      <button onclick="saveUserProfile()" id="settings-save-btn" class="upload-btn" style="flex:1;">
+        &#128190; EINSTELLUNGEN SPEICHERN
+      </button>
+      <button onclick="closeSettingsModal()" style="background:#141826;border:1px solid #222b40;color:#94a3b8;padding:12px 22px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">
+        Abbrechen
+      </button>
+    </div>
+  </div>
+</div>
 
       <div style="font-size:10px;color:#64748b;font-weight:700;margin-bottom:6px;">GAMING &amp; ANIME VOREINSTELLUNGEN:</div>
       <div class="avatar-preset-grid" id="avatar-preset-container"></div>
@@ -910,11 +951,12 @@
 </div>
 
 <!-- PUBLIC USER PROFILE & GUESTBOOK SHOWCASE MODAL -->
-<div id="user-profile-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(8px);padding:20px;">
-  <div class="edit-lic-modal-box" style="width: 740px; max-width: 95%;">
+<!-- PUBLIC USER PROFILE & GUESTBOOK SHOWCASE MODAL -->
+<div id="user-profile-modal" style="display:none;position:fixed;inset:0;background:rgba(4,5,8,0.88);z-index:100000;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:20px;">
+  <div class="edit-lic-modal-box" style="width: 740px; max-width: 95%; background: linear-gradient(170deg, #111524 0%, #080a10 100%); border: 1px solid #e5a93c; border-radius: 18px; padding: 26px 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 30px rgba(229,169,60,0.2); max-height: 90vh; overflow-y: auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
       <div style="font-size:11px;color:#e5a93c;font-weight:900;letter-spacing:1px;text-transform:uppercase;">
-        ACCOUNT PROFILE &amp; GÃ„STEBUCH
+        ACCOUNT PROFIL &amp; G&Auml;STEBUCH
       </div>
       <button onclick="closeProfileModal()" style="background:none;border:none;color:#64748b;font-size:24px;cursor:pointer;line-height:1;">&times;</button>
     </div>
@@ -928,7 +970,7 @@
       <div style="flex:1;min-width:220px;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <h2 id="profile-modal-username" style="color:#ffffff;font-size:20px;font-weight:900;letter-spacing:0.5px;margin:0;">User</h2>
-          <span id="profile-modal-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:3px 10px;border-radius:5px;font-size:10px;font-weight:900;">&#128081; Inhaber</span>
+          <span id="profile-modal-badge" class="badge-rank badge-rank-admin">&#128081; INHABER</span>
         </div>
         
         <p id="profile-modal-bio" style="font-size:12px;color:#cbd5e1;margin-top:6px;line-height:1.4;background:rgba(0,0,0,0.25);padding:8px 12px;border-radius:6px;border-left:3px solid #e5a93c;">
@@ -936,11 +978,36 @@
         </p>
 
         <div style="display:flex;align-items:center;gap:14px;margin-top:10px;font-size:10.5px;color:#64748b;flex-wrap:wrap;">
-          <div><span style="color:#94a3b8;">ðŸ“… Mitglied seit:</span> <b id="profile-modal-joined" style="color:#f8fafc;">-</b></div>
-          <div><span style="color:#94a3b8;">ðŸ’¬ Discord:</span> <b id="profile-modal-discord" style="color:#e5a93c;">-</b></div>
-          <div><span style="color:#94a3b8;">ðŸ“ Configs:</span> <b id="profile-modal-cfg-count" style="color:#10b981;">0</b></div>
+          <div><span style="color:#94a3b8;">&#128197; Mitglied seit:</span> <b id="profile-modal-joined" style="color:#f8fafc;">-</b></div>
+          <div><span style="color:#94a3b8;">&#128172; Discord:</span> <b id="profile-modal-discord" style="color:#e5a93c;">-</b></div>
+          <div><span style="color:#94a3b8;">&#128193; Configs:</span> <b id="profile-modal-cfg-count" style="color:#10b981;">0</b></div>
+          <div><span style="color:#94a3b8;">&#127916; Clips:</span> <b id="profile-modal-clips-count" style="color:#e879f9;">0</b></div>
         </div>
       </div>
+    </div>
+
+    <!-- GUESTBOOK SECTION (G&Auml;STEBUCH) -->
+    <div style="background:#090b12;border:1px solid #1a2030;border-radius:12px;padding:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h4 style="color:#ffffff;font-size:13px;font-weight:900;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;margin:0;">
+          <span style="color:#e5a93c;">&#128221;</span> G&Auml;STEBUCH &amp; REPUTATION
+          <span id="profile-guestbook-count" style="background:#131828;color:#94a3b8;border:1px solid #202a40;padding:2px 8px;border-radius:10px;font-size:10px;">0 Eintr&auml;ge</span>
+        </h4>
+      </div>
+
+      <!-- WRITE GUESTBOOK ENTRY -->
+      <div style="display:flex;gap:10px;margin-bottom:16px;">
+        <input type="text" id="guestbook-input" placeholder="Hinterlasse einen G&auml;stebucheintrag auf diesem Profil... (Enter)" onkeydown="if(event.key==='Enter')submitGuestbookEntry()" style="flex:1;background:#111522;border:1px solid #212a40;color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:11.5px;outline:none;" />
+        <button onclick="submitGuestbookEntry()" id="guestbook-send-btn" class="upload-btn" style="width:auto;padding:10px 18px;font-size:11px;">
+          &#9998; EINTRAGEN
+        </button>
+      </div>
+
+      <!-- GUESTBOOK LIST -->
+      <div id="profile-guestbook-list" style="display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto;padding-right:4px;"></div>
+    </div>
+  </div>
+</div>
     </div>
 
     <!-- GUESTBOOK SECTION (GÃ„STEBUCH) -->
@@ -1157,13 +1224,30 @@
 
 <div id="main-panel">
   <div class="header">
-    <h1>HYSCHOOL ADMIN PANEL <span id="user-badge" style="background:#141724;color:#e5a93c;border:1px solid #272d40;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;">&#128081; INHABER (ADMIN)</span></h1>
-    <div style="display:flex;align-items:center;gap:12px;">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <h1 style="color:#ffffff;font-size:18px;font-weight:900;letter-spacing:1.5px;display:flex;align-items:center;gap:10px;margin:0;">
+        <span style="color:#e5a93c;">&#9889;</span> HYSCHOOL ADMIN PANEL
+      </h1>
+      <span id="user-badge" style="background:#141724;color:#e5a93c;border:1px solid #272d40;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;">&#128081; INHABER (ADMIN)</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <div class="status-indicator">
         <span class="blink-dot"></span>
         <span id="hdr-status">SYSTEM ONLINE</span>
       </div>
-      <button onclick="doLogout()" style="background:#141724;border:1px solid #272d40;color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:6px;">&#128682; LOGOUT</button>
+
+      <button onclick="openOwnProfileModal()" class="btn-nav-action" style="background:#121624;border:1px solid rgba(16,185,129,0.4);color:#10b981;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;">
+        <span>&#128100;</span> MEIN PROFIL
+      </button>
+
+      <button onclick="openSettingsModal()" class="btn-nav-action" style="background:#121624;border:1px solid rgba(229,169,60,0.4);color:#e5a93c;padding:7px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;">
+        <span>&#9881;</span> EINSTELLUNGEN
+      </button>
+
+      <button onclick="doLogout()" style="background:#141724;border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:7px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:.2s;">
+        <span>&#128682;</span> LOGOUT
+      </button>
     </div>
   </div>
 
