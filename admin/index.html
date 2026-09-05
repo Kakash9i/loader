@@ -1472,7 +1472,7 @@
     <!-- VIEW 2: PERMISSIONS -->
     <div id="view-permissions" style="display:none;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
-        <p style="font-size:12px;color:#94a3b8;margin:0;">Hier kannst du festlegen, welche Cheats für die jeweiligen License Keys f&#252;reigeschaltet sind.</p>
+        <p style="font-size:12px;color:#94a3b8;margin:0;">Hier kannst du festlegen, welche Cheats für die jeweiligen License Keys freigeschaltet sind.</p>
         <div style="display:flex;align-items:center;gap:10px;">
           <button onclick="saveUserPermissions()" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:9px 18px;border-radius:6px;font-size:12px;cursor:pointer;font-weight:900;box-shadow:0 4px 15px rgba(229,169,60,0.2);">💾 RECHTE SPEICHERN &amp; ANWENDEN</button>
         </div>
@@ -2131,7 +2131,7 @@ async function uploadFileToGitHub(path, contentB64, commitMsg) {
     const errData = await res.json().catch(() => ({}));
     const errMsg = (errData && errData.message) ? errData.message : "";
 
-    // Extract expected SHA f&#252;rom GitHub conflict message: "is at <remote_sha> but expected <old_sha>"
+    // Extract expected SHA from GitHub conflict message: "is at <remote_sha> but expected <old_sha>"
     const match = errMsg.match(/is at ([a-f0-9]{40})/i);
     if(match && match[1]) {
       sha = match[1];
@@ -2469,7 +2469,7 @@ function applyUserPermissions() {
         }
       });
 
-      dashCheats.innerHTML = gameBadges.length > 0 ? gameBadges.join(" ") : `<span style="color:#64748b;font-size:11px;">Keine Spiele f&#252;reigeschaltet</span>`;
+      dashCheats.innerHTML = gameBadges.length > 0 ? gameBadges.join(" ") : `<span style="color:#64748b;font-size:11px;">Keine Spiele freigeschaltet</span>`;
     } else {
       dashCheats.innerHTML = `<span class="tag-product">ALLE CHEATS</span>`;
     }
@@ -2786,11 +2786,11 @@ function fmtSize(b) {
 function handleDrop(ev, prefix) {
   ev.preventDefault();
   document.getElementById("dz-"+prefix).classList.remove("over");
-  addToList(prefix, Array.f&#252;rom(ev.dataTransfer.files));
+  addToList(prefix, Array.from(ev.dataTransfer.files));
 }
 
 function addFiles(inp, prefix) {
-  addToList(prefix, Array.f&#252;rom(inp.files));
+  addToList(prefix, Array.from(inp.files));
   inp.value = "";
 }
 
@@ -2819,7 +2819,7 @@ function renderFileList(prefix) {
 
 // GITHUB CHEATS SYNC
 async function loadCheats() {
-  // 1. Instant load f&#252;rom local cache if available
+  // 1. Instant load from local cache if available
   try {
     const cached = localStorage.getItem("hyschool_cheats_cache");
     if(cached) {
@@ -2830,7 +2830,7 @@ async function loadCheats() {
   const token = getToken();
   let data = null;
 
-  // 2. Fetch directly f&#252;rom RAW_BASE or API_BASE
+  // 2. Fetch directly from RAW_BASE or API_BASE
   try {
     const rawRes = await fetch(`${RAW_BASE}/cheats.json?nc=${Date.now()}`, {
       cache: "no-store",
@@ -3268,7 +3268,7 @@ async function loadLiveLogs(silent=false) {
 
   initUserLogsCache();
 
-  // 1. Instant render f&#252;rom local cache if we have previous data
+  // 1. Instant render from local cache if we have previous data
   if(ALL_USER_LOGS.length === 0 && Object.keys(LOG_ENTRIES_CACHE).length > 0) {
     ALL_USER_LOGS = Object.values(LOG_ENTRIES_CACHE);
     filterUserLogs();
@@ -3568,7 +3568,7 @@ async function loadUserPermissions() {
     await loadLicenses(true);
   }
 
-  // 1. Initial render f&#252;rom cache if available for instant responsiveness
+  // 1. Initial render from cache if available for instant responsiveness
   try {
     const cached = localStorage.getItem("hyschool_perms_cache");
     if(cached) {
@@ -3580,7 +3580,7 @@ async function loadUserPermissions() {
   const token = getToken();
   let loadedPerms = null;
 
-  // 2. Fetch f&#252;resh live data f&#252;rom GitHub API
+  // 2. Fetch fresh live data from GitHub API
   try {
     const res = await fetch(`${API_BASE}/permissions.json?nc=${Date.now()}_${Math.random()}`, {
       cache: "no-store",
@@ -3662,7 +3662,7 @@ function renderPermissionsRows() {
   }).join("");
 }
 
-async function saveUserPermissions(f&#252;romDom = true) {
+async function saveUserPermissions(fromDom = true) {
   if(!CURRENT_USER.is_admin && !CURRENT_USER.permissions.can_edit_keys) {
     showToast("Keine Berechtigung zum Bearbeiten von Cheat-Permissions!", "err");
     return;
@@ -3693,7 +3693,7 @@ async function saveUserPermissions(f&#252;romDom = true) {
 
     let valChecked, apexChecked, tftChecked, narChecked, cocChecked;
 
-    if(f&#252;romDom && canEditThisKey) {
+    if(fromDom && canEditThisKey) {
       valChecked = document.getElementById(`perm-${k}-valorant`) ? document.getElementById(`perm-${k}-valorant`).checked : (USER_PERMISSIONS[k] ? USER_PERMISSIONS[k].valorant === true : defPerms.valorant);
       apexChecked = document.getElementById(`perm-${k}-apex`) ? document.getElementById(`perm-${k}-apex`).checked : (USER_PERMISSIONS[k] ? USER_PERMISSIONS[k].apex === true : defPerms.apex);
       tftChecked = document.getElementById(`perm-${k}-tft_helper`) ? document.getElementById(`perm-${k}-tft_helper`).checked : (USER_PERMISSIONS[k] ? USER_PERMISSIONS[k].tft_helper === true : defPerms.tft_helper);
@@ -3716,7 +3716,7 @@ async function saveUserPermissions(f&#252;romDom = true) {
       coc: cocChecked
     };
 
-    if(f&#252;romDom) {
+    if(fromDom) {
       const lic = ALL_LICENSES.find(l => l.key === k);
       if (lic) {
         const activeCheats = [];
@@ -3754,11 +3754,11 @@ async function saveUserPermissions(f&#252;romDom = true) {
 
     USER_PERMISSIONS = newPerms;
 
-    if (licenseChangesMade && f&#252;romDom) {
+    if (licenseChangesMade && fromDom) {
       await saveLicenses();
     }
 
-    if(f&#252;romDom) {
+    if(fromDom) {
       showToast("Key-Berechtigungen & Lizenz-Spiele erfolgreich synchronisiert!", "ok");
     }
   } catch(e) {
@@ -3808,7 +3808,7 @@ function updateBatchDeleteBtn() {
 
   if(selectAllCb) {
     const visibleCheckboxes = document.querySelectorAll(".lic-row-cb:not(:disabled)");
-    selectAllCb.checked = visibleCheckboxes.length > 0 && Array.f&#252;rom(visibleCheckboxes).every(cb => cb.checked);
+    selectAllCb.checked = visibleCheckboxes.length > 0 && Array.from(visibleCheckboxes).every(cb => cb.checked);
   }
 }
 
@@ -3842,7 +3842,7 @@ async function deleteSelectedLicenses() {
   }
 
   // Exclude protected admin account if user is not admin
-  const keysToDelete = Array.f&#252;rom(SELECTED_LIC_KEYS).filter(k => CURRENT_USER.is_admin || !isAdminAccountKey(k));
+  const keysToDelete = Array.from(SELECTED_LIC_KEYS).filter(k => CURRENT_USER.is_admin || !isAdminAccountKey(k));
   if(keysToDelete.length === 0) {
     alert("Die ausgewählten Keys gehören zum geschützten Admin-Account und können nicht gelöscht werden!");
     return;
@@ -3896,7 +3896,7 @@ function generateLicenseString(prodCode, durationStr) {
 async function loadLicenses(silent=false) {
   const tbody = document.getElementById("licenses-table-body");
   
-  // Instant load f&#252;rom localStorage cache if present
+  // Instant load from localStorage cache if present
   try {
     const cached = localStorage.getItem("hyschool_licenses_cache");
     if(cached && ALL_LICENSES.length === 0) {
@@ -4420,7 +4420,7 @@ function openEditLicModal(key) {
 
     // Filter duration options based on edit_max_duration
     const maxEditDays = (!isAdmin && perms.edit_max_duration && perms.edit_max_duration !== "all") ? parseInt(perms.edit_max_duration, 10) : 999999;
-    Array.f&#252;rom(durSelect.options).forEach(opt => {
+    Array.from(durSelect.options).forEach(opt => {
       if(opt.value === "lifetime") {
         opt.disabled = maxEditDays < 999999;
       } else {
@@ -4473,7 +4473,7 @@ function onEditModalDurationChange() {
   if(!isNaN(days) && days > 0) {
     const expInput = document.getElementById("edit-lic-expires");
     let baseDate = new Date();
-    // If the key has a first_used_at timestamp, calculate f&#252;rom that start date
+    // If the key has a first_used_at timestamp, calculate from that start date
     if(_editingLicKey) {
       const lic = ALL_LICENSES.find(l => l.key === _editingLicKey);
       if(lic && lic.first_used_at) {
@@ -4843,7 +4843,7 @@ async function loadStaffList(silent=false) {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#e5a93c;padding:24px;">Lade Mitarbeiter...</td></tr>`;
   }
 
-  // 1. First load f&#252;rom localStorage cache if available
+  // 1. First load from localStorage cache if available
   try {
     const cached = localStorage.getItem("hyschool_staff_cache");
     if(cached) {
@@ -4858,7 +4858,7 @@ async function loadStaffList(silent=false) {
   const token = getToken();
   let loadedStaff = null;
 
-  // 2. Fetch f&#252;rom GitHub API
+  // 2. Fetch from GitHub API
   try {
     const res = await fetch(`${API_BASE}/staff.json?nc=${Date.now()}`, {
       cache: "no-store",
@@ -5251,7 +5251,7 @@ async function loadTeamChat(silent = false, manualToast = false) {
   const wrap = document.getElementById("chat-messages-wrap");
   if(!wrap) return;
 
-  // 1. Initial render f&#252;rom local cache if we have no messages yet
+  // 1. Initial render from local cache if we have no messages yet
   if(ALL_CHAT_MESSAGES.length === 0) {
     try {
       const cached = localStorage.getItem("hyschool_chat_cache");
@@ -5305,7 +5305,7 @@ async function loadTeamChat(silent = false, manualToast = false) {
     ALL_CHAT_MESSAGES.forEach(m => {
       if(m && m.id) map.set(m.id, m);
     });
-    ALL_CHAT_MESSAGES = Array.f&#252;rom(map.values()).sort((a,b) => (a.timestamp || 0) - (b.timestamp || 0));
+    ALL_CHAT_MESSAGES = Array.from(map.values()).sort((a,b) => (a.timestamp || 0) - (b.timestamp || 0));
     try { localStorage.setItem("hyschool_chat_cache", JSON.stringify(ALL_CHAT_MESSAGES)); } catch(_) {}
     renderChatMessages();
     if(manualToast) showToast("Chat aktualisiert!", "ok");
@@ -5436,7 +5436,7 @@ async function sendChatMessage() {
             const map = new Map();
             remoteList.forEach(m => { if(m && m.id) map.set(m.id, m); });
             ALL_CHAT_MESSAGES.forEach(m => { if(m && m.id) map.set(m.id, m); });
-            ALL_CHAT_MESSAGES = Array.f&#252;rom(map.values()).sort((a,b) => (a.timestamp || 0) - (b.timestamp || 0));
+            ALL_CHAT_MESSAGES = Array.from(map.values()).sort((a,b) => (a.timestamp || 0) - (b.timestamp || 0));
           }
         }
       }
@@ -5825,7 +5825,7 @@ async function deleteGuestbookEntry(entryId) {
   try {
     const fullJson = JSON.stringify(USER_PROFILES, null, 2);
     const finalB64 = utf8_to_b64(fullJson);
-    await uploadFileToGitHub("profiles.json", finalB64, `Delete guestbook entry f&#252;rom ${_activeProfileTarget}`);
+    await uploadFileToGitHub("profiles.json", finalB64, `Delete guestbook entry from ${_activeProfileTarget}`);
   } catch(_) {}
 }
 // ================================================================
@@ -5886,7 +5886,7 @@ function formatBytes(bytes, decimals = 2) {
 async function loadUserConfigs(silent = false, manualToast = false) {
   const tbody = document.getElementById("configs-table-body");
 
-  // 1. Initial render f&#252;rom local cache
+  // 1. Initial render from local cache
   if (ALL_CONFIGS.length === 0) {
     try {
       const cached = localStorage.getItem("hyschool_configs_cache");
@@ -6100,7 +6100,7 @@ async function uploadUserConfig() {
                 const map = new Map();
                 remoteList.forEach(c => { if(c && c.id) map.set(c.id, c); });
                 ALL_CONFIGS.forEach(c => { if(c && c.id) map.set(c.id, c); });
-                ALL_CONFIGS = Array.f&#252;rom(map.values());
+                ALL_CONFIGS = Array.from(map.values());
               }
             }
           }
@@ -6716,8 +6716,8 @@ function renderActiveAdminTicketRoom(t) {
 function insertStaffMacro(type) {
     const inp = document.getElementById('admin-ticket-input');
     if (!inp) return;
-    if (type === 'f&#252;reigeschaltet') {
-        inp.value = 'Du wurdest erfolgreich f&#252;reigeschaltet! Viel Spaß mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.';
+    if (type === 'freigeschaltet') {
+        inp.value = 'Du wurdest erfolgreich freigeschaltet! Viel Spaß mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.';
     } else if (type === 'hwid') {
         inp.value = 'Dein HWID-Reset wurde erfolgreich durchgeführt. Du kannst dich nun auf deinem Gerät im Loader einloggen.';
     } else if (type === 'antivirus') {
