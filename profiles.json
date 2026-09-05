@@ -2,6 +2,9 @@
   "marc": {
     "username": "marc",
     "rank": [
+      "admin",
+      "co-admin",
+      "developer",
       "donator"
     ]
   }
