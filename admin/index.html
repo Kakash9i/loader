@@ -7,7 +7,358 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>HYSCHOOL ADMIN PANEL</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
+// ================================================================
+// SUPPORT TICKETS SYSTEM (ADMIN & STAFF)
+// ================================================================
+let ALL_SUPPORT_TICKETS = [];
+let ACTIVE_ADMIN_TICKET_ID = null;
+let _activeChatSubTab = 'community'; // 'community' | 'support'
+
+function switchChatSubTab(tab) {
+  _activeChatSubTab = tab;
+  const btnComm = document.getElementById('chat-subtab-comm');
+  const btnSupp = document.getElementById('chat-subtab-supp');
+  const viewComm = document.getElementById('view-community-chat');
+  const viewSupp = document.getElementById('view-support-tickets');
+  const delBtn = document.getElementById('del-chat-btn');
+
+  if(tab === 'community') {
+    if(btnComm) {
+      btnComm.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
+      btnComm.style.color = '#0b0c10';
+      btnComm.style.fontWeight = '900';
+    }
+    if(btnSupp) {
+      btnSupp.style.background = 'transparent';
+      btnSupp.style.color = '#94a3b8';
+      btnSupp.style.fontWeight = '800';
+    }
+    if(viewComm) viewComm.style.display = 'block';
+    if(viewSupp) viewSupp.style.display = 'none';
+    if(delBtn) delBtn.style.display = 'inline-block';
+    loadTeamChat();
+  } else {
+    if(btnComm) {
+      btnComm.style.background = 'transparent';
+      btnComm.style.color = '#94a3b8';
+      btnComm.style.fontWeight = '800';
+    }
+    if(btnSupp) {
+      btnSupp.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
+      btnSupp.style.color = '#0b0c10';
+      btnSupp.style.fontWeight = '900';
+    }
+    if(viewComm) viewComm.style.display = 'none';
+    if(viewSupp) viewSupp.style.display = 'block';
+    if(delBtn) delBtn.style.display = 'none';
+    loadSupportTickets();
+  }
+}
+
+function refreshActiveChatTab() {
+  if(_activeChatSubTab === 'community') {
+    loadTeamChat(false, true);
+  } else {
+    loadSupportTickets(false, true);
+  }
+}
+
+async function loadSupportTickets(silent = false, manualToast = false) {
+  try {
+    const cached = localStorage.getItem('hyschool_tickets_cache');
+    if(cached) {
+      ALL_SUPPORT_TICKETS = JSON.parse(cached);
+      updateOpenTicketsBadge();
+      renderAdminTicketsList();
+      if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
+    }
+  } catch(_) {}
+
+  const token = getToken();
+  try {
+    const res = await fetch(`${API_BASE}/tickets.json?nc=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
+    });
+    if(res.ok) {
+      const info = await res.json();
+      if(info && info.content) {
+        const remote = JSON.parse(b64_to_utf8(info.content));
+        if(Array.isArray(remote)) {
+          ALL_SUPPORT_TICKETS = remote;
+          try { localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS)); } catch(_) {}
+          updateOpenTicketsBadge();
+          renderAdminTicketsList();
+          if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
+          if(manualToast) showToast('Support Tickets aktualisiert!', 'ok');
+        }
+      }
+    }
+  } catch(e) {
+    if(!silent) console.error('Tickets Load Err:', e);
+  }
+}
+
+function updateOpenTicketsBadge() {
+  const badge = document.getElementById('admin-open-tickets-badge');
+  if(!badge) return;
+  const openCount = ALL_SUPPORT_TICKETS.filter(t => t.status === 'open').length;
+  if(openCount > 0) {
+    badge.textContent = openCount;
+    badge.style.display = 'inline-block';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function renderAdminTicketsList() {
+  const container = document.getElementById('admin-ticket-list');
+  if(!container) return;
+  const filter = (document.getElementById('admin-ticket-filter') || {}).value || 'open';
+
+  let filtered = ALL_SUPPORT_TICKETS.slice().reverse();
+  if(filter === 'open') filtered = filtered.filter(t => t.status === 'open');
+  else if(filter === 'claimed') filtered = filtered.filter(t => t.status === 'claimed');
+  else if(filter === 'closed') filtered = filtered.filter(t => t.status === 'closed');
+
+  if(filtered.length === 0) {
+    container.innerHTML = `<div style="text-align:center;color:#64748b;padding:30px;font-size:11px;">Keine Tickets in dieser Kategorie.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(t => {
+    const isSelected = t.id === ACTIVE_ADMIN_TICKET_ID;
+    const isClaimedByMe = t.claimedBy === CURRENT_USER.name;
+    const avatar = getAvatarUrl(t.customer);
+
+    let statusHtml = '';
+    if(t.status === 'open') {
+      statusHtml = `<span style="background:rgba(244,63,94,0.15);color:#f43f5e;border:1px solid rgba(244,63,94,0.3);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#9203; OFFEN</span>`;
+    } else if(t.status === 'claimed') {
+      statusHtml = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#128737; ${escapeHtml(t.claimedBy || 'Staff')}</span>`;
+    } else {
+      statusHtml = `<span style="background:rgba(100,116,139,0.2);color:#94a3b8;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;">&#128274; GESCHLOSSEN</span>`;
+    }
+
+    return `
+      <div onclick="selectAdminTicket('${t.id}')" style="background:${isSelected ? '#141a29' : '#0c0f17'};border:1px solid ${isSelected ? '#e5a93c' : '#1a2234'};padding:10px 12px;border-radius:8px;cursor:pointer;transition:.2s;box-shadow:${isSelected ? '0 0 12px rgba(229,169,60,0.2)' : 'none'};" onmouseover="if(!${isSelected})this.style.borderColor='#28344e'" onmouseout="if(!${isSelected})this.style.borderColor='#1a2234'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <img src="${avatar}" style="width:20px;height:20px;border-radius:4px;object-fit:cover;">
+            <b style="color:#ffffff;font-size:11.5px;">${escapeHtml(t.customer)}</b>
+          </div>
+          ${statusHtml}
+        </div>
+        <div style="font-size:11px;color:#cbd5e1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.topic || 'Support Anfrage')}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:9.5px;color:#64748b;">
+          <span>&#127918; ${escapeHtml(t.game || 'Allgemein')}</span>
+          <span>${t.createdAt || ''}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectAdminTicket(ticketId) {
+  ACTIVE_ADMIN_TICKET_ID = ticketId;
+  renderAdminTicketsList();
+  renderActiveAdminTicket();
+}
+
+function renderActiveAdminTicket() {
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
+  const badgeEl = document.getElementById('admin-ticket-badge');
+  const titleEl = document.getElementById('admin-ticket-title');
+  const actionsEl = document.getElementById('admin-ticket-actions');
+  const wrapEl = document.getElementById('admin-ticket-messages-wrap');
+  const inputBar = document.getElementById('admin-ticket-input-bar');
+
+  if(!t) {
+    if(badgeEl) badgeEl.textContent = 'KEIN TICKET AUSGEW&Auml;HLT';
+    if(titleEl) titleEl.textContent = 'W&auml;hle links ein Ticket aus';
+    if(actionsEl) actionsEl.innerHTML = '';
+    if(wrapEl) wrapEl.innerHTML = `<div style="text-align:center;color:#64748b;padding:80px 20px;font-size:12px;">W&auml;hle links ein Support-Ticket aus.</div>`;
+    if(inputBar) inputBar.style.display = 'none';
+    return;
+  }
+
+  // Header update
+  if(badgeEl) {
+    if(t.status === 'open') {
+      badgeEl.innerHTML = `&#9203; OFFENES TICKET`;
+      badgeEl.style.color = '#f43f5e';
+      badgeEl.style.background = 'rgba(244,63,94,0.15)';
+      badgeEl.style.borderColor = 'rgba(244,63,94,0.4)';
+    } else if(t.status === 'claimed') {
+      badgeEl.innerHTML = `&#128737; IN BEARBEITUNG (${escapeHtml(t.claimedBy || 'Staff')})`;
+      badgeEl.style.color = '#e5a93c';
+      badgeEl.style.background = 'rgba(229,169,60,0.15)';
+      badgeEl.style.borderColor = 'rgba(229,169,60,0.4)';
+    } else {
+      badgeEl.innerHTML = `&#128274; GESCHLOSSEN`;
+      badgeEl.style.color = '#94a3b8';
+      badgeEl.style.background = 'rgba(100,116,139,0.2)';
+      badgeEl.style.borderColor = 'rgba(100,116,139,0.4)';
+    }
+  }
+
+  if(titleEl) {
+    titleEl.innerHTML = `${escapeHtml(t.topic)} <span style="font-size:11px;color:#94a3b8;font-weight:normal;">(${escapeHtml(t.game || 'Allgemein')}) - Kunde: <b style="color:#fff;">${escapeHtml(t.customer)}</b></span>`;
+  }
+
+  // Actions
+  let actHtml = '';
+  if(t.status === 'open') {
+    actHtml += `<button onclick="claimSupportTicket('${t.id}')" style="background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff;padding:6px 14px;border-radius:6px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 0 10px rgba(16,185,129,0.3);">&#128737; SUPPORT ANNEHMEN</button>`;
+  } else if(t.status === 'claimed') {
+    actHtml += `<button onclick="closeSupportTicket('${t.id}')" style="background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.4);color:#f43f5e;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">&#128274; SCHLIESSEN</button>`;
+  }
+  actHtml += `<button onclick="deleteSupportTicket('${t.id}')" style="background:#141724;border:1px solid #28344e;color:#64748b;padding:6px 10px;border-radius:6px;font-size:11px;cursor:pointer;">&#128465;</button>`;
+  if(actionsEl) actionsEl.innerHTML = actHtml;
+
+  // Render Messages
+  const msgs = t.messages || [];
+  let msgsHtml = `
+    <!-- INITIAL PROBLEM CARD -->
+    <div style="background:#0f1422;border:1px solid #e5a93c;border-radius:10px;padding:14px 16px;margin-bottom:8px;box-shadow:0 0 15px rgba(229,169,60,0.15);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="color:#e5a93c;font-size:13px;">&#128172;</span>
+          <b style="color:#f8fafc;font-size:12px;">Problembeschreibung von ${escapeHtml(t.customer)}</b>
+        </div>
+        <span style="color:#64748b;font-size:10px;">${t.createdAt || ''}</span>
+      </div>
+      <p style="color:#cbd5e1;font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap;">${escapeHtml(t.description || 'Keine Beschreibung angegeben.')}</p>
+    </div>
+  `;
+
+  msgsHtml += msgs.map(m => {
+    const isMe = m.user === CURRENT_USER.name;
+    const isStaffMsg = m.is_staff || m.role === 'inhaber' || m.role === 'staff' || m.user === 'Admin' || m.user === 'Kovak';
+    const avatar = getAvatarUrl(m.user);
+
+    return `
+      <div style="display:flex;gap:12px;align-items:flex-start;${isMe ? 'flex-direction:row-reverse;' : ''}">
+        <div style="width:34px;height:34px;border-radius:8px;border:1px solid ${isStaffMsg ? '#e5a93c' : '#28344e'};overflow:hidden;flex-shrink:0;">
+          <img src="${avatar}" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div style="max-width:75%;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;${isMe ? 'flex-direction:row-reverse;' : ''}">
+            <b style="color:#fff;font-size:11.5px;">${escapeHtml(m.user)}</b>
+            ${getRankBadge(m.user, m.rank)}
+            <span style="font-size:10px;color:#64748b;">${m.time || ''}</span>
+          </div>
+          <div style="background:${isMe ? 'linear-gradient(135deg, rgba(229,169,60,0.2) 0%, rgba(245,158,11,0.1) 100%)' : '#111524'};border:1px solid ${isMe ? 'rgba(229,169,60,0.4)' : '#1e283e'};color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.4;white-space:pre-wrap;">
+            ${escapeHtml(m.text)}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if(wrapEl) {
+    wrapEl.innerHTML = msgsHtml;
+    wrapEl.scrollTop = wrapEl.scrollHeight;
+  }
+
+  if(inputBar) {
+    inputBar.style.display = t.status === 'closed' ? 'none' : 'flex';
+  }
+}
+
+async function claimSupportTicket(ticketId) {
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
+  if(!t) return;
+
+  t.status = 'claimed';
+  t.claimedBy = CURRENT_USER.name || 'Admin';
+  t.claimedByRank = CURRENT_USER.role || 'inhaber';
+
+  if(!t.messages) t.messages = [];
+  t.messages.push({
+    id: 'tmsg_' + Date.now(),
+    user: CURRENT_USER.name || 'Admin',
+    rank: CURRENT_USER.role || 'inhaber',
+    is_staff: true,
+    text: `Hallo ${t.customer}! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?`,
+    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
+  });
+
+  renderActiveAdminTicket();
+  renderAdminTicketsList();
+  await saveTicketsToGitHub(`Ticket [${t.topic}] übernommen von ${CURRENT_USER.name}`);
+  showToast(`Ticket erfolgreich übernommen!`, 'ok');
+}
+
+async function closeSupportTicket(ticketId) {
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
+  if(!t) return;
+  if(!confirm(`Möchtest du das Ticket '${t.topic}' von ${t.customer} wirklich schließen?`)) return;
+
+  t.status = 'closed';
+  t.closedAt = new Date().toLocaleDateString('de-DE');
+
+  renderActiveAdminTicket();
+  renderAdminTicketsList();
+  await saveTicketsToGitHub(`Ticket [${t.topic}] geschlossen von ${CURRENT_USER.name}`);
+  showToast('Ticket geschlossen!', 'ok');
+}
+
+async function deleteSupportTicket(ticketId) {
+  if(!CURRENT_USER.is_admin) {
+    alert('Nur der Inhaber darf Tickets löschen!');
+    return;
+  }
+  if(!confirm('Ticket wirklich unwiderruflich löschen?')) return;
+
+  ALL_SUPPORT_TICKETS = ALL_SUPPORT_TICKETS.filter(x => x.id !== ticketId);
+  ACTIVE_ADMIN_TICKET_ID = null;
+  renderActiveAdminTicket();
+  renderAdminTicketsList();
+  await saveTicketsToGitHub(`Ticket gelöscht von ${CURRENT_USER.name}`);
+  showToast('Ticket gelöscht!', 'ok');
+}
+
+async function sendTicketMessageAdmin() {
+  const inp = document.getElementById('admin-ticket-input');
+  if(!inp) return;
+  const text = inp.value.trim();
+  if(!text || !ACTIVE_ADMIN_TICKET_ID) return;
+
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
+  if(!t) return;
+
+  const newMsg = {
+    id: 'tmsg_' + Date.now(),
+    user: CURRENT_USER.name || 'Admin',
+    rank: CURRENT_USER.role || 'inhaber',
+    is_staff: true,
+    text: text,
+    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
+  };
+
+  if(!t.messages) t.messages = [];
+  t.messages.push(newMsg);
+  inp.value = '';
+
+  renderActiveAdminTicket();
+  await saveTicketsToGitHub(`Ticket Reply in [${t.topic}] von ${CURRENT_USER.name}`);
+}
+
+async function saveTicketsToGitHub(commitMsg) {
+  try {
+    localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS));
+    const fullJson = JSON.stringify(ALL_SUPPORT_TICKETS, null, 2);
+    const finalB64 = utf8_to_b64(fullJson);
+    await uploadFileToGitHub('tickets.json', finalB64, commitMsg);
+  } catch(e) {
+    console.error('Save Tickets Err:', e);
+    showToast('Tickets lokal gespeichert (Cloud-Sync Fehler)', 'err');
+  }
+}
+
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1568,49 +1919,93 @@
     </div>
   </div>
 
-  <!-- TAB 6: CHAT -->
+  <!-- TAB 6: CHAT & SUPPORT -->
   <div class="tab-content" id="tc-6">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:12px;">
-      <div>
-        <div class="section-title" style="margin-bottom:0;font-size:13px;color:#f8fafc;display:flex;align-items:center;gap:8px;">
-          <span>💬</span> CHAT — LIVE COMMUNITY &amp; TEAM CHAT
-          <span style="background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:12px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:#10b981;border-radius:50%;"></span> LIVE</span>
-        </div>
+      <!-- SUB CHANNELS SWITCHER -->
+      <div style="display:flex;gap:8px;background:#0d1017;padding:4px;border-radius:10px;border:1px solid #1c2235;">
+        <button id="chat-subtab-comm" onclick="switchChatSubTab('community')" style="background:linear-gradient(135deg,#e5a93c,#c68924);color:#0b0c10;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
+          <span>&#128172;</span> COMMUNITY CHAT
+        </button>
+        <button id="chat-subtab-supp" onclick="switchChatSubTab('support')" style="background:transparent;color:#94a3b8;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
+          <span>&#127915;</span> SUPPORT TICKETS <span id="admin-open-tickets-badge" style="background:#f43f5e;color:#fff;font-size:9px;padding:2px 6px;border-radius:10px;font-weight:900;display:none;">0</span>
+        </button>
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;">
-        <button onclick="loadTeamChat(false, true)" style="background:#141724;border:1px solid #1f2538;color:#f8fafc;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;">🔄 AKTUALISIEREN</button>
-        <button id="del-chat-btn" onclick="clearTeamChat()" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;">🗑 CHAT LEEREN</button>
+        <button onclick="refreshActiveChatTab()" style="background:#141724;border:1px solid #1f2538;color:#f8fafc;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;display:flex;align-items:center;gap:6px;">&#128260; AKTUALISIEREN</button>
+        <button id="del-chat-btn" onclick="clearTeamChat()" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#f43f5e;padding:9px 16px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:800;">&#128465; CHAT LEEREN</button>
       </div>
     </div>
 
-    <!-- CHAT BOX CONTAINER -->
-    <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;height:560px;max-width:100%;box-shadow:0 12px 36px rgba(0,0,0,0.6);overflow:hidden;">
-      <!-- CHAT HEADER BAR -->
-      <div style="padding:12px 20px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:10px;height:10px;background:#10b981;border-radius:50%;box-shadow:0 0 8px #10b981;"></div>
-          <span style="font-size:12px;font-weight:800;color:#f8fafc;letter-spacing:0.5px;">COMMUNITY &amp; TEAM CHANNEL</span>
-          <span id="chat-count-badge" style="font-size:10px;background:#161c2c;color:#94a3b8;padding:2px 8px;border-radius:10px;border:1px solid #232b40;font-weight:700;">0 Nachrichten</span>
+    <!-- VIEW 1: COMMUNITY CHAT -->
+    <div id="view-community-chat" style="display:block;">
+      <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;height:560px;max-width:100%;box-shadow:0 12px 36px rgba(0,0,0,0.6);overflow:hidden;">
+        <div style="padding:12px 20px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;background:#10b981;border-radius:50%;box-shadow:0 0 8px #10b981;"></div>
+            <span style="font-size:12px;font-weight:800;color:#f8fafc;letter-spacing:0.5px;">COMMUNITY &amp; TEAM CHANNEL</span>
+            <span id="chat-count-badge" style="font-size:10px;background:#161c2c;color:#94a3b8;padding:2px 8px;border-radius:10px;border:1px solid #232b40;font-weight:700;">0 Nachrichten</span>
+          </div>
+          <div style="font-size:11px;color:#64748b;font-weight:600;">Echtzeit-Synchronisierung aktiv</div>
         </div>
-        <div style="font-size:11px;color:#64748b;font-weight:600;">Echtzeit-Synchronisierung aktiv</div>
+        <div id="chat-messages-wrap" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top, #111420 0%, #0a0c13 100%);">
+          <div style="text-align:center;color:#64748b;padding:30px;font-size:12px;">Lade Chat-Nachrichten...</div>
+        </div>
+        <div style="padding:14px 20px;background:#0d1017;border-top:1px solid #1c2235;display:flex;gap:12px;align-items:center;">
+          <input type="text" id="chat-input" placeholder="Schreibe eine Nachricht an alle Kunden &amp; Mitarbeiter..." onkeydown="if(event.key==='Enter')sendChatMessage()" style="flex:1;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:12px 18px;border-radius:8px;font-size:12px;font-weight:500;outline:none;transition:border .2s;" onfocus="this.style.borderColor='#e5a93c'" onblur="this.style.borderColor='#232b40'" />
+          <button onclick="sendChatMessage()" id="chat-send-btn" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:12px 24px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 15px rgba(229,169,60,0.25);display:flex;align-items:center;gap:6px;transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+            <span>&#10148;</span> SENDEN
+          </button>
+        </div>
       </div>
+    </div>
 
-      <!-- MESSAGES SCROLL AREA -->
-      <div id="chat-messages-wrap" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top, #111420 0%, #0a0c13 100%);">
-        <div style="text-align:center;color:#64748b;padding:30px;font-size:12px;">Lade Chat-Nachrichten...</div>
-      </div>
+    <!-- VIEW 2: SUPPORT TICKETS (ADMIN & MITARBEITER) -->
+    <div id="view-support-tickets" style="display:none;">
+      <div style="display:grid;grid-template-columns:320px 1fr;gap:16px;height:560px;">
+        <!-- TICKET LIST SIDEBAR -->
+        <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="padding:12px 16px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
+            <b style="color:#f8fafc;font-size:12px;letter-spacing:0.5px;">&#127915; TICKET QUEUE</b>
+            <select id="admin-ticket-filter" onchange="renderAdminTicketsList()" style="background:#131722;border:1px solid #232b40;color:#e5a93c;font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;outline:none;">
+              <option value="all">Alle Tickets</option>
+              <option value="open" selected>Offene (Waiting)</option>
+              <option value="claimed">In Bearbeitung</option>
+              <option value="closed">Geschlossen</option>
+            </select>
+          </div>
+          <div id="admin-ticket-list" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;">
+            <div style="text-align:center;color:#64748b;padding:30px;font-size:11px;">Lade Tickets...</div>
+          </div>
+        </div>
 
-      <!-- INPUT BAR -->
-      <div style="padding:14px 20px;background:#0d1017;border-top:1px solid #1c2235;display:flex;gap:12px;align-items:center;">
-        <input type="text" id="chat-input" placeholder="Schreibe eine Nachricht in den Chat... (Enter zum Senden)" onkeydown="if(event.key==='Enter')sendChatMessage()" style="flex:1;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:12px 18px;border-radius:8px;font-size:12px;font-weight:500;outline:none;transition:border .2s;" onfocus="this.style.borderColor='#e5a93c'" onblur="this.style.borderColor='#232b40'" />
-        <button onclick="sendChatMessage()" id="chat-send-btn" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:12px 24px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 15px rgba(229,169,60,0.25);display:flex;align-items:center;gap:6px;transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
-          <span>⚡</span> SENDEN
-        </button>
+        <!-- TICKET CHAT / DETAIL WORKSPACE -->
+        <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.6);">
+          <div id="admin-active-ticket-header" style="padding:12px 20px;background:#0e111a;border-bottom:1px solid #1c2235;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span id="admin-ticket-badge" style="font-size:10px;background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:6px;font-weight:900;">KEIN TICKET AUSGEW&Auml;HLT</span>
+              <b id="admin-ticket-title" style="color:#ffffff;font-size:13px;">W&auml;hle links ein Ticket aus</b>
+            </div>
+            <div id="admin-ticket-actions" style="display:flex;gap:8px;"></div>
+          </div>
+
+          <!-- TICKET MESSAGES -->
+          <div id="admin-ticket-messages-wrap" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top, #111420 0%, #0a0c13 100%);">
+            <div style="text-align:center;color:#64748b;padding:80px 20px;font-size:12px;">W&auml;hle links ein Support-Ticket aus, um den Kunden zu betreuen.</div>
+          </div>
+
+          <!-- TICKET INPUT BAR -->
+          <div id="admin-ticket-input-bar" style="display:none;padding:14px 20px;background:#0d1017;border-top:1px solid #1c2235;gap:12px;align-items:center;">
+            <input type="text" id="admin-ticket-input" placeholder="Antworte dem Kunden direkt... (Enter zum Senden)" onkeydown="if(event.key==='Enter')sendTicketMessageAdmin()" style="flex:1;background:#131722;border:1px solid #232b40;color:#f8fafc;padding:12px 18px;border-radius:8px;font-size:12px;font-weight:500;outline:none;transition:border .2s;" onfocus="this.style.borderColor='#e5a93c'" onblur="this.style.borderColor='#232b40'" />
+            <button onclick="sendTicketMessageAdmin()" id="admin-ticket-send-btn" style="background:linear-gradient(135deg, #e5a93c, #c68924);border:none;color:#0b0c10;padding:12px 24px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 15px rgba(229,169,60,0.25);display:flex;align-items:center;gap:6px;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+              <span>&#10148;</span> ANTWORTEN
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
   <!-- TAB 7: MEINE CONFIGS (CONFIG UPLOAD SYSTEM) -->
   <div class="tab-content" id="tc-7">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
@@ -2675,6 +3070,8 @@ function switchMainTab(idx) {
   if(idx === 4) loadStaffList();
   if(idx === 5) loadAuditLogs();
   if(idx === 6) {
+    if(_activeChatSubTab === 'support') loadSupportTickets();
+    else loadTeamChat();
     loadTeamChat();
     _chatPollInterval = setInterval(() => loadTeamChat(true), 3500);
   }
@@ -6615,6 +7012,357 @@ async function deleteHighlight(highlightId) {
     await uploadFileToGitHub('highlights.json', finalB64, 'Delete Highlight: ' + h.title);
   } catch(e) {
     showToast('Cloud-Sync Fehler: ' + e.message, 'err');
+  }
+}
+
+
+// ================================================================
+// SUPPORT TICKETS SYSTEM (ADMIN & STAFF)
+// ================================================================
+let ALL_SUPPORT_TICKETS = [];
+let ACTIVE_ADMIN_TICKET_ID = null;
+let _activeChatSubTab = 'community'; // 'community' | 'support'
+
+function switchChatSubTab(tab) {
+  _activeChatSubTab = tab;
+  const btnComm = document.getElementById('chat-subtab-comm');
+  const btnSupp = document.getElementById('chat-subtab-supp');
+  const viewComm = document.getElementById('view-community-chat');
+  const viewSupp = document.getElementById('view-support-tickets');
+  const delBtn = document.getElementById('del-chat-btn');
+
+  if(tab === 'community') {
+    if(btnComm) {
+      btnComm.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
+      btnComm.style.color = '#0b0c10';
+      btnComm.style.fontWeight = '900';
+    }
+    if(btnSupp) {
+      btnSupp.style.background = 'transparent';
+      btnSupp.style.color = '#94a3b8';
+      btnSupp.style.fontWeight = '800';
+    }
+    if(viewComm) viewComm.style.display = 'block';
+    if(viewSupp) viewSupp.style.display = 'none';
+    if(delBtn) delBtn.style.display = 'inline-block';
+    loadTeamChat();
+  } else {
+    if(btnComm) {
+      btnComm.style.background = 'transparent';
+      btnComm.style.color = '#94a3b8';
+      btnComm.style.fontWeight = '800';
+    }
+    if(btnSupp) {
+      btnSupp.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)';
+      btnSupp.style.color = '#0b0c10';
+      btnSupp.style.fontWeight = '900';
+    }
+    if(viewComm) viewComm.style.display = 'none';
+    if(viewSupp) viewSupp.style.display = 'block';
+    if(delBtn) delBtn.style.display = 'none';
+    loadSupportTickets();
+  }
+}
+
+function refreshActiveChatTab() {
+  if(_activeChatSubTab === 'community') {
+    loadTeamChat(false, true);
+  } else {
+    loadSupportTickets(false, true);
+  }
+}
+
+async function loadSupportTickets(silent = false, manualToast = false) {
+  try {
+    const cached = localStorage.getItem('hyschool_tickets_cache');
+    if(cached) {
+      ALL_SUPPORT_TICKETS = JSON.parse(cached);
+      updateOpenTicketsBadge();
+      renderAdminTicketsList();
+      if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
+    }
+  } catch(_) {}
+
+  const token = getToken();
+  try {
+    const res = await fetch(`${API_BASE}/tickets.json?nc=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
+    });
+    if(res.ok) {
+      const info = await res.json();
+      if(info && info.content) {
+        const remote = JSON.parse(b64_to_utf8(info.content));
+        if(Array.isArray(remote)) {
+          ALL_SUPPORT_TICKETS = remote;
+          try { localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS)); } catch(_) {}
+          updateOpenTicketsBadge();
+          renderAdminTicketsList();
+          if(ACTIVE_ADMIN_TICKET_ID) renderActiveAdminTicket();
+          if(manualToast) showToast('Support Tickets aktualisiert!', 'ok');
+        }
+      }
+    }
+  } catch(e) {
+    if(!silent) console.error('Tickets Load Err:', e);
+  }
+}
+
+function updateOpenTicketsBadge() {
+  const badge = document.getElementById('admin-open-tickets-badge');
+  if(!badge) return;
+  const openCount = ALL_SUPPORT_TICKETS.filter(t => t.status === 'open').length;
+  if(openCount > 0) {
+    badge.textContent = openCount;
+    badge.style.display = 'inline-block';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function renderAdminTicketsList() {
+  const container = document.getElementById('admin-ticket-list');
+  if(!container) return;
+  const filter = (document.getElementById('admin-ticket-filter') || {}).value || 'open';
+
+  let filtered = ALL_SUPPORT_TICKETS.slice().reverse();
+  if(filter === 'open') filtered = filtered.filter(t => t.status === 'open');
+  else if(filter === 'claimed') filtered = filtered.filter(t => t.status === 'claimed');
+  else if(filter === 'closed') filtered = filtered.filter(t => t.status === 'closed');
+
+  if(filtered.length === 0) {
+    container.innerHTML = `<div style="text-align:center;color:#64748b;padding:30px;font-size:11px;">Keine Tickets in dieser Kategorie.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(t => {
+    const isSelected = t.id === ACTIVE_ADMIN_TICKET_ID;
+    const isClaimedByMe = t.claimedBy === CURRENT_USER.name;
+    const avatar = getAvatarUrl(t.customer);
+
+    let statusHtml = '';
+    if(t.status === 'open') {
+      statusHtml = `<span style="background:rgba(244,63,94,0.15);color:#f43f5e;border:1px solid rgba(244,63,94,0.3);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#9203; OFFEN</span>`;
+    } else if(t.status === 'claimed') {
+      statusHtml = `<span style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">&#128737; ${escapeHtml(t.claimedBy || 'Staff')}</span>`;
+    } else {
+      statusHtml = `<span style="background:rgba(100,116,139,0.2);color:#94a3b8;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;">&#128274; GESCHLOSSEN</span>`;
+    }
+
+    return `
+      <div onclick="selectAdminTicket('${t.id}')" style="background:${isSelected ? '#141a29' : '#0c0f17'};border:1px solid ${isSelected ? '#e5a93c' : '#1a2234'};padding:10px 12px;border-radius:8px;cursor:pointer;transition:.2s;box-shadow:${isSelected ? '0 0 12px rgba(229,169,60,0.2)' : 'none'};" onmouseover="if(!${isSelected})this.style.borderColor='#28344e'" onmouseout="if(!${isSelected})this.style.borderColor='#1a2234'">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <img src="${avatar}" style="width:20px;height:20px;border-radius:4px;object-fit:cover;">
+            <b style="color:#ffffff;font-size:11.5px;">${escapeHtml(t.customer)}</b>
+          </div>
+          ${statusHtml}
+        </div>
+        <div style="font-size:11px;color:#cbd5e1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.topic || 'Support Anfrage')}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:9.5px;color:#64748b;">
+          <span>&#127918; ${escapeHtml(t.game || 'Allgemein')}</span>
+          <span>${t.createdAt || ''}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectAdminTicket(ticketId) {
+  ACTIVE_ADMIN_TICKET_ID = ticketId;
+  renderAdminTicketsList();
+  renderActiveAdminTicket();
+}
+
+function renderActiveAdminTicket() {
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
+  const badgeEl = document.getElementById('admin-ticket-badge');
+  const titleEl = document.getElementById('admin-ticket-title');
+  const actionsEl = document.getElementById('admin-ticket-actions');
+  const wrapEl = document.getElementById('admin-ticket-messages-wrap');
+  const inputBar = document.getElementById('admin-ticket-input-bar');
+
+  if(!t) {
+    if(badgeEl) badgeEl.textContent = 'KEIN TICKET AUSGEW&Auml;HLT';
+    if(titleEl) titleEl.textContent = 'W&auml;hle links ein Ticket aus';
+    if(actionsEl) actionsEl.innerHTML = '';
+    if(wrapEl) wrapEl.innerHTML = `<div style="text-align:center;color:#64748b;padding:80px 20px;font-size:12px;">W&auml;hle links ein Support-Ticket aus.</div>`;
+    if(inputBar) inputBar.style.display = 'none';
+    return;
+  }
+
+  // Header update
+  if(badgeEl) {
+    if(t.status === 'open') {
+      badgeEl.innerHTML = `&#9203; OFFENES TICKET`;
+      badgeEl.style.color = '#f43f5e';
+      badgeEl.style.background = 'rgba(244,63,94,0.15)';
+      badgeEl.style.borderColor = 'rgba(244,63,94,0.4)';
+    } else if(t.status === 'claimed') {
+      badgeEl.innerHTML = `&#128737; IN BEARBEITUNG (${escapeHtml(t.claimedBy || 'Staff')})`;
+      badgeEl.style.color = '#e5a93c';
+      badgeEl.style.background = 'rgba(229,169,60,0.15)';
+      badgeEl.style.borderColor = 'rgba(229,169,60,0.4)';
+    } else {
+      badgeEl.innerHTML = `&#128274; GESCHLOSSEN`;
+      badgeEl.style.color = '#94a3b8';
+      badgeEl.style.background = 'rgba(100,116,139,0.2)';
+      badgeEl.style.borderColor = 'rgba(100,116,139,0.4)';
+    }
+  }
+
+  if(titleEl) {
+    titleEl.innerHTML = `${escapeHtml(t.topic)} <span style="font-size:11px;color:#94a3b8;font-weight:normal;">(${escapeHtml(t.game || 'Allgemein')}) - Kunde: <b style="color:#fff;">${escapeHtml(t.customer)}</b></span>`;
+  }
+
+  // Actions
+  let actHtml = '';
+  if(t.status === 'open') {
+    actHtml += `<button onclick="claimSupportTicket('${t.id}')" style="background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff;padding:6px 14px;border-radius:6px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 0 10px rgba(16,185,129,0.3);">&#128737; SUPPORT ANNEHMEN</button>`;
+  } else if(t.status === 'claimed') {
+    actHtml += `<button onclick="closeSupportTicket('${t.id}')" style="background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.4);color:#f43f5e;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;">&#128274; SCHLIESSEN</button>`;
+  }
+  actHtml += `<button onclick="deleteSupportTicket('${t.id}')" style="background:#141724;border:1px solid #28344e;color:#64748b;padding:6px 10px;border-radius:6px;font-size:11px;cursor:pointer;">&#128465;</button>`;
+  if(actionsEl) actionsEl.innerHTML = actHtml;
+
+  // Render Messages
+  const msgs = t.messages || [];
+  let msgsHtml = `
+    <!-- INITIAL PROBLEM CARD -->
+    <div style="background:#0f1422;border:1px solid #e5a93c;border-radius:10px;padding:14px 16px;margin-bottom:8px;box-shadow:0 0 15px rgba(229,169,60,0.15);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="color:#e5a93c;font-size:13px;">&#128172;</span>
+          <b style="color:#f8fafc;font-size:12px;">Problembeschreibung von ${escapeHtml(t.customer)}</b>
+        </div>
+        <span style="color:#64748b;font-size:10px;">${t.createdAt || ''}</span>
+      </div>
+      <p style="color:#cbd5e1;font-size:12px;line-height:1.5;margin:0;white-space:pre-wrap;">${escapeHtml(t.description || 'Keine Beschreibung angegeben.')}</p>
+    </div>
+  `;
+
+  msgsHtml += msgs.map(m => {
+    const isMe = m.user === CURRENT_USER.name;
+    const isStaffMsg = m.is_staff || m.role === 'inhaber' || m.role === 'staff' || m.user === 'Admin' || m.user === 'Kovak';
+    const avatar = getAvatarUrl(m.user);
+
+    return `
+      <div style="display:flex;gap:12px;align-items:flex-start;${isMe ? 'flex-direction:row-reverse;' : ''}">
+        <div style="width:34px;height:34px;border-radius:8px;border:1px solid ${isStaffMsg ? '#e5a93c' : '#28344e'};overflow:hidden;flex-shrink:0;">
+          <img src="${avatar}" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div style="max-width:75%;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;${isMe ? 'flex-direction:row-reverse;' : ''}">
+            <b style="color:#fff;font-size:11.5px;">${escapeHtml(m.user)}</b>
+            ${getRankBadge(m.user, m.rank)}
+            <span style="font-size:10px;color:#64748b;">${m.time || ''}</span>
+          </div>
+          <div style="background:${isMe ? 'linear-gradient(135deg, rgba(229,169,60,0.2) 0%, rgba(245,158,11,0.1) 100%)' : '#111524'};border:1px solid ${isMe ? 'rgba(229,169,60,0.4)' : '#1e283e'};color:#f8fafc;padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.4;white-space:pre-wrap;">
+            ${escapeHtml(m.text)}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if(wrapEl) {
+    wrapEl.innerHTML = msgsHtml;
+    wrapEl.scrollTop = wrapEl.scrollHeight;
+  }
+
+  if(inputBar) {
+    inputBar.style.display = t.status === 'closed' ? 'none' : 'flex';
+  }
+}
+
+async function claimSupportTicket(ticketId) {
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
+  if(!t) return;
+
+  t.status = 'claimed';
+  t.claimedBy = CURRENT_USER.name || 'Admin';
+  t.claimedByRank = CURRENT_USER.role || 'inhaber';
+
+  if(!t.messages) t.messages = [];
+  t.messages.push({
+    id: 'tmsg_' + Date.now(),
+    user: CURRENT_USER.name || 'Admin',
+    rank: CURRENT_USER.role || 'inhaber',
+    is_staff: true,
+    text: `Hallo ${t.customer}! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?`,
+    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
+  });
+
+  renderActiveAdminTicket();
+  renderAdminTicketsList();
+  await saveTicketsToGitHub(`Ticket [${t.topic}] übernommen von ${CURRENT_USER.name}`);
+  showToast(`Ticket erfolgreich übernommen!`, 'ok');
+}
+
+async function closeSupportTicket(ticketId) {
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ticketId);
+  if(!t) return;
+  if(!confirm(`Möchtest du das Ticket '${t.topic}' von ${t.customer} wirklich schließen?`)) return;
+
+  t.status = 'closed';
+  t.closedAt = new Date().toLocaleDateString('de-DE');
+
+  renderActiveAdminTicket();
+  renderAdminTicketsList();
+  await saveTicketsToGitHub(`Ticket [${t.topic}] geschlossen von ${CURRENT_USER.name}`);
+  showToast('Ticket geschlossen!', 'ok');
+}
+
+async function deleteSupportTicket(ticketId) {
+  if(!CURRENT_USER.is_admin) {
+    alert('Nur der Inhaber darf Tickets löschen!');
+    return;
+  }
+  if(!confirm('Ticket wirklich unwiderruflich löschen?')) return;
+
+  ALL_SUPPORT_TICKETS = ALL_SUPPORT_TICKETS.filter(x => x.id !== ticketId);
+  ACTIVE_ADMIN_TICKET_ID = null;
+  renderActiveAdminTicket();
+  renderAdminTicketsList();
+  await saveTicketsToGitHub(`Ticket gelöscht von ${CURRENT_USER.name}`);
+  showToast('Ticket gelöscht!', 'ok');
+}
+
+async function sendTicketMessageAdmin() {
+  const inp = document.getElementById('admin-ticket-input');
+  if(!inp) return;
+  const text = inp.value.trim();
+  if(!text || !ACTIVE_ADMIN_TICKET_ID) return;
+
+  const t = ALL_SUPPORT_TICKETS.find(x => x.id === ACTIVE_ADMIN_TICKET_ID);
+  if(!t) return;
+
+  const newMsg = {
+    id: 'tmsg_' + Date.now(),
+    user: CURRENT_USER.name || 'Admin',
+    rank: CURRENT_USER.role || 'inhaber',
+    is_staff: true,
+    text: text,
+    time: new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})
+  };
+
+  if(!t.messages) t.messages = [];
+  t.messages.push(newMsg);
+  inp.value = '';
+
+  renderActiveAdminTicket();
+  await saveTicketsToGitHub(`Ticket Reply in [${t.topic}] von ${CURRENT_USER.name}`);
+}
+
+async function saveTicketsToGitHub(commitMsg) {
+  try {
+    localStorage.setItem('hyschool_tickets_cache', JSON.stringify(ALL_SUPPORT_TICKETS));
+    const fullJson = JSON.stringify(ALL_SUPPORT_TICKETS, null, 2);
+    const finalB64 = utf8_to_b64(fullJson);
+    await uploadFileToGitHub('tickets.json', finalB64, commitMsg);
+  } catch(e) {
+    console.error('Save Tickets Err:', e);
+    showToast('Tickets lokal gespeichert (Cloud-Sync Fehler)', 'err');
   }
 }
 
