@@ -19,8 +19,8 @@
     "key": "HYS-ALL-14D-UABB-8GXX",
     "product": "valorant",
     "product_name": "VALORANT",
-    "duration": "",
-    "duration_label": " Tage",
+    "duration": "21",
+    "duration_label": "21 Tage",
     "used": true,
     "paused": false,
     "used_by": "Kazi",
@@ -28,7 +28,7 @@
     "hwid": "0636375f-21cd-49b2-87cf-de76aec7a2ad",
     "created_at": "5.9.2026, 02:16:21",
     "first_used_at": "05.09.2026, 02:53:13",
-    "expires_at": "05.10.2026 02:53",
+    "expires_at": "26.09.2026 02:54",
     "note": "Kazi"
   },
   {
