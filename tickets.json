@@ -19,6 +19,14 @@
         "is_staff": true,
         "text": "Hallo marc! Ich habe dein Ticket übernommen. Wie kann ich dir helfen?",
         "time": "07:48"
+      },
+      {
+        "id": "tmsg_1788587311947",
+        "user": "marc",
+        "rank": "kunde",
+        "is_staff": false,
+        "text": "einmla bitte hwid change",
+        "time": "07:48"
       }
     ]
   }
