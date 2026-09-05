@@ -1,5 +1,19 @@
 [
   {
+    "time": "5.9.2026, 03:19:47",
+    "user": "Sergen (Supporter)",
+    "action": "KEY_UNPAUSED",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "Key Status geändert auf Aktiv"
+  },
+  {
+    "time": "5.9.2026, 03:19:39",
+    "user": "Sergen (Supporter)",
+    "action": "HWID_RESET",
+    "target": "HYS-ALL-14D-UABB-8GXX",
+    "details": "HWID Bindung gelöscht (vorher: 0636375f-21cd-49b2-87cf-de76aec7a2ad)"
+  },
+  {
     "time": "5.9.2026, 03:18:36",
     "user": "Sergen (Supporter)",
     "action": "KEY_CREATED",
