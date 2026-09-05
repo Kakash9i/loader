@@ -184,6 +184,13 @@
         "text": "Dein HWID-Reset wurde erfolgreich durchgeführt. Du kannst dich nun auf deinem Gerät im Loader einloggen.",
         "time": "23:09",
         "timestamp": 1788642588599
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Deine Cloud-Configs findest du im Tab \"Meine Configs\". Dort kannst du sie direkt herunterladen oder mit einem Klick in den Cheat-Ordner laden.",
+        "time": "23:09",
+        "timestamp": 1788642595436
       }
     ]
   },
