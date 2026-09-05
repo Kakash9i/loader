@@ -8,10 +8,18 @@
     "discord": "",
     "rank": [
       "admin",
-      "moderator",
       "elite"
     ],
     "joined": "01.01.2026",
-    "guestbook": []
+    "guestbook": [
+      {
+        "id": "gb_1788646841143_v6uq",
+        "author": "ADMIN",
+        "author_key": "",
+        "text": "ds",
+        "time": "06.09.2026 00:20",
+        "timestamp": 1788646841143
+      }
+    ]
   }
 }
