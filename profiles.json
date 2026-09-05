@@ -16,5 +16,23 @@
     "discord": "",
     "joined": "5.9.2026",
     "guestbook": []
+  },
+  "Sergen": {
+    "username": "Sergen",
+    "key": "",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Sergen",
+    "bio": "HySchool Community Mitglied.",
+    "discord": "",
+    "joined": "05.09.2026",
+    "guestbook": [
+      {
+        "id": "gb_1788574911860_g4yx",
+        "author": "marc",
+        "author_key": "HYS-VAL-30D-NDWU-ZEKQ",
+        "text": "Der beste",
+        "time": "05.09.2026 04:21",
+        "timestamp": 1788574911860
+      }
+    ]
   }
 }
