@@ -1562,6 +1562,18 @@
       </div>
     </div>
 
+    <!-- SUBTABS: COMMUNITY CHAT VS 1-ON-1 SUPPORT TICKETS -->
+    <div style="display:flex;gap:12px;margin-bottom:16px;border-bottom:1px solid #1a2234;padding-bottom:12px;align-items:center;">
+        <button id="admin-chat-subtab-comm" onclick="switchAdminChatSubtab('community')" style="background:linear-gradient(135deg,#e5a93c,#c68924);color:#0b0c10;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
+            <span>ðŸ’¬</span> Community Chat
+        </button>
+        <button id="admin-chat-subtab-supp" onclick="switchAdminChatSubtab('support')" style="background:#111622;color:#94a3b8;border:1px solid #232b40;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s;">
+            <span>ðŸŽ«</span> 1-on-1 Support Tickets <span id="admin-open-tickets-badge" style="background:#f43f5e;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;margin-left:4px;display:none;">0</span>
+        </button>
+    </div>
+
+    <!-- COMMUNITY CHAT WRAPPER -->
+    <div id="admin-community-chat-panel" style="display:block;">
     <!-- CHAT BOX CONTAINER -->
     <div style="background:#0a0c13;border:1px solid #1c2235;border-radius:12px;display:flex;flex-direction:column;height:560px;max-width:100%;box-shadow:0 12px 36px rgba(0,0,0,0.6);overflow:hidden;">
       <!-- CHAT HEADER BAR -->
@@ -6394,6 +6406,361 @@ async function deleteHighlight(highlightId) {
   } catch(e) {
     showToast("Cloud-Sync Fehler: " + e.message, "err");
   }
+}
+
+// ==================== 1-ON-1 SUPPORT TICKETS (ADMIN / STAFF) ====================
+let _adminActiveTicketId = null;
+let _adminTicketFilter = 'open';
+let _adminTicketsData = [];
+let _adminTicketPoll = null;
+
+function switchAdminChatSubtab(tab) {
+    const btnComm = document.getElementById('admin-chat-subtab-comm');
+    const btnSupp = document.getElementById('admin-chat-subtab-supp');
+    const panelComm = document.getElementById('admin-community-chat-panel');
+    const panelSupp = document.getElementById('admin-support-panel');
+
+    if (tab === 'community') {
+        if(btnComm) { btnComm.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)'; btnComm.style.color = '#0b0c10'; }
+        if(btnSupp) { btnSupp.style.background = '#111622'; btnSupp.style.color = '#94a3b8'; }
+        if(panelComm) panelComm.style.display = 'block';
+        if(panelSupp) panelSupp.style.display = 'none';
+        if (_adminTicketPoll) { clearInterval(_adminTicketPoll); _adminTicketPoll = null; }
+    } else {
+        if(btnSupp) { btnSupp.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)'; btnSupp.style.color = '#0b0c10'; }
+        if(btnComm) { btnComm.style.background = '#111622'; btnComm.style.color = '#94a3b8'; }
+        if(panelComm) panelComm.style.display = 'none';
+        if(panelSupp) panelSupp.style.display = 'flex';
+        loadAdminSupportTickets();
+        if (!_adminTicketPoll) {
+            _adminTicketPoll = setInterval(() => {
+                loadAdminSupportTickets(false, true);
+            }, 3500);
+        }
+    }
+}
+
+function filterAdminTickets(mode) {
+    _adminTicketFilter = mode;
+    const btnOpen = document.getElementById('st-filter-open');
+    const btnClosed = document.getElementById('st-filter-closed');
+
+    if (mode === 'open') {
+        if(btnOpen) { btnOpen.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)'; btnOpen.style.color = '#0b0c10'; }
+        if(btnClosed) { btnClosed.style.background = '#161c2c'; btnClosed.style.color = '#94a3b8'; }
+    } else {
+        if(btnClosed) { btnClosed.style.background = 'linear-gradient(135deg,#e5a93c,#c68924)'; btnClosed.style.color = '#0b0c10'; }
+        if(btnOpen) { btnOpen.style.background = '#161c2c'; btnOpen.style.color = '#94a3b8'; }
+    }
+    renderAdminTicketsList();
+}
+
+function canDeleteTickets() {
+    if (typeof CURRENT_USER === 'undefined' || !CURRENT_USER) return false;
+    if (CURRENT_USER.is_admin) return true;
+    const role = (CURRENT_USER.role || '').toLowerCase();
+    return role.includes('admin') || role.includes('co-admin') || role.includes('moderator') || role.includes('inhaber');
+}
+
+async function loadAdminSupportTickets(manualToast = false, silent = false) {
+    try {
+        const raw = await fetchGitHubRaw('support_tickets.json');
+        _adminTicketsData = Array.isArray(raw) ? raw : (raw.tickets || []);
+        
+        const now = Date.now();
+        let changed = false;
+        _adminTicketsData = _adminTicketsData.filter(t => {
+            if (t.status === 'closed' && t.closedAt) {
+                const age = now - new Date(t.closedAt).getTime();
+                if (age > 86400000) {
+                    changed = true;
+                    return false;
+                }
+            }
+            return true;
+        });
+
+        if (changed) {
+            saveAdminTicketsToGitHub('Purge support tickets older than 24h');
+        }
+
+        renderAdminTicketsList();
+
+        const openCount = _adminTicketsData.filter(t => t.status !== 'closed').length;
+        const badge = document.getElementById('admin-open-tickets-badge');
+        if (badge) {
+            badge.textContent = openCount;
+            badge.style.display = openCount > 0 ? 'inline-block' : 'none';
+        }
+
+        if (_adminActiveTicketId) {
+            const activeT = _adminTicketsData.find(x => x.id === _adminActiveTicketId);
+            if (activeT) renderActiveAdminTicketRoom(activeT);
+        }
+
+        if (manualToast) showToast('Support Tickets aktualisiert!', 'ok');
+    } catch(e) {
+        if (!silent) console.error('Load Admin Support Tickets Err:', e);
+    }
+}
+
+function renderAdminTicketsList() {
+    const listWrap = document.getElementById('admin-ticket-list-items');
+    if (!listWrap) return;
+
+    const filtered = _adminTicketsData.filter(t => {
+        if (_adminTicketFilter === 'open') return t.status !== 'closed';
+        return t.status === 'closed';
+    });
+
+    if (filtered.length === 0) {
+        listWrap.innerHTML = `<div style="text-align:center;color:#64748b;padding:30px 10px;font-size:11px;">Keine ${_adminTicketFilter === 'open' ? 'offenen' : 'geschlossenen'} Tickets</div>`;
+        return;
+    }
+
+    let html = '';
+    filtered.forEach(t => {
+        const isActive = t.id === _adminActiveTicketId;
+        const statusColor = t.status === 'closed' ? '#64748b' : (t.status === 'in_progress' ? '#38bdf8' : '#e5a93c');
+        const statusText = t.status === 'closed' ? 'GESCHLOSSEN' : (t.status === 'in_progress' ? `In Bearbeitung (${t.assignedTo || 'Team'})` : 'NEU / WARTET');
+        const borderCol = isActive ? '#e5a93c' : '#1e2638';
+        const bgCol = isActive ? '#182030' : '#121622';
+
+        html += `
+            <div onclick="selectAdminTicket('${t.id}')" style="background:${bgCol};border:1px solid ${borderCol};border-radius:8px;padding:10px 12px;cursor:pointer;transition:.2s;" onmouseover="this.style.borderColor='#e5a93c'" onmouseout="this.style.borderColor='${borderCol}'">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:11px;font-weight:800;color:#f8fafc;">${t.topic || 'Anfrage'}</span>
+                    <span style="font-size:9px;padding:1px 6px;border-radius:4px;background:${statusColor}22;color:${statusColor};font-weight:800;">${statusText}</span>
+                </div>
+                <div style="font-size:10.5px;color:#94a3b8;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">ðŸ‘¤ ${t.customerName || 'Kunde'}: ${t.description || ''}</div>
+                <div style="font-size:9.5px;color:#64748b;margin-top:4px;display:flex;justify-content:space-between;">
+                    <span>${new Date(t.createdAt).toLocaleDateString()} ${new Date(t.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span>
+                    <span style="color:#e5a93c;font-weight:700;">#${t.id}</span>
+                </div>
+            </div>
+        `;
+    });
+    listWrap.innerHTML = html;
+}
+
+function selectAdminTicket(tId) {
+    _adminActiveTicketId = tId;
+    const t = _adminTicketsData.find(x => x.id === tId);
+    if (t) {
+        const noSel = document.getElementById('admin-no-ticket-selected');
+        const activeRoom = document.getElementById('admin-ticket-active-room');
+        if (noSel) noSel.style.display = 'none';
+        if (activeRoom) activeRoom.style.display = 'flex';
+        renderActiveAdminTicketRoom(t);
+        renderAdminTicketsList();
+    }
+}
+
+function renderActiveAdminTicketRoom(t) {
+    const titleEl = document.getElementById('admin-ticket-header-title');
+    if (titleEl) titleEl.textContent = `#${t.id} - ${t.topic}`;
+    
+    const badge = document.getElementById('admin-ticket-header-badge');
+    if (badge) {
+        if (t.status === 'closed') {
+            badge.textContent = 'GESCHLOSSEN';
+            badge.style.background = '#64748b22';
+            badge.style.color = '#94a3b8';
+        } else if (t.status === 'in_progress') {
+            badge.textContent = `IN BEARBEITUNG (${t.assignedTo || 'Team'})`;
+            badge.style.background = '#38bdf822';
+            badge.style.color = '#38bdf8';
+        } else {
+            badge.textContent = 'NEU / WARTET';
+            badge.style.background = '#e5a93c22';
+            badge.style.color = '#e5a93c';
+        }
+    }
+
+    const userLbl = document.getElementById('admin-ticket-user-label');
+    if (userLbl) {
+        userLbl.innerHTML = `Kunde: <b style="color:#e5a93c;">${t.customerName || 'Kunde'}</b> ${t.customerKey ? `(${t.customerKey})` : ''}`;
+    }
+
+    const btnClaim = document.getElementById('btn-claim-ticket');
+    const btnClose = document.getElementById('btn-close-ticket');
+    const btnDel = document.getElementById('btn-delete-ticket');
+
+    if (btnClaim && btnClose) {
+        if (t.status === 'closed') {
+            btnClaim.style.display = 'none';
+            btnClose.textContent = 'ðŸ”“ Wieder Ã¶ffnen';
+            btnClose.style.background = '#10b981';
+        } else {
+            btnClaim.style.display = t.assignedTo ? 'none' : 'inline-block';
+            btnClose.textContent = 'ðŸ”’ Ticket SchlieÃŸen';
+            btnClose.style.background = '#f43f5e';
+        }
+    }
+
+    if (btnDel) {
+        btnDel.style.display = canDeleteTickets() ? 'inline-block' : 'none';
+    }
+
+    const msgWrap = document.getElementById('admin-ticket-messages-wrap');
+    if (!msgWrap) return;
+
+    let html = '';
+    (t.messages || []).forEach(m => {
+        const isStaff = m.role !== 'Kunde';
+        const align = isStaff ? 'flex-end' : 'flex-start';
+        const bubbleBg = isStaff ? 'linear-gradient(135deg, rgba(229,169,60,0.18), rgba(198,137,36,0.1))' : 'linear-gradient(135deg, rgba(56,189,248,0.18), rgba(14,165,233,0.1))';
+        const borderCol = isStaff ? 'rgba(229,169,60,0.35)' : 'rgba(56,189,248,0.35)';
+        const nameCol = isStaff ? '#e5a93c' : '#38bdf8';
+
+        html += `
+            <div style="display:flex;flex-direction:column;align-items:${align};max-width:80%;align-self:${align};">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+                    <span style="font-size:10px;font-weight:800;color:${nameCol};">${m.sender} (${m.role || 'Staff'})</span>
+                    <span style="font-size:9px;color:#64748b;">${m.time || ''}</span>
+                </div>
+                <div style="background:${bubbleBg};border:1px solid ${borderCol};border-radius:12px;padding:10px 16px;color:#f8fafc;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;">${m.text}</div>
+            </div>
+        `;
+    });
+    msgWrap.innerHTML = html;
+    msgWrap.scrollTop = msgWrap.scrollHeight;
+}
+
+function insertStaffMacro(type) {
+    const inp = document.getElementById('admin-ticket-input');
+    if (!inp) return;
+    if (type === 'freigeschaltet') {
+        inp.value = 'Du wurdest erfolgreich freigeschaltet! Viel SpaÃŸ mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.';
+    } else if (type === 'hwid') {
+        inp.value = 'Dein HWID-Reset wurde erfolgreich durchgefÃ¼hrt. Du kannst dich nun auf deinem GerÃ¤t im Loader einloggen.';
+    } else if (type === 'antivirus') {
+        inp.value = 'Bitte stelle sicher, dass du deinen Windows Defender bzw. Antivirus deaktiviert oder eine Ausnahme fÃ¼r den Loader-Ordner hinzugefÃ¼gt hast.';
+    } else if (type === 'config') {
+        inp.value = 'Deine Cloud-Configs findest du im Tab "Meine Configs". Dort kannst du sie direkt herunterladen oder mit einem Klick in den Cheat-Ordner laden.';
+    } else if (type === 'solved') {
+        inp.value = 'Dein Anliegen wurde erfolgreich gelÃ¶st. Dieses Ticket wird nun geschlossen und fÃ¼r 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!';
+    }
+    inp.focus();
+}
+
+async function claimCurrentTicket() {
+    if (!_adminActiveTicketId) return;
+    const t = _adminTicketsData.find(x => x.id === _adminActiveTicketId);
+    if (!t) return;
+
+    const myName = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.name) ? CURRENT_USER.name : 'Mitarbeiter';
+    t.status = 'in_progress';
+    t.assignedTo = myName;
+    if (!t.messages) t.messages = [];
+    t.messages.push({
+        sender: myName,
+        role: (CURRENT_USER && CURRENT_USER.role) ? CURRENT_USER.role : 'Mitarbeiter',
+        text: `[Info: ${myName} hat das Support Ticket Ã¼bernommen]`,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        timestamp: Date.now()
+    });
+
+    await saveAdminTicketsToGitHub(`Claim ticket ${t.id} by ${myName}`);
+    renderActiveAdminTicketRoom(t);
+    renderAdminTicketsList();
+    showToast('Ticket Ã¼bernommen!', 'ok');
+}
+
+async function closeCurrentTicket() {
+    if (!_adminActiveTicketId) return;
+    const t = _adminTicketsData.find(x => x.id === _adminActiveTicketId);
+    if (!t) return;
+
+    const myName = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.name) ? CURRENT_USER.name : 'Mitarbeiter';
+    if (!t.messages) t.messages = [];
+
+    if (t.status === 'closed') {
+        t.status = 'in_progress';
+        t.closedAt = null;
+        t.messages.push({
+            sender: myName,
+            role: (CURRENT_USER && CURRENT_USER.role) ? CURRENT_USER.role : 'Mitarbeiter',
+            text: `[Info: Ticket wurde von ${myName} wiedererÃ¶ffnet]`,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            timestamp: Date.now()
+        });
+        showToast('Ticket wiedererÃ¶ffnet!', 'ok');
+    } else {
+        t.status = 'closed';
+        t.closedAt = new Date().toISOString();
+        t.messages.push({
+            sender: myName,
+            role: (CURRENT_USER && CURRENT_USER.role) ? CURRENT_USER.role : 'Mitarbeiter',
+            text: `[Info: Ticket wurde geschlossen und wird nach 24h gelÃ¶scht]`,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            timestamp: Date.now()
+        });
+        showToast('Ticket geschlossen (24h Aufbewahrung)!', 'ok');
+    }
+
+    await saveAdminTicketsToGitHub(`Update status of ticket ${t.id} to ${t.status}`);
+    renderActiveAdminTicketRoom(t);
+    renderAdminTicketsList();
+}
+
+async function deleteCurrentTicket() {
+    if (!canDeleteTickets()) {
+        showToast('Nur Admins und Moderatoren dÃ¼rfen Tickets lÃ¶schen!', 'err');
+        return;
+    }
+    if (!_adminActiveTicketId) return;
+    if (!confirm('MÃ¶chtest du dieses Support Ticket wirklich endgÃ¼ltig lÃ¶schen?')) return;
+
+    _adminTicketsData = _adminTicketsData.filter(x => x.id !== _adminActiveTicketId);
+    _adminActiveTicketId = null;
+
+    const activeRoom = document.getElementById('admin-ticket-active-room');
+    const noSel = document.getElementById('admin-no-ticket-selected');
+    if (activeRoom) activeRoom.style.display = 'none';
+    if (noSel) noSel.style.display = 'flex';
+
+    await saveAdminTicketsToGitHub(`Deleted support ticket by ${(CURRENT_USER && CURRENT_USER.name) ? CURRENT_USER.name : 'Admin'}`);
+    renderAdminTicketsList();
+    showToast('Support Ticket gelÃ¶scht!', 'ok');
+}
+
+async function sendAdminTicketMsg() {
+    if (!_adminActiveTicketId) return;
+    const inp = document.getElementById('admin-ticket-input');
+    const txt = (inp.value || '').trim();
+    if (!txt) return;
+    inp.value = '';
+
+    const t = _adminTicketsData.find(x => x.id === _adminActiveTicketId);
+    if (!t) return;
+
+    const myName = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.name) ? CURRENT_USER.name : 'Mitarbeiter';
+    const myRole = (typeof CURRENT_USER !== 'undefined' && CURRENT_USER && CURRENT_USER.role) ? CURRENT_USER.role : 'Support';
+
+    const newMsg = {
+        sender: myName,
+        role: myRole,
+        text: txt,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        timestamp: Date.now()
+    };
+
+    if (!t.messages) t.messages = [];
+    t.messages.push(newMsg);
+
+    renderActiveAdminTicketRoom(t);
+    await saveAdminTicketsToGitHub(`Reply in ticket ${t.id} by ${myName}`);
+}
+
+async function saveAdminTicketsToGitHub(commitMsg) {
+    try {
+        const fullJson = JSON.stringify(_adminTicketsData, null, 2);
+        const finalB64 = utf8_to_b64(fullJson);
+        await uploadFileToGitHub('support_tickets.json', finalB64, commitMsg);
+    } catch(e) {
+        console.error('Save Support Tickets Err:', e);
+    }
 }
 </script>
 
