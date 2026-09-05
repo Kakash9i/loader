@@ -76,11 +76,11 @@
     "topic": "wesaefgaw",
     "game": "VALORANT",
     "description": "dasgda",
-    "status": "claimed",
+    "status": "closed",
     "claimedBy": "Admin",
     "claimedByRank": "Inhaber",
     "createdAt": "05.09.2026 07:54",
-    "closedAt": null,
+    "closedAt": "5.9.2026",
     "messages": [
       {
         "id": "tmsg_1788587697385",
@@ -105,7 +105,16 @@
         "is_staff": true,
         "text": "alles klar",
         "time": "07:55"
+      },
+      {
+        "id": "tmsg_1788587877844",
+        "user": "System",
+        "rank": "system",
+        "is_system": true,
+        "text": "⚠️ Das Ticket wurde geschlossen. Es wird noch mindestens 24 Stunden im System gespeichert, bevor es automatisch gelöscht wird.",
+        "time": "07:57"
       }
-    ]
+    ],
+    "closedTimestamp": 1788587877844
   }
 ]
