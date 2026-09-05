@@ -302,6 +302,13 @@
         "text": "Bitte stelle sicher, dass du deinen Windows Defender bzw. Antivirus deaktiviert oder eine Ausnahme für den Loader-Ordner hinzugefügt hast.",
         "time": "23:10",
         "timestamp": 1788642653701
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Dein Anliegen wurde erfolgreich gelöst. Dieses Ticket wird nun geschlossen und für 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!",
+        "time": "23:11",
+        "timestamp": 1788642669686
       }
     ]
   }
