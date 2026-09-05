@@ -2,7 +2,7 @@
   {
     "name": "Senator Crane",
     "password": "Flizzi",
-    "role": "Reseller",
+    "role": "Co-ADMIN",
     "permissions": {
       "can_generate_keys": true,
       "max_duration": "365",
