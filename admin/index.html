@@ -5992,10 +5992,11 @@ function filterUserConfigs() {
   };
 
   tbody.innerHTML = filtered.map(c => {
-    const isOwner = (c.user === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.is_admin;
+    const authorName = c.author || c.user || 'User';
+    const isOwner = (c.user === CURRENT_USER.name) || (c.author === CURRENT_USER.name) || (CURRENT_USER.key && c.key === CURRENT_USER.key) || CURRENT_USER.is_admin;
     const tagHtml = gameTags[c.game] || `<span class="tag-product">${(c.game||'ALLE').toUpperCase()}</span>`;
     const sizeStr = c.size ? formatBytes(c.size) : '';
-    const authorAvatar = getAvatarUrl(c.user);
+    const authorAvatar = getAvatarUrl(authorName);
 
     return `
       <tr>
@@ -6012,9 +6013,9 @@ function filterUserConfigs() {
           ${escapeHtml(c.desc || 'Keine Notizen')}
         </td>
         <td>
-          <div class="clickable-user" onclick="openUserProfileModal('${escapeHtml(c.user || 'User')}')" style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:${isOwner ? '#10b981' : '#e5a93c'};font-size:11px;">
+          <div class="clickable-user" onclick="openUserProfileModal('${escapeHtml(authorName)}')" style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:${isOwner ? '#10b981' : '#e5a93c'};font-size:11px;">
             <img src="${authorAvatar}" style="width:18px;height:18px;border-radius:4px;object-fit:cover;" alt="Avatar">
-            ${escapeHtml(c.user || 'User')}
+            ${escapeHtml(authorName)}
           </div>
           <div style="font-size:10px;color:#64748b;margin-top:2px;">${c.date || ''}</div>
         </td>
@@ -6162,19 +6163,24 @@ async function uploadUserConfig() {
 
 function downloadConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
-  if(!cfg || !cfg.contentB64) {
+  if(!cfg) {
     alert("Config-Inhalt nicht gefunden!");
     return;
   }
 
   try {
-    const byteCharacters = atob(cfg.contentB64.replace(/\s+/g, ''));
-    const byteNumbers = new Array(byteCharacters.length);
-    for (let i = 0; i < byteCharacters.length; i++) {
-      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    let blob = null;
+    if (cfg.contentB64) {
+      const byteCharacters = atob(cfg.contentB64.replace(/\s+/g, ''));
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      blob = new Blob([byteArray], { type: "application/octet-stream" });
+    } else {
+      blob = new Blob([cfg.content || ''], { type: "text/plain;charset=utf-8" });
     }
-    const byteArray = new Uint8Array(byteNumbers);
-    const blob = new Blob([byteArray], { type: "application/octet-stream" });
 
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -6192,7 +6198,7 @@ function downloadConfig(configId) {
 
 function previewConfig(configId) {
   const cfg = ALL_CONFIGS.find(c => c.id === configId);
-  if(!cfg || !cfg.contentB64) {
+  if(!cfg) {
     alert("Config nicht gefunden!");
     return;
   }
@@ -6205,13 +6211,17 @@ function previewConfig(configId) {
 
   if(title) title.textContent = cfg.name || cfg.filename || "config.cfg";
   if(game) game.textContent = (cfg.game || "VALORANT").toUpperCase();
-  if(author) author.textContent = `${cfg.user || 'Kunde'} (${cfg.date || ''})`;
+  if(author) author.textContent = `${cfg.author || cfg.user || 'Kunde'} (${cfg.date || ''})`;
 
   try {
-    const decoded = b64_to_utf8(cfg.contentB64);
-    if(content) content.value = decoded;
+    if (cfg.content) {
+      if(content) content.value = cfg.content;
+    } else if (cfg.contentB64) {
+      const decoded = b64_to_utf8(cfg.contentB64);
+      if(content) content.value = decoded;
+    }
   } catch(_) {
-    if(content) content.value = "[Binärdatei oder komprimierte .zip Datei — Vorschau nicht verfügbar. Bitte Download nutzen!]";
+    if(content) content.value = "[Vorschau nicht verf&#252;gbar. Bitte Download nutzen!]";
   }
 
   if(modal) modal.style.display = "flex";
