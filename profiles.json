@@ -7,6 +7,8 @@
       "developer",
       "moderator",
       "supporter",
+      "vip",
+      "donator",
       "premium"
     ]
   }
