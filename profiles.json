@@ -1,14 +1,7 @@
 {
-  "ADMIN": {
-    "username": "ADMIN",
+  "marc": {
+    "username": "marc",
     "rank": [
-      "admin",
-      "co-admin",
-      "developer",
-      "moderator",
-      "supporter",
-      "elite",
-      "vip",
       "donator",
       "premium"
     ]
