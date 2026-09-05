@@ -14,7 +14,7 @@
       "edit_allow_note": true,
       "edit_scope": "all",
       "can_pause_keys": true,
-      "max_pause_duration": "7",
+      "max_pause_duration": "30",
       "can_reset_hwid": true,
       "can_delete_keys": true,
       "can_manage_cheats": true,
