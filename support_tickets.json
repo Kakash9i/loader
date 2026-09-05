@@ -23,6 +23,13 @@
         "text": "Hey! Mein Name ist ADMIN und ich habe dein Ticket soeben übernommen. Wie kann ich dir heute weiterhelfen? &#128100;",
         "time": "00:45",
         "timestamp": 1788648317020
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Du wurdest erfolgreich freigeschaltet! Viel Spaß mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.",
+        "time": "00:45",
+        "timestamp": 1788648326921
       }
     ]
   },
