@@ -35,6 +35,14 @@
         "is_staff": true,
         "text": "wird gemacht",
         "time": "07:48"
+      },
+      {
+        "id": "tmsg_1788587345506",
+        "user": "Admin",
+        "rank": "Inhaber",
+        "is_staff": true,
+        "text": "kannst dich einloggen",
+        "time": "07:49"
       }
     ]
   }
