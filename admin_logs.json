@@ -1,5 +1,19 @@
 [
   {
+    "time": "5.9.2026, 02:36:51",
+    "user": "Admin (Inhaber)",
+    "action": "KEY_EDITED",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "Produkt: ALL CHEATS, Dauer: 90 Tage (3 Monate), Ablauf: '04.12.2026 02:36', Status: active"
+  },
+  {
+    "time": "5.9.2026, 02:36:36",
+    "user": "Admin (Inhaber)",
+    "action": "HWID_RESET",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "HWID Bindung gelöscht (vorher: 85be8c75-4cb7-4b5b-a05c-2ea3f6949755)"
+  },
+  {
     "time": "5.9.2026, 02:36:34",
     "user": "Admin (Inhaber)",
     "action": "KEY_EDITED",
