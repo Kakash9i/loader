@@ -1,5 +1,21 @@
 [
   {
+    "key": "HYS-VAL-14D-ULTA-22D1",
+    "product": "valorant",
+    "product_name": "VALORANT",
+    "duration": "14",
+    "duration_label": "14 Tage",
+    "used": false,
+    "paused": false,
+    "used_by": "Kazi",
+    "created_by": "Admin",
+    "hwid": "",
+    "created_at": "5.9.2026, 02:08:27",
+    "first_used_at": "",
+    "expires_at": "",
+    "note": "Kazi"
+  },
+  {
     "key": "HYS-VAL-1D-HS9E-FOKL",
     "product": "ALL",
     "product_name": "ALL CHEATS",
