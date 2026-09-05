@@ -6,11 +6,11 @@
     "topic": "Geht nicht",
     "game": "VALORANT",
     "description": "wieso gehts nicht",
-    "status": "claimed",
+    "status": "closed",
     "claimedBy": "Admin",
     "claimedByRank": "Inhaber",
     "createdAt": "05.09.2026 07:46",
-    "closedAt": null,
+    "closedAt": "5.9.2026",
     "messages": [
       {
         "id": "tmsg_1788587211653",
