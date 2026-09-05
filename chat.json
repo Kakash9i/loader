@@ -16,5 +16,14 @@
     "text": "hey",
     "time": "01:19 (05.09.)",
     "timestamp": 1788563990049
+  },
+  {
+    "id": "msg_1788570964651_dzrq",
+    "user": "Sergen",
+    "role": "Supporter",
+    "is_admin": false,
+    "text": "tomek stinkt",
+    "time": "03:16 (05.09.)",
+    "timestamp": 1788570964652
   }
 ]
