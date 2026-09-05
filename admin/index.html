@@ -161,7 +161,7 @@
   .sub-tab.active { background: #1c2133; color: #e5a93c; border-color: #e5a93c; box-shadow: 0 2px 10px rgba(229,169,60,0.15); }
 
   /* CHEAT VIEW GRID */
-  .cheat-view-grid { display: grid; grid-template-columns: 320px 1f&#252;r; gap: 24px; }
+  .cheat-view-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; }
 
   /* LEFT PANEL - CHEAT INFO */
   .info-panel { background: #0c0d13; border: 1px solid #1a1e2b; border-radius: 8px; padding: 20px; }
@@ -568,24 +568,24 @@
   }
   .quick-pill-btn:hover { background: #1c2133; color: #e5a93c; border-color: #e5a93c; }
 
-  .perm-grid { display: grid; grid-template-columns: 1f&#252;r 1f&#252;r; gap: 10px; margin-top: 10px; }
+  .perm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .perm-item { background: #090a0f; border: 1px solid #1e2333; padding: 10px 12px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
   /* CONFIG GRID & AVATAR PROFILE STYLES */
   .config-grid-layout {
     display: grid;
-    grid-template-columns: 320px minmax(0, 1f&#252;r);
+    grid-template-columns: 320px minmax(0, 1fr);
     gap: 20px;
     align-items: flex-start;
   }
   @media (max-width: 1100px) {
     .config-grid-layout {
-      grid-template-columns: 1f&#252;r;
+      grid-template-columns: 1fr;
     }
   }
 
   .avatar-preset-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1f&#252;r);
+    grid-template-columns: repeat(6, 1fr);
     gap: 10px;
     margin-top: 10px;
   }
@@ -654,7 +654,7 @@
   .badge-rank-kunde { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.35); }
 
   /* HIGHLIGHTS / CLIPS GRID & CARDS */
-  .highlights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1f&#252;r)); gap: 20px; }
+  .highlights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
   .clip-card { background: #090b12; border: 1px solid #1a2032; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: all .25s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
   .clip-card:hover { border-color: #e5a93c; transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.7), 0 0 18px rgba(229,169,60,0.28); }
   .clip-media-wrap { position: relative; width: 100%; height: 200px; background: #05060a; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -689,7 +689,7 @@
   .badge-ext-css { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
 
   /* HIGHLIGHTS GRID & CARDS */
-  .highlights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1f&#252;r)); gap: 18px; }
+  .highlights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
   .clip-card { background: #090b12; border: 1px solid #1a2032; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: all .25s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
   .clip-card:hover { border-color: #e5a93c; transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.7), 0 0 18px rgba(229,169,60,0.28); }
   .clip-media-wrap { position: relative; width: 100%; height: 190px; background: #05060a; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -712,7 +712,7 @@
       <button onclick="closeStaffModal()" style="background:none;border:none;color:#64748b;font-size:22px;cursor:pointer;line-height:1;">&times;</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:1f&#252;r 1f&#252;r;gap:12px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
       <div class="modal-field-group">
         <label>BENUTZERNAME</label>
         <input type="text" id="staff-name-input" placeholder="z.B. Supporter1" />
@@ -777,7 +777,7 @@
             </select>
           </div>
           <div style="font-size:10px; color:#64748b; font-weight:700; letter-spacing:0.5px; margin-top:2px;">WAS DARF BEARBEITET WERDEN:</div>
-          <div style="display:grid; grid-template-columns:1f&#252;r 1f&#252;r; gap:6px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
             <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:#cbd5e1; cursor:pointer;">
               <input type="checkbox" id="sp-edit-f-dur" checked style="width:auto;margin:0;cursor:pointer;"> ⏱️ Laufzeit / Ablauf
             </label>
@@ -976,7 +976,7 @@
     </div>
 
     <!-- KEY DISPLAY & PRODUCT SELECTION -->
-    <div style="display:grid;grid-template-columns:1.2f&#252;r 1f&#252;r;gap:12px;">
+    <div style="display:grid;grid-template-columns:1.2f&#252;r 1fr;gap:12px;">
       <div class="modal-field-group">
         <label>KEYAUTH LICENSE KEY</label>
         <div id="edit-lic-key-display" style="color:#f8fafc;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:12px;background:#090a0f;padding:10px 12px;border-radius:6px;border:1px solid #1e2333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
@@ -996,7 +996,7 @@
     </div>
 
     <!-- 2 COLUMN GRID FOR DURATION & STATUS -->
-    <div style="display:grid;grid-template-columns:1f&#252;r 1f&#252;r;gap:12px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
       <div class="modal-field-group">
         <label>LAUFZEIT (DAUER)</label>
         <select id="edit-lic-duration" onchange="onEditModalDurationChange()">
@@ -1156,53 +1156,52 @@
 <div id="toast-msg"></div>
 
 <div id="main-panel">
-  <div class="header">
+    <div class="header">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-      <h1 style="margin:0;font-size:18px;font-weight:900;letter-spacing:2px;color:#f8fafc;">HYSCHOOL ADMIN PANEL</h1>
-      <span id="user-badge" style="background:linear-gradient(135deg, rgba(229,169,60,0.22), rgba(180,120,20,0.12));color:#fbbf24;border:1px solid rgba(251,191,36,0.6);padding:4px 14px;border-radius:14px;font-size:11px;font-weight:900;letter-spacing:1px;box-shadow:0 0 16px rgba(229,169,60,0.35);display:inline-flex;align-items:center;gap:6px;"><span style="color:#fbbf24;">&#128081;</span> INHABER ADMIN</span>
+      <h1 style="margin:0;font-size:18px;font-weight:900;letter-spacing:1px;color:#f8fafc;display:flex;align-items:center;gap:8px;"><span style="color:#e5a93c;">&#9889;</span> HYSCHOOL ADMIN PANEL</h1>
+      <span id="user-badge" style="background:rgba(229,169,60,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.35);padding:3px 10px;border-radius:10px;font-size:10.5px;font-weight:900;letter-spacing:0.5px;display:inline-flex;align-items:center;gap:6px;"><span style="color:#fbbf24;">&#128081;</span> INHABER (ADMIN)</span>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <div class="status-indicator">
+      <div class="status-indicator" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
         <span class="blink-dot"></span>
         <span id="hdr-status">SYSTEM ONLINE</span>
       </div>
 
       <button onclick="openOwnProfileModal()" class="btn-nav-action" style="background:#121624;border:1px solid #232c42;color:#cbd5e1;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-        <span style="color:#10b981;">&#128100;</span> MEIN PROFIL
+        <span style="color:#a855f7;">&#128100;</span> MEIN PROFIL
       </button>
 
-      <button onclick="openSettingsModal()" class="btn-nav-action" style="background:#121624;border:1px solid #232c42;color:#cbd5e1;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-        <span style="color:#e5a93c;">&#9881;&#65039;</span> EINSTELLUNGEN
+      <button onclick="openSettingsModal()" class="btn-nav-action" style="background:#121624;border:1px solid rgba(229,169,60,0.4);color:#e5a93c;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+        <span>&#9881;&#65039;</span> EINSTELLUNGEN
       </button>
 
-      <button onclick="doLogout()" style="background:#141724;border:1px solid #272d40;color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
-        <span>&#128682;</span> LOGOUT
+      <button onclick="doLogout()" style="background:#141724;border:1px solid rgba(244,63,94,0.3);color:#f43f5e;padding:6px 14px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
+        <span style="color:#f43f5e;">&#128682;</span> LOGOUT
       </button>
     </div>
   </div>
 
-  <!-- MAIN NAVIGATION TABS -->
     <div class="main-tabs">
     <div class="main-tab active" onclick="switchMainTab(0)" id="mtab-0">
-      <span style="font-size:13px;color:#e5a93c;">&#127918;</span> CHEATS
+      <span style="font-size:13px;color:#e5a93c;">&#9889;</span> CHEATS
     </div>
     <div class="main-tab" onclick="switchMainTab(1)" id="mtab-1">
       <span style="font-size:13px;color:#cbd5e1;">&#128640;</span> MAYA UPDATER
     </div>
     <div class="main-tab" onclick="switchMainTab(2)" id="mtab-2">
-      <span style="font-size:13px;color:#cbd5e1;">&#128203;</span> USER LOGS
+      <span style="font-size:13px;color:#cbd5e1;">&#128202;</span> USER LOGS
     </div>
     <div class="main-tab" onclick="switchMainTab(3)" id="mtab-3">
       <span style="font-size:13px;color:#cbd5e1;">&#128273;</span> KEYAUTH &amp; RECHTE
     </div>
     <div class="main-tab" onclick="switchMainTab(4)" id="mtab-4">
-      <span style="font-size:13px;color:#cbd5e1;">&#128101;</span> MITARBEITER &amp; RECHTE
+      <span style="font-size:13px;color:#cbd5e1;">&#128737;&#65039;</span> MITARBEITER &amp; RECHTE
     </div>
     <div class="main-tab" onclick="switchMainTab(5)" id="mtab-5">
       <span style="font-size:13px;color:#cbd5e1;">&#128220;</span> ADMIN AUDIT LOGS
     </div>
     <div class="main-tab" onclick="switchMainTab(6)" id="mtab-6">
-      <span style="font-size:13px;color:#cbd5e1;">&#128172;</span> CHAT &amp; SUPPORT
+      <span style="font-size:13px;color:#cbd5e1;">&#128172;</span> CHAT
     </div>
     <div class="main-tab" onclick="switchMainTab(7)" id="mtab-7">
       <span style="font-size:13px;color:#e5a93c;">&#128193;</span> MEINE CONFIGS
@@ -1266,7 +1265,7 @@
     </div>
 
     <!-- STATISTIK KARTEN -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1f&#252;r));gap:14px;margin-bottom:20px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:14px;margin-bottom:20px;">
       <div style="background:#0c0d13;border:1px solid #1a1e2b;border-radius:8px;padding:16px;text-align:center;">
         <div style="font-size:10px;color:#64748b;letter-spacing:1px;font-weight:800;">GESAMT LOGINS</div>
         <div id="stat-total-logins" style="font-size:24px;font-weight:900;color:#e5a93c;margin-top:4px;">0</div>
@@ -1333,7 +1332,7 @@
           </div>
         </div>
         
-        <div style="display:grid;grid-template-columns: 1f&#252;r 1f&#252;r 0.8f&#252;r 1.1f&#252;r 1.2f&#252;r;gap:12px;align-items:end;">
+        <div style="display:grid;grid-template-columns: 1fr 1fr 0.8f&#252;r 1.1fr 1.2f&#252;r;gap:12px;align-items:end;">
           <div>
             <label style="font-size:10px;color:#64748b;letter-spacing:1px;display:block;margin-bottom:6px;font-weight:700;">PRODUKT / CHEAT</label>
             <select id="gen-product" style="width:100%;height:38px;background:#10121a;border:1px solid #1e2333;color:#f8fafc;padding:0 12px;border-radius:6px;font-size:12px;outline:none;">
@@ -1687,12 +1686,12 @@
     </div>
   </div>
 
-  <!-- TAB 7: MEINE CONFIGS (CONFIG UPLOAD SYSTEM) -->
+    <!-- TAB 7: MEINE CONFIGS (CONFIG UPLOAD SYSTEM) -->
   <div class="tab-content" id="tc-7">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
       <div>
         <div class="section-title" style="margin-bottom:4px;font-size:14px;color:#f8fafc;display:flex;align-items:center;gap:8px;font-weight:900;">
-          <span>📁</span> MEINE CLOUD CONFIGS — PROFILE &amp; EINSTELLUNGEN
+          <span>&#128193;</span> MEINE CLOUD CONFIGS &#8212; PROFILE &amp; EINSTELLUNGEN
         </div>
         <p style="font-size:11.5px;color:#94a3b8;margin:0;line-height:1.4;">
           Lade deine Cheat-Configs (.cfg, .ini, .json, .txt, .zip, .css) sicher in die HySchool Cloud hoch, sichere Profile und verwalte sie in Echtzeit.
@@ -1701,61 +1700,61 @@
 
       <div style="display:flex;gap:10px;align-items:center;">
         <button onclick="openSettingsModal()" style="background:#141826;border:1px solid #28334e;color:#e5a93c;padding:9px 16px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;">
-          <span>⚙️</span> PROFIL EINSTELLUNGEN
+          <span>&#9881;&#65039;</span> PROFIL EINSTELLUNGEN
         </button>
         <button onclick="loadUserConfigs(false, true)" class="btn-nav-action" style="padding:9px 16px;">
-          <span>🔄</span> AKTUALISIEREN
+          <span>&#128260;</span> AKTUALISIEREN
         </button>
       </div>
     </div>
 
-    <!-- CUSTOMER STATUS & LICENSE DASHBOARD -->
+    <!-- USER DASHBOARD / ACCOUNT STATUS CARD -->
     <div id="cfg-user-dashboard" style="background:linear-gradient(135deg, #111524 0%, #090c14 100%);border:1px solid #1e273e;border-radius:12px;padding:18px 22px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:0 8px 26px rgba(0,0,0,0.4);">
       <div onclick="openOwnProfileModal()" style="display:flex;align-items:center;gap:14px;cursor:pointer;padding:6px 10px;border-radius:10px;transition:.2s;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='transparent'">
         <div id="dash-avatar-box" style="width:48px;height:48px;border-radius:12px;border:2px solid #e5a93c;overflow:hidden;background:#14192a;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(229,169,60,0.25);">
           <img id="dash-avatar-img" src="https://api.dicebear.com/7.x/bottts/svg?seed=Admin" style="width:100%;height:100%;object-fit:cover;" alt="Avatar">
         </div>
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Eingeloggter Account</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:4px;">&#128100; EINGELOGGTER ACCOUNT</div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
             <span id="cfg-dash-username" style="color:#ffffff;font-size:15px;font-weight:900;">Admin</span>
-            <span id="cfg-dash-role-badge" style="background:rgba(229,169,60,0.15);color:#e5a93c;border:1px solid rgba(229,169,60,0.4);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:900;">👑 Inhaber</span>
+            <span id="cfg-dash-role-badge" class="badge-rank badge-rank-admin">&#128081; Inhaber</span>
           </div>
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">AKTIVER LICENSE KEY</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:4px;">&#128273; AKTIVER LICENSE KEY</div>
           <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
             <span id="cfg-dash-key" class="tag-key-box" style="font-size:11px;">MASTER-ADMIN</span>
-            <button onclick="copyCurrentLicenseKey()" class="quick-pill-btn" style="padding:3px 8px;font-size:10px;">📋 Kopieren</button>
+            <button onclick="copyCurrentLicenseKey()" class="quick-pill-btn" style="padding:3px 8px;font-size:10px;">&#128203; Kopieren</button>
           </div>
         </div>
 
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">FREIGESCHALTETE CHEATS</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:4px;">&#127918; FREIGESCHALTETE CHEATS</div>
           <div id="cfg-dash-cheats-wrap" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;">
             <span class="tag-product">ALLE CHEATS</span>
           </div>
         </div>
 
         <div>
-          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;">LAUFZEIT &amp; STATUS</div>
+          <div style="font-size:10px;color:#64748b;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:4px;">&#9203; LAUFZEIT &amp; STATUS</div>
           <div id="cfg-dash-expiry" style="color:#10b981;font-weight:800;font-size:12px;margin-top:4px;">
-            ♾️ Lifetime / Aktiv
+            &#8734; Lifetime / Aktiv
           </div>
         </div>
       </div>
     </div>
 
     <!-- 2 COLUMN GRID: UPLOAD PANEL (LEFT) & CONFIGS LIST (RIGHT) -->
-    <div style="display:grid;grid-template-columns:360px 1f&#252;r;gap:20px;">
+    <div style="display:grid;grid-template-columns:360px 1fr;gap:20px;">
       
       <!-- LEFT: UPLOAD CONFIG CARD -->
       <div style="background:#090b12;border:1px solid #1a2032;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;">
         <h3 style="font-size:12px;color:#e5a93c;letter-spacing:1px;font-weight:900;margin:0;display:flex;align-items:center;gap:8px;">
-          <span>⬆️</span> NEUE CONFIG HOCHLADEN
+          <span>&#128228;</span> NEUE CONFIG HOCHLADEN
         </h3>
 
         <div class="field">
@@ -1790,8 +1789,8 @@
             ondrop="handleConfigDrop(event)"
             style="min-height:95px;padding:18px;">
             <input type="file" id="cfg-file-input" accept=".cfg,.ini,.json,.txt,.zip,.config,.lua,.css" onchange="onConfigFileSelected(this)">
-            <div style="font-size:24px;color:#e5a93c;">📂</div>
-            <div id="cfg-drop-label" style="font-weight:800;color:#f8fafc;font-size:12px;">Datei auswählen / hier ablegen</div>
+            <div style="font-size:26px;color:#e5a93c;margin-bottom:4px;">&#128193;</div>
+            <div id="cfg-drop-label" style="font-weight:800;color:#f8fafc;font-size:12px;">Datei ausw&#228;hlen / hier ablegen</div>
             <div id="cfg-drop-sublabel" style="font-size:10px;color:#64748b;">.cfg, .ini, .json, .txt, .zip, .lua, .css (Keine .exe)</div>
           </div>
         </div>
@@ -1799,7 +1798,7 @@
         <!-- UPLOAD BUTTON & PROGRESS -->
         <div style="margin-top:4px;">
           <button class="upload-btn" id="cfg-upload-btn" onclick="uploadUserConfig()">
-            🚀 IN DIE CLOUD HOCHLADEN
+            &#128190; IN DIE CLOUD HOCHLADEN
           </button>
           <div class="prog-wrap" id="cfg-prog-wrap">
             <div class="prog-bar"><div class="bar" id="cfg-prog-fill"></div></div>
@@ -1813,15 +1812,15 @@
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:10px;">
             <h3 style="font-size:12.5px;color:#e5a93c;letter-spacing:1px;font-weight:900;margin:0;display:flex;align-items:center;gap:8px;">
-              <span>☁️</span> GESPEICHERTE CLOUD CONFIGS
+              <span>&#9729;&#65039;</span> GESPEICHERTE CLOUD CONFIGS
             </h3>
             <span id="cfg-total-badge" style="background:#121726;color:#cbd5e1;border:1px solid #20283e;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:800;">0 Configs</span>
           </div>
 
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <input type="text" id="cfg-search-input" placeholder="🔍 Configs durchsuchen..." oninput="filterUserConfigs()" style="background:#0e121e;border:1px solid #1d253a;color:#f8fafc;padding:7px 12px;border-radius:6px;font-size:11px;outline:none;width:170px;" />
+            <input type="text" id="cfg-search-input" placeholder="&#128269; Configs durchsuchen..." oninput="filterUserConfigs()" style="background:#0e121e;border:1px solid #1d253a;color:#f8fafc;padding:7px 12px;border-radius:6px;font-size:11px;outline:none;width:170px;" />
             <select id="cfg-filter-game" onchange="filterUserConfigs()" style="background:#0e121e;border:1px solid #1d253a;color:#e5a93c;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:800;outline:none;">
-              <option value="all">🎮 Alle Spiele</option>
+              <option value="all">&#127918; Alle Spiele</option>
               <option value="valorant">VALORANT</option>
               <option value="apex">AI HYSCHOOL</option>
               <option value="tft_helper">TFT HELPER</option>
@@ -1836,11 +1835,11 @@
           <table class="logs-table">
             <thead>
               <tr>
-                <th style="min-width:180px;">PROFIL &amp; DATEI</th>
-                <th style="min-width:120px;">SPIEL / CHEAT</th>
-                <th style="min-width:160px;">BESCHREIBUNG</th>
-                <th style="min-width:140px;">AUTOR / DATUM</th>
-                <th style="min-width:170px;text-align:right;">AKTIONEN</th>
+                <th style="min-width:180px;color:#e5a93c;">PROFIL &amp; DATEI</th>
+                <th style="min-width:120px;color:#e5a93c;">SPIEL / CHEAT</th>
+                <th style="min-width:160px;color:#e5a93c;">BESCHREIBUNG</th>
+                <th style="min-width:140px;color:#e5a93c;">AUTOR / DATUM</th>
+                <th style="min-width:170px;text-align:right;color:#e5a93c;">AKTIONEN</th>
               </tr>
             </thead>
             <tbody id="configs-table-body">
@@ -1852,6 +1851,7 @@
 
     </div>
   </div>
+
   <!-- TAB 8: HIGHLIGHTS & CLIPS -->
   <div class="tab-content" id="tc-8">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
@@ -1883,7 +1883,7 @@
         <button onclick="toggleHighlightUploadCard()" style="background:none;border:none;color:#64748b;font-size:20px;cursor:pointer;">&times;</button>
       </div>
 
-      <div style="display:grid;grid-template-columns: repeat(auto-fit, minmax(280px, 1f&#252;r));gap:16px;">
+      <div style="display:grid;grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));gap:16px;">
         <div>
           <div class="field">
             <label>CLIP TITEL</label>
