@@ -89,7 +89,7 @@
     "topic": "Loader & Crash",
     "description": "safa",
     "status": "in_progress",
-    "assignedTo": null,
+    "assignedTo": "ADMIN",
     "createdAt": "2026-09-05T09:10:33.778Z",
     "closedAt": null,
     "messages": [
@@ -120,6 +120,13 @@
         "text": "sada",
         "time": "11:24",
         "timestamp": 1788600248093
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "[Info: ADMIN hat das Support Ticket ü&#252;bernommen]",
+        "time": "11:31",
+        "timestamp": 1788600713082
       }
     ]
   }
