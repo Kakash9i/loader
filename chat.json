@@ -8,5 +8,15 @@
     "text": "hi",
     "time": "14:43 (05.09.)",
     "timestamp": 1788612210743
+  },
+  {
+    "id": "msg_1788613923240_68zt",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": ".,",
+    "time": "15:12 (05.09.)",
+    "timestamp": 1788613923240
   }
 ]
