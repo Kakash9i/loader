@@ -1,20 +1,6 @@
 [
   {
-    "time": "5.9.2026, 02:08:27",
-    "user": "Admin (Inhaber)",
-    "action": "KEY_CREATED",
-    "target": "HYS-VAL-14D-ULTA-22D1",
-    "details": "1x Key (VALORANT, 14 Tage) generiert für 'Kazi'"
-  },
-  {
-    "time": "5.9.2026, 02:08:15",
-    "user": "Admin (Inhaber)",
-    "action": "BATCH_KEYS_DELETED",
-    "target": "2 Keys",
-    "details": "Folgende Keys wurden gelöscht: HYS-ALL-14D-85QR-MPFM, HYS-VAL-30D-CS0P-BOOM"
-  },
-  {
-    "time": "5.9.2026, 02:06:56",
+    "time": "5.9.2026, 02:08:48",
     "user": "Admin (Inhaber)",
     "action": "LOGIN",
     "target": "-",
