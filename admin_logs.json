@@ -1,41 +1,6 @@
 [
   {
-    "time": "7.9.2026, 01:07:33",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "a.css",
-    "details": "Config \"a\" wurde gel&#246;scht"
-  },
-  {
-    "time": "7.9.2026, 01:07:30",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "a.css",
-    "details": "Config \"a\" wurde gel&#246;scht"
-  },
-  {
-    "time": "7.9.2026, 01:07:28",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "semi.css",
-    "details": "Config \"semi\" wurde gel&#246;scht"
-  },
-  {
-    "time": "7.9.2026, 01:07:25",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "semi.css",
-    "details": "Config \"semi\" wurde gel&#246;scht"
-  },
-  {
-    "time": "7.9.2026, 01:07:10",
-    "user": "ADMIN INHABER",
-    "action": "CHAT_CLEARED",
-    "target": "-",
-    "details": "Team-Chat wurde vom ADMIN geleert"
-  },
-  {
-    "time": "7.9.2026, 01:06:53",
+    "time": "7.9.2026, 01:07:35",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
