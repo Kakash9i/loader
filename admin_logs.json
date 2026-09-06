@@ -1,37 +1,9 @@
 [
   {
-    "time": "6.9.2026, 22:55:52",
+    "time": "6.9.2026, 22:57:12",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
     "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 22:55:05",
-    "user": "12 (Supporter)",
-    "action": "CONFIG_UPLOAD",
-    "target": "semi.css",
-    "details": "Config \"semi\" f&#128100;r valorant hochgeladen von 12"
-  },
-  {
-    "time": "6.9.2026, 22:54:51",
-    "user": "12 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "12 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 22:53:18",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 22:52:41",
-    "user": "12 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "12 (Supporter) hat sich eingeloggt"
   }
 ]
