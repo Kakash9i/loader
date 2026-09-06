@@ -58,6 +58,13 @@
         "text": "[Info: Ticket wurde geschlossen und wird nach 24h gelÃ¶scht]",
         "time": "17:54",
         "timestamp": 1788710063650
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Dein Anliegen wurde erfolgreich gelÃ¶st. Dieses Ticket wird nun geschlossen und fÃ¼r 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!",
+        "time": "17:54",
+        "timestamp": 1788710087539
       }
     ]
   }
