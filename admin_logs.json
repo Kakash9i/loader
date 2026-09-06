@@ -1,5 +1,12 @@
 [
   {
+    "time": "7.9.2026, 01:12:00",
+    "user": "ADMIN INHABER",
+    "action": "CONFIG_UPLOAD",
+    "target": "legit.css",
+    "details": "Config \"LEGIT\" f&#252;r valorant hochgeladen von ADMIN"
+  },
+  {
     "time": "7.9.2026, 01:11:49",
     "user": "ADMIN INHABER",
     "action": "CONFIG_EDITED",
