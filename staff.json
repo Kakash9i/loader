@@ -51,7 +51,16 @@
       "can_manage_cheats": false,
       "can_view_logs": true,
       "can_manage_staff": false,
-      "assignable_roles": []
+      "assignable_roles": [
+        "co-admin",
+        "developer",
+        "moderator",
+        "supporter",
+        "elite",
+        "vip",
+        "donator",
+        "premium"
+      ]
     }
   }
 ]
