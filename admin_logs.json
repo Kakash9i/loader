@@ -1,5 +1,12 @@
 [
   {
+    "time": "6.9.2026, 20:41:47",
+    "user": "123 (Co-ADMIN)",
+    "action": "CONFIG_UPLOAD",
+    "target": "semi.css",
+    "details": "Config \"semi\" f&#128100;r valorant hochgeladen von 123"
+  },
+  {
     "time": "6.9.2026, 20:41:22",
     "user": "123 (Co-ADMIN)",
     "action": "LOGIN",
