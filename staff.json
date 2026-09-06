@@ -19,7 +19,15 @@
       "can_delete_keys": true,
       "can_manage_cheats": false,
       "can_view_logs": true,
-      "can_manage_staff": false
+      "can_manage_staff": false,
+      "assignable_roles": [
+        "moderator",
+        "supporter",
+        "elite",
+        "vip",
+        "donator",
+        "premium"
+      ]
     }
   },
   {
