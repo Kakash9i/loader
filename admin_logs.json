@@ -1,55 +1,6 @@
 [
   {
-    "time": "7.9.2026, 01:36:19",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_EDITED",
-    "target": "legit.css",
-    "details": "Config \"LEGIT - DIA-IMMORTAL\" wurde bearbeitet von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 01:15:01",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_EDITED",
-    "target": "legit.css",
-    "details": "Config \"LEGIT\" wurde bearbeitet von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 01:14:47",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "semi.css",
-    "details": "Config \"SEMI - IMMORTAL\" wurde gel&#246;scht"
-  },
-  {
-    "time": "7.9.2026, 01:12:16",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_EDITED",
-    "target": "legit.css",
-    "details": "Config \"LEGIT\" wurde bearbeitet von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 01:12:00",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_UPLOAD",
-    "target": "legit.css",
-    "details": "Config \"LEGIT\" f&#252;r valorant hochgeladen von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 01:11:49",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_EDITED",
-    "target": "semi.css",
-    "details": "Config \"SEMI - IMMORTAL\" wurde bearbeitet von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 01:11:31",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_UPLOAD",
-    "target": "semi.css",
-    "details": "Config \"SEMI - IMMORTAL\" f&#252;r valorant hochgeladen von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 01:07:35",
+    "time": "7.9.2026, 01:36:53",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
