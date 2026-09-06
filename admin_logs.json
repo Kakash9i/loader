@@ -1,5 +1,19 @@
 [
   {
+    "time": "6.9.2026, 19:50:19",
+    "user": "ADMIN INHABER",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "ADMIN (Inhaber) hat sich eingeloggt"
+  },
+  {
+    "time": "6.9.2026, 19:50:16",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_EDITED",
+    "target": "123",
+    "details": "Mitarbeiter '123' (Moderator) aktualisiert"
+  },
+  {
     "time": "6.9.2026, 19:50:05",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
