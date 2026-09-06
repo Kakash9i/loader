@@ -100,6 +100,13 @@
         "text": "Dein Anliegen wurde erfolgreich gel&#246;st. Dieses Ticket wird nun geschlossen und f&#252;r 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!",
         "time": "19:48",
         "timestamp": 1788716890355
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Du wurdest erfolgreich freigeschaltet! Viel Spa&#223; mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.",
+        "time": "23:19",
+        "timestamp": 1788729565479
       }
     ]
   }
