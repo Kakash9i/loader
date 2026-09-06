@@ -4,7 +4,6 @@
     "key": "123",
     "rank": [
       "admin",
-      "co-admin",
       "vip",
       "donator",
       "premium"
@@ -26,6 +25,7 @@
     "username": "ADMIN",
     "rank": [
       "admin",
+      "co-admin",
       "vip",
       "donator",
       "premium"
@@ -42,6 +42,7 @@
     "username": "ADMIN",
     "rank": [
       "admin",
+      "co-admin",
       "vip",
       "donator",
       "premium"
