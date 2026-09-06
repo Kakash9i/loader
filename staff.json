@@ -29,5 +29,38 @@
         "premium"
       ]
     }
+  },
+  {
+    "name": "123",
+    "password": "123",
+    "role": "Co-ADMIN",
+    "permissions": {
+      "can_generate_keys": true,
+      "max_duration": "30",
+      "can_edit_keys": true,
+      "edit_max_duration": "30",
+      "edit_allow_duration": true,
+      "edit_allow_product": false,
+      "edit_allow_status": true,
+      "edit_allow_note": true,
+      "edit_scope": "own",
+      "can_pause_keys": true,
+      "max_pause_duration": "7",
+      "can_reset_hwid": true,
+      "can_delete_keys": false,
+      "can_manage_cheats": false,
+      "can_view_logs": true,
+      "can_manage_staff": false,
+      "assignable_roles": [
+        "co-admin",
+        "developer",
+        "moderator",
+        "supporter",
+        "elite",
+        "vip",
+        "donator",
+        "premium"
+      ]
+    }
   }
 ]
