@@ -65,6 +65,13 @@
         "text": "Dein Anliegen wurde erfolgreich gelÃ¶st. Dieses Ticket wird nun geschlossen und fÃ¼r 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!",
         "time": "17:54",
         "timestamp": 1788710087539
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Dein HWID-Reset wurde erfolgreich durchgef&#252;hrt. Du kannst dich nun auf deinem Ger&#228;t im Loader einloggen.",
+        "time": "18:30",
+        "timestamp": 1788712220060
       }
     ]
   }
