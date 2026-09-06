@@ -23,7 +23,7 @@
     "duration": "20",
     "duration_label": "20 Tage",
     "used": false,
-    "paused": false,
+    "paused": true,
     "used_by": "dnz",
     "created_by": "Admin",
     "hwid": "",
