@@ -1,5 +1,19 @@
 [
   {
+    "time": "6.9.2026, 19:51:22",
+    "user": "123 (Co-ADMIN)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "123 (Co-ADMIN) hat sich eingeloggt"
+  },
+  {
+    "time": "6.9.2026, 19:51:18",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_EDITED",
+    "target": "123",
+    "details": "Mitarbeiter '123' (Co-ADMIN) aktualisiert"
+  },
+  {
     "time": "6.9.2026, 19:51:07",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
