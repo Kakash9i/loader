@@ -1,79 +1,9 @@
 [
   {
-    "time": "6.9.2026, 21:05:26",
+    "time": "6.9.2026, 21:05:41",
     "user": "123 (Supporter)",
     "action": "LOGIN",
     "target": "-",
     "details": "123 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 21:05:22",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_EDITED",
-    "target": "123",
-    "details": "Mitarbeiter '123' (Supporter) aktualisiert"
-  },
-  {
-    "time": "6.9.2026, 21:05:13",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 21:05:12",
-    "user": "123 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "123 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 20:57:44",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 20:57:16",
-    "user": "123 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "123 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 20:45:11",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 20:45:00",
-    "user": "123 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "123 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 20:44:52",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_EDITED",
-    "target": "Senator Crane",
-    "details": "Mitarbeiter 'Senator Crane' (Co-ADMIN) aktualisiert"
-  },
-  {
-    "time": "6.9.2026, 20:44:44",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_EDITED",
-    "target": "123",
-    "details": "Mitarbeiter '123' (Supporter) aktualisiert"
-  },
-  {
-    "time": "6.9.2026, 20:44:20",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
   }
 ]
