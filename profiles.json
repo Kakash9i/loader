@@ -1,4 +1,11 @@
 {
+  "12": {
+    "username": "12",
+    "rank": [
+      "co-admin",
+      "premium"
+    ]
+  },
   "123": {
     "username": "123",
     "key": "123",
@@ -25,7 +32,6 @@
     "username": "ADMIN",
     "rank": [
       "admin",
-      "co-admin",
       "vip",
       "donator",
       "premium"
@@ -42,7 +48,6 @@
     "username": "ADMIN",
     "rank": [
       "admin",
-      "co-admin",
       "vip",
       "donator",
       "premium"
