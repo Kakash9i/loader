@@ -55,5 +55,15 @@
     "text": "yo",
     "time": "21:06 (06.09.)",
     "timestamp": 1788721585751
+  },
+  {
+    "id": "msg_1788721618904_nl4a",
+    "user": "123",
+    "role": "Supporter",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "fgdnh",
+    "time": "21:06 (06.09.)",
+    "timestamp": 1788721618904
   }
 ]
