@@ -65,5 +65,15 @@
     "text": "fgdnh",
     "time": "21:06 (06.09.)",
     "timestamp": 1788721618904
+  },
+  {
+    "id": "msg_1788722025414_n9p2",
+    "user": "123",
+    "role": "Co-ADMIN",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "s",
+    "time": "21:13 (06.09.)",
+    "timestamp": 1788722025414
   }
 ]
