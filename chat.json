@@ -1,5 +1,12 @@
 [
   {
+    "id": "msg_1788639961383",
+    "user": "marc",
+    "rank": "kunde",
+    "text": "hey",
+    "time": "22:26"
+  },
+  {
     "id": "msg_1788639956324_z5e7",
     "user": "ADMIN",
     "role": "Inhaber",
@@ -10,10 +17,13 @@
     "timestamp": 1788639956324
   },
   {
-    "id": "msg_1788639961383",
-    "user": "marc",
-    "rank": "kunde",
-    "text": "hey",
-    "time": "22:26"
+    "id": "msg_1788717097635_brbz",
+    "user": "123",
+    "role": "Co-ADMIN",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "yo",
+    "time": "19:51 (06.09.)",
+    "timestamp": 1788717097635
   }
 ]
