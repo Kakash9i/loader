@@ -45,5 +45,15 @@
     "text": "df",
     "time": "21:05 (06.09.)",
     "timestamp": 1788721533670
+  },
+  {
+    "id": "msg_1788721585751_n8o0",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "yo",
+    "time": "21:06 (06.09.)",
+    "timestamp": 1788721585751
   }
 ]
