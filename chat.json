@@ -35,5 +35,15 @@
     "text": "f",
     "time": "20:41 (06.09.)",
     "timestamp": 1788720089746
+  },
+  {
+    "id": "msg_1788721533670_lhl5",
+    "user": "123",
+    "role": "Supporter",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "df",
+    "time": "21:05 (06.09.)",
+    "timestamp": 1788721533670
   }
 ]
