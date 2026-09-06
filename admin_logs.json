@@ -1,5 +1,19 @@
 [
   {
+    "time": "6.9.2026, 20:45:00",
+    "user": "123 (Supporter)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "123 (Supporter) hat sich eingeloggt"
+  },
+  {
+    "time": "6.9.2026, 20:44:52",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_EDITED",
+    "target": "Senator Crane",
+    "details": "Mitarbeiter 'Senator Crane' (Co-ADMIN) aktualisiert"
+  },
+  {
     "time": "6.9.2026, 20:44:44",
     "user": "ADMIN INHABER",
     "action": "STAFF_EDITED",
