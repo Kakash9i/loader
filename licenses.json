@@ -22,14 +22,14 @@
     "product_name": "VALORANT",
     "duration": "20",
     "duration_label": "20 Tage",
-    "used": false,
+    "used": true,
     "paused": false,
     "used_by": "dnz",
     "created_by": "Admin",
-    "hwid": "",
+    "hwid": "bf45749e-f22f-4be0-8dad-bc3b73bcdf63",
     "created_at": "5.9.2026, 02:22:37",
-    "first_used_at": "",
-    "expires_at": "25.09.2026 02:57",
+    "first_used_at": "06.09.2026, 23:55:37",
+    "expires_at": "26.09.2026 23:55",
     "note": "dnz"
   },
   {
