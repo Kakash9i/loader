@@ -1,23 +1,5 @@
 [
   {
-    "id": "cfg_1788720106263_jfegw",
-    "key": "ADMIN",
-    "user": "123",
-    "author": "123",
-    "role": "Co-ADMIN",
-    "game": "valorant",
-    "name": "semi",
-    "desc": "",
-    "filename": "semi.css",
-    "size": 150,
-    "date": "06.09.2026 20:41",
-    "timestamp": 1788720106263,
-    "likes": 0,
-    "likedBy": [],
-    "downloads": 0,
-    "contentB64": "LyogSHlTY2hvb2wgU0VNSSAtIElNTU9SVEFMIFZhbG9yYW50IENvbmZpZyAqLwouYWltYm90LWZvdj17IDQuMCB9OwouYWltYm90LXNtb290aD17IDEyLjAgfTsKLmVzcC1ib3g9eyB0cnVlIH07Ci5lc3Atc2tlbGV0b249eyB0cnVlIH07Ci5yY3M9eyB0cnVlIH07"
-  },
-  {
     "id": "cfg_1788621521309_oxxps",
     "key": "ADMIN",
     "user": "ADMIN",
