@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "hl_1788702783757",
+    "title": "sa",
+    "game": "valorant",
+    "desc": "Keine Beschreibung",
+    "author": "ADMIN",
+    "isCensored": true,
+    "censoredName": "[Zensiert &#128274;]",
+    "rank": "inhaber",
+    "isUserClip": false,
+    "videoUrl": "https://medal.tv/de/games/valorant/clips/n7tBAFuBd0Venm4a0?invite=cr-MSxkS2ssNDk0Mzk0NTc",
+    "videoType": "medal",
+    "date": "6.9.2026 15:53",
+    "likes": 1,
+    "likedBy": [
+      "ADMIN"
+    ]
+  }
+]
