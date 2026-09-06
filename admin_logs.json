@@ -1,30 +1,9 @@
 [
   {
-    "time": "6.9.2026, 23:42:47",
+    "time": "6.9.2026, 23:43:06",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
     "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 23:42:41",
-    "user": "12 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "12 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 23:42:33",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "6.9.2026, 23:42:27",
-    "user": "12 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "12 (Supporter) hat sich eingeloggt"
   }
 ]
