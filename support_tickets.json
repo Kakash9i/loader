@@ -44,6 +44,13 @@
         "text": "sad",
         "time": "00:35",
         "timestamp": 1788647705100
+      },
+      {
+        "sender": "ADMIN",
+        "role": "Inhaber",
+        "text": "Dein HWID-Reset wurde erfolgreich durchgefÃ¼hrt. Du kannst dich nun auf deinem GerÃ¤t im Loader einloggen.",
+        "time": "17:54",
+        "timestamp": 1788710050513
       }
     ]
   },
