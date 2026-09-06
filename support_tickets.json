@@ -60,53 +60,5 @@
         "timestamp": 1788710063650
       }
     ]
-  },
-  {
-    "id": "TICK-MTOVQGJ5",
-    "customerName": "marc",
-    "customerKey": "HYS-VAL-30D-NDWU-ZEKQ",
-    "topic": "HWID Reset",
-    "description": "sdTgs",
-    "status": "closed",
-    "assignedTo": "ADMIN",
-    "createdAt": "2026-09-05T21:13:08.657Z",
-    "closedAt": "2026-09-05T21:42:26.033Z",
-    "messages": [
-      {
-        "sender": "marc",
-        "role": "Kunde",
-        "text": "[Ticket Erstellt: HWID Reset]\nsdTgs",
-        "time": "23:13",
-        "timestamp": 1788642788657
-      },
-      {
-        "sender": "marc",
-        "role": "Kunde",
-        "text": "yoo",
-        "time": "23:13",
-        "timestamp": 1788642792377
-      },
-      {
-        "sender": "ADMIN",
-        "role": "Inhaber",
-        "text": "[Info: ADMIN hat das Support Ticket übernommen]",
-        "time": "23:13",
-        "timestamp": 1788642802340
-      },
-      {
-        "sender": "marc",
-        "role": "Kunde",
-        "text": "hey",
-        "time": "23:13",
-        "timestamp": 1788642810748
-      },
-      {
-        "sender": "ADMIN",
-        "role": "Inhaber",
-        "text": "[Info: Ticket wurde geschlossen und wird nach 24h gelöscht]",
-        "time": "23:42",
-        "timestamp": 1788644546033
-      }
-    ]
   }
 ]
