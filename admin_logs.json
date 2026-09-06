@@ -1,5 +1,12 @@
 [
   {
+    "time": "6.9.2026, 21:14:00",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_CREATED",
+    "target": "12",
+    "details": "Neuen Mitarbeiter '12' (Supporter) angelegt"
+  },
+  {
     "time": "6.9.2026, 21:13:58",
     "user": "ADMIN INHABER",
     "action": "STAFF_DELETED",
