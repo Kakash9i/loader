@@ -93,6 +93,13 @@
         "text": "Du wurdest erfolgreich freigeschaltet! Viel Spa&#223; mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.",
         "time": "19:48",
         "timestamp": 1788716880166
+      },
+      {
+        "sender": "123",
+        "role": "Supporter",
+        "text": "Dein Anliegen wurde erfolgreich gel&#246;st. Dieses Ticket wird nun geschlossen und f&#252;r 24 Stunden archiviert. Bei weiteren Fragen erstelle bitte einfach ein neues Ticket!",
+        "time": "19:48",
+        "timestamp": 1788716890355
       }
     ]
   }
