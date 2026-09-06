@@ -25,7 +25,7 @@
   {
     "name": "123",
     "password": "123",
-    "role": "Moderator",
+    "role": "Co-ADMIN",
     "permissions": {
       "can_generate_keys": true,
       "max_duration": "30",
