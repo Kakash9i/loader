@@ -1,5 +1,12 @@
 [
   {
+    "time": "7.9.2026, 04:13:16",
+    "user": "12 (Supporter)",
+    "action": "KEY_PAUSED",
+    "target": "HYS-VAL-14D-NTDU-REOQ",
+    "details": "Key Status geändert auf Pausiert (Erlaubt: Max. 7 Tage)"
+  },
+  {
     "time": "7.9.2026, 04:12:40",
     "user": "12 (Supporter)",
     "action": "LOGIN",
