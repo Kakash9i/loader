@@ -239,15 +239,11 @@
     <div class="login-logo">HY<span>SCHOOL</span></div>
     <div class="login-sub">KUNDEN PORTAL</div>
     <div class="login-field">
-      <label>BENUTZERNAME</label>
-      <input type="text" id="login-user" placeholder="Dein Benutzername" onkeydown="if(event.key==='Enter')doLogin()">
-    </div>
-    <div class="login-field">
-      <label>PASSWORT</label>
-      <input type="password" id="login-pw" placeholder="Dein Passwort" onkeydown="if(event.key==='Enter')doLogin()">
+      <label>LIZENZSCHLÜSSEL</label>
+      <input type="text" id="login-key" placeholder="Dein Lizenzschlüssel" onkeydown="if(event.key==='Enter')doLogin()">
     </div>
     <button class="login-btn" onclick="doLogin()">&#128274; EINLOGGEN</button>
-    <div class="login-err" id="login-err">Falscher Benutzername oder Passwort.</div>
+    <div class="login-err" id="login-err">Falscher Lizenzschlüssel.</div>
   </div>
 </div>
 
@@ -498,23 +494,40 @@ function fmtDate(ts) {
    LOGIN
    ============================================================ */
 async function doLogin() {
-  const user = document.getElementById('login-user').value.trim();
-  const pw   = document.getElementById('login-pw').value.trim();
-  if (!user || !pw) { showLoginErr('Bitte alle Felder ausfüllen.'); return; }
+  const key = document.getElementById('login-key').value.trim();
+  if (!key) { showLoginErr('Bitte Lizenzschlüssel eingeben.'); return; }
 
-  // Load customers from GitHub
-  const data = await ghFetch('customers.json');
-  if (Array.isArray(data)) ALL_CUSTOMERS = data;
+  // Load licenses from GitHub
+  const data = await ghFetch('licenses.json');
+  let ALL_LICENSES = [];
+  if (Array.isArray(data)) ALL_LICENSES = data;
   else {
-    // fallback: try localStorage
-    try { ALL_CUSTOMERS = JSON.parse(localStorage.getItem('hy_customers') || '[]'); } catch { ALL_CUSTOMERS = []; }
+    try { ALL_LICENSES = JSON.parse(localStorage.getItem('hyschool_licenses_cache') || '[]'); } catch { ALL_LICENSES = []; }
   }
 
-  const match = ALL_CUSTOMERS.find(c => c.username.toLowerCase() === user.toLowerCase() && c.password === pw);
-  if (!match) { showLoginErr('Falscher Benutzername oder Passwort.'); return; }
+  const match = ALL_LICENSES.find(l => l.key === key);
+  if (!match) { showLoginErr('Ungültiger Lizenzschlüssel!'); return; }
+
+  // HWID Simulation (Browser-ID)
+  let myHwid = localStorage.getItem('hy_browser_hwid');
+  if(!myHwid) {
+    myHwid = "BW-" + Math.random().toString(36).substr(2, 9).toUpperCase();
+    localStorage.setItem('hy_browser_hwid', myHwid);
+  }
+
+  if(!match.hwid) {
+    match.hwid = myHwid;
+    match.used = true;
+    if(!match.first_used_at) match.first_used_at = new Date().toISOString();
+    await ghPush('licenses.json', ALL_LICENSES, 'Bind HWID via Customer Panel');
+  } else if (match.hwid !== myHwid) {
+    showLoginErr('HWID Error: Key ist bereits an ein anderes Gerät gebunden!');
+    return;
+  }
+  if (match.paused) { showLoginErr('Key ist pausiert!'); return; }
 
   CURRENT_CUSTOMER = match;
-  localStorage.setItem('hy_customer_session', JSON.stringify({ username: match.username, password: match.password }));
+  localStorage.setItem('hy_customer_session', JSON.stringify({ key: match.key }));
   startPanel();
 }
 
@@ -528,12 +541,18 @@ function showLoginErr(msg) {
 async function autoLogin() {
   try {
     const sess = JSON.parse(localStorage.getItem('hy_customer_session') || 'null');
-    if (!sess) return;
-    const data = await ghFetch('customers.json');
-    if (Array.isArray(data)) ALL_CUSTOMERS = data;
-    else { try { ALL_CUSTOMERS = JSON.parse(localStorage.getItem('hy_customers') || '[]'); } catch { ALL_CUSTOMERS = []; } }
-    const match = ALL_CUSTOMERS.find(c => c.username.toLowerCase() === sess.username.toLowerCase() && c.password === sess.password);
-    if (match) { CURRENT_CUSTOMER = match; startPanel(); }
+    if (!sess || !sess.key) return;
+    const data = await ghFetch('licenses.json');
+    let ALL_LICENSES = [];
+    if (Array.isArray(data)) ALL_LICENSES = data;
+    else { try { ALL_LICENSES = JSON.parse(localStorage.getItem('hyschool_licenses_cache') || '[]'); } catch { ALL_LICENSES = []; } }
+    
+    const match = ALL_LICENSES.find(l => l.key === sess.key);
+    let myHwid = localStorage.getItem('hy_browser_hwid');
+    if (match && match.hwid === myHwid && !match.paused) { 
+      CURRENT_CUSTOMER = match; 
+      startPanel(); 
+    }
   } catch {}
 }
 
@@ -542,8 +561,7 @@ function doLogout() {
   CURRENT_CUSTOMER = null;
   document.getElementById('main-panel').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
-  document.getElementById('login-user').value = '';
-  document.getElementById('login-pw').value = '';
+  document.getElementById('login-key').value = '';
 }
 
 /* ============================================================
@@ -553,7 +571,7 @@ function startPanel() {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('main-panel').style.display = 'flex';
 
-  const name = CURRENT_CUSTOMER.username;
+  const name = CURRENT_CUSTOMER.used_by || (CURRENT_CUSTOMER.key ? CURRENT_CUSTOMER.key.substring(0,8) + '...' : 'Kunde');
   document.getElementById('header-name').textContent = name;
   const avatarSrc = localStorage.getItem('hy_cust_avatar_' + name) || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(name)}`;
   document.getElementById('header-avatar').src = avatarSrc;
