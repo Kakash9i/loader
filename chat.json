@@ -105,5 +105,15 @@
     "text": "was geht ab",
     "time": "02:19 (07.09.)",
     "timestamp": 1788740352545
+  },
+  {
+    "id": "msg_1788746936247_1ite",
+    "user": "12",
+    "role": "Supporter",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "12",
+    "time": "04:08 (07.09.)",
+    "timestamp": 1788746936247
   }
 ]
