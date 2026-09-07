@@ -1,4 +1,11 @@
 {
+  "HYS-ALL-30D-7BC1-G71L": {
+    "valorant": true,
+    "apex": true,
+    "tft_helper": true,
+    "naraka": true,
+    "coc": true
+  },
   "HYS-VAL-30D-NDWU-ZEKQ": {
     "valorant": true,
     "apex": false,
@@ -15,10 +22,10 @@
   },
   "HYS-ALL-14D-UABB-8GXX": {
     "valorant": true,
-    "apex": false,
-    "tft_helper": false,
-    "naraka": false,
-    "coc": false
+    "apex": true,
+    "tft_helper": true,
+    "naraka": true,
+    "coc": true
   },
   "HYS-VAL-1D-HS9E-FOKL": {
     "valorant": true,
