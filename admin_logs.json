@@ -1,5 +1,12 @@
 [
   {
+    "time": "7.9.2026, 05:58:02",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_EDITED",
+    "target": "1",
+    "details": "Mitarbeiter '1' (Supporter) aktualisiert"
+  },
+  {
     "time": "7.9.2026, 05:57:51",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
