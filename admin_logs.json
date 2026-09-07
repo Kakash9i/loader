@@ -1,5 +1,12 @@
 [
   {
+    "time": "7.9.2026, 02:08:54",
+    "user": "ADMIN INHABER",
+    "action": "CONFIG_EDITED",
+    "target": "legit.css",
+    "details": "Config \"LEGIT - DIA-IMMORTAL\" wurde bearbeitet von ADMIN"
+  },
+  {
     "time": "7.9.2026, 02:08:40",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
