@@ -1,1 +1,109 @@
-[]
+[
+  {
+    "id": "msg_1788639961383",
+    "user": "marc",
+    "rank": "kunde",
+    "text": "hey",
+    "time": "22:26"
+  },
+  {
+    "id": "msg_1788639956324_z5e7",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "hey",
+    "time": "22:25 (05.09.)",
+    "timestamp": 1788639956324
+  },
+  {
+    "id": "msg_1788717097635_brbz",
+    "user": "123",
+    "role": "Co-ADMIN",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "yo",
+    "time": "19:51 (06.09.)",
+    "timestamp": 1788717097635
+  },
+  {
+    "id": "msg_1788720089746_xa4t",
+    "user": "123",
+    "role": "Co-ADMIN",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "f",
+    "time": "20:41 (06.09.)",
+    "timestamp": 1788720089746
+  },
+  {
+    "id": "msg_1788721533670_lhl5",
+    "user": "123",
+    "role": "Supporter",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "df",
+    "time": "21:05 (06.09.)",
+    "timestamp": 1788721533670
+  },
+  {
+    "id": "msg_1788721585751_n8o0",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "yo",
+    "time": "21:06 (06.09.)",
+    "timestamp": 1788721585751
+  },
+  {
+    "id": "msg_1788721618904_nl4a",
+    "user": "123",
+    "role": "Supporter",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "fgdnh",
+    "time": "21:06 (06.09.)",
+    "timestamp": 1788721618904
+  },
+  {
+    "id": "msg_1788722025414_n9p2",
+    "user": "123",
+    "role": "Co-ADMIN",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "s",
+    "time": "21:13 (06.09.)",
+    "timestamp": 1788722025414
+  },
+  {
+    "id": "msg_1788722054875_t3at",
+    "user": "12",
+    "role": "Supporter",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "yo",
+    "time": "21:14 (06.09.)",
+    "timestamp": 1788722054875
+  },
+  {
+    "id": "msg_1788725817848_49q1",
+    "user": "marc",
+    "role": "Kunde",
+    "is_admin": false,
+    "is_customer": true,
+    "text": "yo",
+    "time": "22:16 (06.09.)",
+    "timestamp": 1788725817848
+  },
+  {
+    "id": "msg_1788740352545_7a17",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "was geht ab",
+    "time": "02:19 (07.09.)",
+    "timestamp": 1788740352545
+  }
+]
