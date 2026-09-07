@@ -115,5 +115,15 @@
     "text": "12",
     "time": "04:08 (07.09.)",
     "timestamp": 1788746936247
+  },
+  {
+    "id": "msg_1788796495098_pjji",
+    "user": "1",
+    "role": "Supporter",
+    "is_admin": false,
+    "is_customer": false,
+    "text": "yo",
+    "time": "17:54 (07.09.)",
+    "timestamp": 1788796495098
   }
 ]
