@@ -642,11 +642,11 @@ async function sendChatMsg() {
   if (!text) return;
   inp.value = '';
 
-  const msg = { user: CURRENT_CUSTOMER.username, text, ts: Date.now(), role: 'Kunde' };
+  const msg = { user: (CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key), text, ts: Date.now(), role: 'Kunde' };
   CHAT_MESSAGES.push(msg);
   renderChat();
 
-  const ok = await ghPush('chat.json', CHAT_MESSAGES, `Chat: ${CURRENT_CUSTOMER.username}`);
+  const ok = await ghPush('chat.json', CHAT_MESSAGES, `Chat: ${(CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key)}`);
   if (!ok) {
     try { localStorage.setItem('hy_chat', JSON.stringify(CHAT_MESSAGES)); } catch {}
     showToast('Nachricht gespeichert (offline)', 'info');
@@ -776,12 +776,12 @@ const TICKET_CATS = { key: '🔑 Key Problem', hwid: '💻 HWID Reset', loader: 
 const TICKET_PRIO = { normal: '🟢 Normal', high: '🟠 Hoch', urgent: '🔴 Dringend' };
 
 async function loadMyTickets() {
-  const key = 'hy_tickets_' + CURRENT_CUSTOMER.username;
+  const key = 'hy_tickets_' + (CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key);
   try { MY_TICKETS = JSON.parse(localStorage.getItem(key) || '[]'); } catch { MY_TICKETS = []; }
   // also try GitHub
   const data = await ghFetch('tickets.json');
   if (Array.isArray(data)) {
-    MY_TICKETS = data.filter(t => t.customer === CURRENT_CUSTOMER.username);
+    MY_TICKETS = data.filter(t => t.customer === (CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key));
     localStorage.setItem(key, JSON.stringify(MY_TICKETS));
   }
   renderTicketList();
@@ -816,7 +816,7 @@ async function submitTicket() {
 
   const ticket = {
     id: 'TK-' + Date.now(),
-    customer: CURRENT_CUSTOMER.username,
+    customer: (CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key),
     subject,
     category,
     priority,
@@ -827,7 +827,7 @@ async function submitTicket() {
   };
 
   MY_TICKETS.push(ticket);
-  const lsKey = 'hy_tickets_' + CURRENT_CUSTOMER.username;
+  const lsKey = 'hy_tickets_' + (CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key);
   localStorage.setItem(lsKey, JSON.stringify(MY_TICKETS));
 
   // Save to GitHub tickets.json
@@ -835,7 +835,7 @@ async function submitTicket() {
   const existing = await ghFetch('tickets.json');
   if (Array.isArray(existing)) allTickets = existing;
   allTickets.push(ticket);
-  const ok = await ghPush('tickets.json', allTickets, `Ticket von ${CURRENT_CUSTOMER.username}: ${subject}`);
+  const ok = await ghPush('tickets.json', allTickets, `Ticket von ${(CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key)}: ${subject}`);
 
   if (ok) showToast('Ticket erstellt! Wir melden uns bald.', 'ok');
   else showToast('Ticket gespeichert (offline).', 'info');
@@ -882,13 +882,13 @@ async function sendTicketReply() {
   const text = document.getElementById('tmodal-reply-input').value.trim();
   if (!text) return;
 
-  const reply = { user: CURRENT_CUSTOMER.username, text, ts: Date.now(), isStaff: false };
+  const reply = { user: (CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key), text, ts: Date.now(), isStaff: false };
   const t = MY_TICKETS.find(x => x.id === _activeTicketId);
   if (!t) return;
   t.replies = t.replies || [];
   t.replies.push(reply);
 
-  localStorage.setItem('hy_tickets_' + CURRENT_CUSTOMER.username, JSON.stringify(MY_TICKETS));
+  localStorage.setItem('hy_tickets_' + (CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key), JSON.stringify(MY_TICKETS));
   document.getElementById('tmodal-reply-input').value = '';
 
   // Update GitHub
@@ -897,7 +897,7 @@ async function sendTicketReply() {
   if (Array.isArray(existing)) {
     allTickets = existing.map(x => x.id === _activeTicketId ? t : x);
   } else allTickets = MY_TICKETS;
-  await ghPush('tickets.json', allTickets, `Ticket-Reply von ${CURRENT_CUSTOMER.username}`);
+  await ghPush('tickets.json', allTickets, `Ticket-Reply von ${(CURRENT_CUSTOMER.used_by || CURRENT_CUSTOMER.key)}`);
 
   openTicketModal(_activeTicketId);
   showToast('Antwort gesendet', 'ok');
