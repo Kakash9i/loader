@@ -1,86 +1,9 @@
 [
   {
-    "time": "7.9.2026, 05:58:07",
+    "time": "7.9.2026, 06:00:14",
     "user": "1 (Supporter)",
     "action": "LOGIN",
     "target": "-",
     "details": "1 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "7.9.2026, 05:58:02",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_EDITED",
-    "target": "1",
-    "details": "Mitarbeiter '1' (Supporter) aktualisiert"
-  },
-  {
-    "time": "7.9.2026, 05:57:51",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "7.9.2026, 05:57:37",
-    "user": "1 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "1 (Supporter) hat sich eingeloggt"
-  },
-  {
-    "time": "7.9.2026, 05:57:33",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_CREATED",
-    "target": "1",
-    "details": "Neuen Mitarbeiter '1' (Supporter) angelegt"
-  },
-  {
-    "time": "7.9.2026, 05:57:29",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_DELETED",
-    "target": "12",
-    "details": "Mitarbeiter '12' entfernt"
-  },
-  {
-    "time": "7.9.2026, 05:57:23",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "7.9.2026, 05:57:08",
-    "user": "12 (Moderator)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "12 (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "7.9.2026, 05:57:02",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_CREATED",
-    "target": "12",
-    "details": "Neuen Mitarbeiter '12' (Moderator) angelegt"
-  },
-  {
-    "time": "7.9.2026, 05:56:34",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_DELETED",
-    "target": "12",
-    "details": "Mitarbeiter '12' entfernt"
-  },
-  {
-    "time": "7.9.2026, 05:56:26",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "7.9.2026, 05:55:27",
-    "user": "12 (Supporter)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "12 (Supporter) hat sich eingeloggt"
   }
 ]
