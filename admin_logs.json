@@ -1,5 +1,19 @@
 [
   {
+    "time": "7.9.2026, 05:57:08",
+    "user": "12 (Moderator)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "12 (Moderator) hat sich eingeloggt"
+  },
+  {
+    "time": "7.9.2026, 05:57:02",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_CREATED",
+    "target": "12",
+    "details": "Neuen Mitarbeiter '12' (Moderator) angelegt"
+  },
+  {
     "time": "7.9.2026, 05:56:34",
     "user": "ADMIN INHABER",
     "action": "STAFF_DELETED",
