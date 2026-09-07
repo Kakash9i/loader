@@ -1,5 +1,12 @@
 [
   {
+    "time": "7.9.2026, 18:48:54",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_EDITED",
+    "target": "Senator Crane",
+    "details": "Mitarbeiter 'Senator Crane' (Co-ADMIN) aktualisiert"
+  },
+  {
     "time": "7.9.2026, 18:48:18",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
