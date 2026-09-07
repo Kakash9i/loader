@@ -1,27 +1,6 @@
 [
   {
-    "time": "7.9.2026, 02:10:29",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "semi.css",
-    "details": "Config \"semi\" wurde gelöscht"
-  },
-  {
-    "time": "7.9.2026, 02:10:15",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_UPLOAD",
-    "target": "semi.css",
-    "details": "Config \"semi\" für valorant hochgeladen von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 02:08:54",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_EDITED",
-    "target": "legit.css",
-    "details": "Config \"LEGIT - DIA-IMMORTAL\" wurde bearbeitet von ADMIN"
-  },
-  {
-    "time": "7.9.2026, 02:08:40",
+    "time": "7.9.2026, 02:12:05",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
