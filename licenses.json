@@ -6,14 +6,15 @@
     "duration": "30",
     "duration_label": "30 Tage (1 Monat)",
     "used": false,
-    "paused": false,
+    "paused": true,
     "used_by": "Jaydee",
     "created_by": "ADMIN",
     "hwid": "",
     "created_at": "8.9.2026, 01:46:34",
     "first_used_at": "",
     "expires_at": "",
-    "note": "Jaydee"
+    "note": "Jaydee",
+    "pause_limit_days": "7"
   },
   {
     "key": "HYS-ALL-1D-IMQ6-WX\ud83cQ",
