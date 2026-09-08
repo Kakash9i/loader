@@ -6,14 +6,15 @@
     "duration": "1",
     "duration_label": "1 Tag (Trial)",
     "used": false,
-    "paused": false,
+    "paused": true,
     "used_by": "tester",
     "created_by": "siggi",
     "hwid": "",
     "created_at": "8.9.2026, 01:33:47",
     "first_used_at": "",
     "expires_at": "",
-    "note": "tester"
+    "note": "tester",
+    "pause_limit_days": "7"
   },
   {
     "key": "HYS-VAL-30D-NDWU-ZEKQ",
