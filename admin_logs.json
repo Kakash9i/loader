@@ -1,9 +1,16 @@
 [
   {
-    "time": "4.10.2026, 19:25:34",
-    "user": "Admin (Inhaber)",
+    "time": "4.10.2026, 19:26:46",
+    "user": "ADMIN INHABER",
+    "action": "HWID_RESET",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "HWID Bindung gelöscht (vorher: 85be8c75-4cb7-4b5b-a05c-2ea3f6949755)"
+  },
+  {
+    "time": "4.10.2026, 19:25:25",
+    "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
-    "details": "Admin (Inhaber) hat sich eingeloggt"
+    "details": "ADMIN (Inhaber) hat sich eingeloggt"
   }
 ]
