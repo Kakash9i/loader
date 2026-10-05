@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.10.2026, 06:14:33",
+    "user": "ADMIN INHABER",
+    "action": "USER_BANNED",
+    "target": "dnz",
+    "details": "User gebannt wegen: Verstoss gegen die HySchool Community-Regeln"
+  },
+  {
     "time": "5.10.2026, 06:10:59",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
