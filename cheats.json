@@ -7,7 +7,7 @@
     "download_url": "",
     "loadable": true
   },
-  "apex": {
+  "aihyschool": {
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
@@ -15,7 +15,7 @@
     "download_url": "",
     "loadable": true
   },
-  "aihyschool": {
+  "apex": {
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
