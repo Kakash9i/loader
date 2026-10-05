@@ -1,20 +1,6 @@
 [
   {
-    "time": "5.10.2026, 21:44:04",
-    "user": "1 (Moderator)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "1 (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "5.10.2026, 21:44:00",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_CREATED",
-    "target": "1",
-    "details": "Neuen Mitarbeiter '1' (Moderator) angelegt"
-  },
-  {
-    "time": "5.10.2026, 21:43:25",
+    "time": "5.10.2026, 21:45:16",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
