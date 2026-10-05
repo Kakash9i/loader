@@ -46,11 +46,12 @@
     "bio": "HySchool Owner & Lead Developer.",
     "discord": "",
     "rank": [
-      "playboy",
-      "vip",
       "admin",
+      "moderator",
+      "vip",
       "donator",
-      "premium"
+      "premium",
+      "playboy"
     ],
     "joined": "01.01.2026",
     "guestbook": [
@@ -104,11 +105,12 @@
     "bio": "HySchool Owner & Lead Developer.",
     "discord": "",
     "rank": [
-      "playboy",
-      "vip",
       "admin",
+      "moderator",
+      "vip",
       "donator",
-      "premium"
+      "premium",
+      "playboy"
     ],
     "joined": "01.01.2026",
     "guestbook": [
