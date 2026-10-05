@@ -47,6 +47,57 @@
     "discord": "",
     "rank": [
       "admin",
+      "co-admin",
+      "vip",
+      "donator",
+      "premium"
+    ],
+    "joined": "01.01.2026",
+    "guestbook": [
+      {
+        "id": "gb_1788835752846_at5h",
+        "author": "ADMIN",
+        "author_key": "",
+        "text": "cxysvf",
+        "time": "08.09.2026 04:49",
+        "timestamp": 1788835752846
+      },
+      {
+        "id": "gb_1788837275525_4a9x",
+        "author": "1",
+        "author_key": "",
+        "text": "saf",
+        "time": "08.09.2026 05:14",
+        "timestamp": 1788837275525
+      },
+      {
+        "id": "gb_1788843711456_93nd",
+        "author": "ADMIN",
+        "author_key": "",
+        "text": "❤️",
+        "time": "08.09.2026 07:01",
+        "timestamp": 1788843711456
+      },
+      {
+        "id": "gb_1788843937385_g4co",
+        "author": "ADMIN",
+        "author_key": "",
+        "text": "💀",
+        "time": "08.09.2026 07:05",
+        "timestamp": 1788843937385
+      }
+    ],
+    "banner": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/banner_1788829183567_68747470733a2f2f692e7974696d672e636f6d2f76692f524e6f48635745387462512f6d617872657364656661756c742e6a7067.jpg"
+  },
+  "admin": {
+    "username": "ADMIN",
+    "key": "ADMIN",
+    "avatar": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/avatar_1788829180108_10368bbc865ad7639dbefed7eba572a97d9de574_full.jpg",
+    "bio": "HySchool Owner & Lead Developer.",
+    "discord": "",
+    "rank": [
+      "admin",
+      "co-admin",
       "vip",
       "donator",
       "premium"
@@ -98,52 +149,6 @@
     "joined": "01.01.2026",
     "guestbook": []
   },
-  "admin": {
-    "username": "ADMIN",
-    "key": "ADMIN",
-    "avatar": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/avatar_1788829180108_10368bbc865ad7639dbefed7eba572a97d9de574_full.jpg",
-    "bio": "HySchool Owner & Lead Developer.",
-    "discord": "",
-    "rank": [
-      "admin",
-      "co-admin",
-      "developer",
-      "moderator",
-      "supporter",
-      "elite",
-      "vip",
-      "donator",
-      "premium"
-    ],
-    "joined": "01.01.2026",
-    "guestbook": [
-      {
-        "id": "gb_1788835752846_at5h",
-        "author": "ADMIN",
-        "author_key": "",
-        "text": "cxysvf",
-        "time": "08.09.2026 04:49",
-        "timestamp": 1788835752846
-      },
-      {
-        "id": "gb_1788837275525_4a9x",
-        "author": "1",
-        "author_key": "",
-        "text": "saf",
-        "time": "08.09.2026 05:14",
-        "timestamp": 1788837275525
-      },
-      {
-        "id": "gb_1788843711456_93nd",
-        "author": "ADMIN",
-        "author_key": "",
-        "text": "❤️",
-        "time": "08.09.2026 07:01",
-        "timestamp": 1788843711456
-      }
-    ],
-    "banner": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/banner_1788829183567_68747470733a2f2f692e7974696d672e636f6d2f76692f524e6f48635745387462512f6d617872657364656661756c742e6a7067.jpg"
-  },
   "hys-val-1d-hs9e-fokl": {
     "username": "ADMIN",
     "key": "HYS-VAL-1D-HS9E-FOKL",
@@ -151,24 +156,6 @@
     "bio": "HySchool Owner & Lead Developer.",
     "discord": "",
     "rank": "vip",
-    "joined": "01.01.2026",
-    "guestbook": []
-  },
-  "siggi": {
-    "username": "siggi",
-    "rank": [
-      "co-admin",
-      "supporter",
-      "elite",
-      "vip",
-      "donator",
-      "premium"
-    ],
-    "key": "siggi",
-    "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Dragon",
-    "banner": "",
-    "bio": "HySchool Owner & Lead Developer.",
-    "discord": "",
     "joined": "01.01.2026",
     "guestbook": []
   },
@@ -190,6 +177,24 @@
       "premium"
     ],
     "joined": "8.9.2026",
+    "guestbook": []
+  },
+  "siggi": {
+    "username": "siggi",
+    "rank": [
+      "co-admin",
+      "supporter",
+      "elite",
+      "vip",
+      "donator",
+      "premium"
+    ],
+    "key": "siggi",
+    "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Dragon",
+    "banner": "",
+    "bio": "HySchool Owner & Lead Developer.",
+    "discord": "",
+    "joined": "01.01.2026",
     "guestbook": []
   }
 }
