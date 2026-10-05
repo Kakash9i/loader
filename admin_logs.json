@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.10.2026, 06:27:17",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_PERMS_UPDATED",
+    "target": "HYS-VAL-14D-NTDU-REOQ",
+    "details": "Freischaltungen angepasst: VALORANT, APEX MOVEMENT"
+  },
+  {
     "time": "5.10.2026, 06:26:35",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
