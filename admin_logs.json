@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.10.2026, 08:00:08",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_CREATED",
+    "target": "test",
+    "details": "Neuer Cheat-Reiter 'test' (test) angelegt"
+  },
+  {
     "time": "5.10.2026, 08:00:07",
     "user": "ADMIN INHABER",
     "action": "CHEAT_CONFIG",
