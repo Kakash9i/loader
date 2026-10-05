@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "playboy",
+    "name": "PLAYBOY",
+    "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABnElEQVR4AY2ToYsCQRjFFwWDIkaDWLSIYtFi0WSwyR3IeUmD/4GIxWoUtAhWuyaTCIKC0ajBJgjHcQg2RXffzRvcPWfvcG/h7cz3zfd+O7Mzo2ma9iL0IaSHQiGd7TNFo1FznJ5XIe1TCNR8PsdwOEQgEJCxmTfbarWK2Wz2OPYlxjTDLOh0OuCz3W4RDocfC5HJZHC9XjEej5W8AojH47KIkN1uh2AwaBVPp1OmMRgMrNz9wz8zYKLVaslCvlarFTweD3w+nwVuNpvPASbkdrtJUK/XQyKRsKDpdNoZQAjXvFwuYRgGGo2GBCwWC7uZsboEml0uF0qlEvr9Pg6Hg5z+6XRCLBZzBrjdbkwmE7Tbbez3e2vql8sFyWTSGVAul8H11+t1bDYbC8BOt9t1BjzuguIWAQ8Zl2iT+g+49+v12u6VMQ+azcxYBbCAP7FQKEDXdQvEfj6f/x/A7/cjlUphNBqhUqnI3chms3+Z5Qx4IZTBSCQC7jmPcy6XQ61WQ7FYVGrunqNotTchQs52iQt19nq9v/L3OnrevwGnDMH9uh8BjgAAAABJRU5ErkJggg==",
+    "color": "#f472b6",
+    "bg": "#f472b625"
+  }
+]
