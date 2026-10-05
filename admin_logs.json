@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.10.2026, 05:13:45",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_DELETED",
+    "target": "1",
+    "details": "Mitarbeiter '1' entfernt"
+  },
+  {
     "time": "5.10.2026, 05:12:04",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
