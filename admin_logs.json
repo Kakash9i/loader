@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.10.2026, 21:44:04",
+    "user": "1 (Moderator)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "1 (Moderator) hat sich eingeloggt"
+  },
+  {
     "time": "5.10.2026, 21:44:00",
     "user": "ADMIN INHABER",
     "action": "STAFF_CREATED",
