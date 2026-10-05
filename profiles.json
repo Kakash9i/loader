@@ -48,6 +48,7 @@
     "rank": [
       "admin",
       "moderator",
+      "supporter",
       "vip",
       "donator",
       "premium",
@@ -107,6 +108,7 @@
     "rank": [
       "admin",
       "moderator",
+      "supporter",
       "vip",
       "donator",
       "premium",
