@@ -1,5 +1,12 @@
 [
   {
+    "time": "5.10.2026, 21:44:00",
+    "user": "ADMIN INHABER",
+    "action": "STAFF_CREATED",
+    "target": "1",
+    "details": "Neuen Mitarbeiter '1' (Moderator) angelegt"
+  },
+  {
     "time": "5.10.2026, 21:43:25",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
