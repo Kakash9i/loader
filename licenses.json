@@ -1,8 +1,8 @@
 [
   {
     "key": "HYS-VAL-14D-NTDU-REOQ",
-    "product": "valorant",
-    "product_name": "VALORANT",
+    "product": "valorant,apex",
+    "product_name": "VALORANT + APEX MOVEMENT",
     "duration": "20",
     "duration_label": "20 Tage",
     "used": true,
