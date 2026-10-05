@@ -12,10 +12,10 @@
     "loadable": true
   },
   {
-    "key": "aihyschool",
-    "label": "AI HYSCHOOL",
-    "color": "#ffb700",
-    "prefix": "aihysc",
+    "key": "apex",
+    "label": "APEX MOVEMENT",
+    "color": "#e5a93c",
+    "prefix": "c_apex_886",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
@@ -24,10 +24,10 @@
     "loadable": true
   },
   {
-    "key": "apex",
-    "label": "APEX MOVEMENT",
-    "color": "#e5a93c",
-    "prefix": "c_apex_886",
+    "key": "aihyschool",
+    "label": "AI HYSCHOOL",
+    "color": "#ffb700",
+    "prefix": "aihysc",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
