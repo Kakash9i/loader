@@ -217,6 +217,9 @@
       "elite",
       "vip"
     ],
-    "is_banned": false
+    "is_banned": true,
+    "ban_reason": "Verstoss gegen die HySchool Community-Regeln",
+    "banned_at": "5.10.2026, 06:11:37",
+    "banned_by": "ADMIN"
   }
 }
