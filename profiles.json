@@ -46,10 +46,9 @@
     "bio": "HySchool Owner & Lead Developer.",
     "discord": "",
     "rank": [
-      "vip",
       "admin",
-      "premium",
-      "donator"
+      "vip",
+      "premium"
     ],
     "joined": "01.01.2026",
     "guestbook": [
@@ -99,14 +98,13 @@
   "admin": {
     "username": "ADMIN",
     "key": "ADMIN",
-    "avatar": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/avatar_1788829180108_10368bbc865ad7639dbefed7eba572a97d9de574_full.jpg",
+    "avatar": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/avatar_1788893972636_10368bbc865ad7639dbefed7eba572a97d9de574_full.jpg",
     "bio": "HySchool Owner & Lead Developer.",
     "discord": "",
     "rank": [
-      "vip",
       "admin",
-      "premium",
-      "donator"
+      "vip",
+      "premium"
     ],
     "joined": "01.01.2026",
     "guestbook": [
@@ -151,7 +149,7 @@
         "timestamp": 1791171628683
       }
     ],
-    "banner": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/banner_1788829183567_68747470733a2f2f692e7974696d672e636f6d2f76692f524e6f48635745387462512f6d617872657364656661756c742e6a7067.jpg"
+    "banner": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/banner_1788960130011_download__5_.jpg"
   },
   "HYS-VAL-1D-HS9E-FOKL": {
     "username": "ADMIN",
