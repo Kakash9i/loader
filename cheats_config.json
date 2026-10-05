@@ -12,18 +12,6 @@
     "loadable": true
   },
   {
-    "key": "coc",
-    "label": "CLASH OF CLANS",
-    "color": "#ffcc00",
-    "prefix": "coc",
-    "subscription": "AKTIV",
-    "version": "v1.0",
-    "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "",
-    "loadable": true
-  },
-  {
     "key": "aihyschool",
     "label": "AI HYSCHOOL",
     "color": "#ffb700",
@@ -42,6 +30,18 @@
     "prefix": "apex",
     "subscription": "AKTIV",
     "version": "1.0.0",
+    "status": "UNDETECTED",
+    "last_update": "05.10.2026",
+    "download_url": "",
+    "loadable": true
+  },
+  {
+    "key": "coc",
+    "label": "CLASH OF CLANS",
+    "color": "#ffcc00",
+    "prefix": "coc",
+    "subscription": "AKTIV",
+    "version": "v1.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "",
