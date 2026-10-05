@@ -1,50 +1,62 @@
 [
-    {
-        "key":  "valorant",
-        "label":  "VALORANT",
-        "color":  "#ffcc00",
-        "prefix":  "val",
-        "subscription":  "AKTIV",
-        "version":  "v2.4",
-        "status":  "UNDETECTED",
-        "last_update":  "05.10.2026",
-        "download_url":  "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip",
-        "loadable":  true
-    },
-    {
-        "key":  "apex",
-        "label":  "APEX MOVEMENT",
-        "color":  "#e5a93c",
-        "prefix":  "c_apex_886",
-        "subscription":  "AKTIV",
-        "version":  "1.0.0",
-        "status":  "UNDETECTED",
-        "last_update":  "05.10.2026",
-        "download_url":  "",
-        "loadable":  true
-    },
-    {
-        "key":  "aihyschool",
-        "label":  "AI HYSCHOOL",
-        "color":  "#ffb700",
-        "prefix":  "aihysc",
-        "subscription":  "AKTIV",
-        "version":  "1.0.0",
-        "status":  "UNDETECTED",
-        "last_update":  "05.10.2026",
-        "download_url":  "",
-        "loadable":  true
-    },
-    {
-        "key":  "coc",
-        "label":  "CLASH OF CLANS",
-        "color":  "#ffcc00",
-        "prefix":  "coc",
-        "subscription":  "AKTIV",
-        "version":  "v1.0",
-        "status":  "UNDETECTED",
-        "last_update":  "05.10.2026",
-        "download_url":  "",
-        "loadable":  true
-    }
+  {
+    "key": "valorant",
+    "label": "VALORANT",
+    "color": "#ffcc00",
+    "prefix": "val",
+    "subscription": "AKTIV",
+    "version": "v2.4",
+    "status": "UNDETECTED",
+    "last_update": "05.10.2026",
+    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip",
+    "loadable": true
+  },
+  {
+    "key": "apex",
+    "label": "APEX MOVEMENT",
+    "color": "#e5a93c",
+    "prefix": "c_apex_886",
+    "subscription": "AKTIV",
+    "version": "1.0.0",
+    "status": "UNDETECTED",
+    "last_update": "05.10.2026",
+    "download_url": "",
+    "loadable": true
+  },
+  {
+    "key": "aihyschool",
+    "label": "AI HYSCHOOL",
+    "color": "#ffb700",
+    "prefix": "aihysc",
+    "subscription": "AKTIV",
+    "version": "1.0.0",
+    "status": "UNDETECTED",
+    "last_update": "05.10.2026",
+    "download_url": "",
+    "loadable": true
+  },
+  {
+    "key": "coc",
+    "label": "CLASH OF CLANS",
+    "color": "#ffcc00",
+    "prefix": "coc",
+    "subscription": "AKTIV",
+    "version": "v1.0",
+    "status": "UNDETECTED",
+    "last_update": "05.10.2026",
+    "download_url": "",
+    "loadable": true
+  },
+  {
+    "key": "test",
+    "label": "TEST",
+    "color": "#e5a93c",
+    "prefix": "c_test_8886",
+    "subscription": "AKTIV",
+    "version": "1.0.0",
+    "status": "UNDETECTED",
+    "last_update": "05.10.2026",
+    "download_url": "",
+    "loadable": true
+  }
 ]
