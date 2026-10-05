@@ -47,15 +47,10 @@
     "discord": "",
     "rank": [
       "admin",
-      "co-admin",
-      "developer",
-      "moderator",
-      "supporter",
       "elite",
       "vip",
       "donator",
-      "premium",
-      "playboy"
+      "premium"
     ],
     "joined": "01.01.2026",
     "guestbook": [
@@ -110,15 +105,10 @@
     "discord": "",
     "rank": [
       "admin",
-      "co-admin",
-      "developer",
-      "moderator",
-      "supporter",
       "elite",
       "vip",
       "donator",
-      "premium",
-      "playboy"
+      "premium"
     ],
     "joined": "01.01.2026",
     "guestbook": [
