@@ -46,17 +46,5 @@
     "last_update": "05.10.2026",
     "download_url": "",
     "loadable": true
-  },
-  {
-    "key": "test",
-    "label": "TEST",
-    "color": "#e5a93c",
-    "prefix": "c_test_8886",
-    "subscription": "AKTIV",
-    "version": "1.0.0",
-    "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "",
-    "loadable": true
   }
 ]
