@@ -210,5 +210,12 @@
     "discord": "",
     "joined": "01.01.2026",
     "guestbook": []
+  },
+  "dnz": {
+    "username": "dnz",
+    "rank": [
+      "elite",
+      "premium"
+    ]
   }
 }
