@@ -1,13 +1,6 @@
 [
   {
-    "time": "5.10.2026, 09:36:04",
-    "user": "ADMIN INHABER",
-    "action": "CONFIG_DELETED",
-    "target": "offsets.txt",
-    "details": "Config \"admin1337\" wurde gelöscht"
-  },
-  {
-    "time": "5.10.2026, 09:35:51",
+    "time": "5.10.2026, 09:36:10",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
