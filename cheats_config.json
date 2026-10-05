@@ -1,38 +1,50 @@
 [
-  {
-    "key": "valorant",
-    "label": "VALORANT",
-    "color": "#ffcc00",
-    "prefix": "val",
-    "subscription": "AKTIV",
-    "version": "v2.4",
-    "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "",
-    "loadable": true
-  },
-  {
-    "key": "apex",
-    "label": "APEX",
-    "color": "#e5a93c",
-    "prefix": "c_apex_85",
-    "subscription": "AKTIV",
-    "version": "1.0.0",
-    "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "",
-    "loadable": true
-  },
-  {
-    "key": "coc",
-    "label": "CLASH OF CLANS",
-    "color": "#ffcc00",
-    "prefix": "coc",
-    "subscription": "AKTIV",
-    "version": "v1.0",
-    "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "",
-    "loadable": true
-  }
+    {
+        "version":  "v2.4",
+        "key":  "valorant",
+        "prefix":  "val",
+        "label":  "VALORANT",
+        "color":  "#ffcc00",
+        "download_url":  "",
+        "subscription":  "AKTIV",
+        "loadable":  true,
+        "last_update":  "05.10.2026",
+        "status":  "UNDETECTED"
+    },
+    {
+        "version":  "1.0.0",
+        "key":  "aihyschool",
+        "prefix":  "aihysc",
+        "label":  "AI HYSCHOOL",
+        "color":  "#ffb700",
+        "download_url":  "",
+        "subscription":  "AKTIV",
+        "loadable":  true,
+        "last_update":  "05.10.2026",
+        "status":  "UNDETECTED"
+    },
+    {
+        "version":  "v1.0",
+        "key":  "coc",
+        "prefix":  "coc",
+        "label":  "CLASH OF CLANS",
+        "color":  "#ffcc00",
+        "download_url":  "",
+        "subscription":  "AKTIV",
+        "loadable":  true,
+        "last_update":  "05.10.2026",
+        "status":  "UNDETECTED"
+    },
+    {
+        "version":  "1.0.0",
+        "key":  "apex",
+        "prefix":  "apex",
+        "label":  "APEX",
+        "color":  "#e5a93c",
+        "download_url":  "",
+        "subscription":  "AKTIV",
+        "loadable":  true,
+        "last_update":  "05.10.2026",
+        "status":  "UNDETECTED"
+    }
 ]
