@@ -1,27 +1,6 @@
 [
   {
-    "time": "5.10.2026, 08:00:26",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats_config.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "5.10.2026, 08:00:08",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CREATED",
-    "target": "test",
-    "details": "Neuer Cheat-Reiter 'test' (test) angelegt"
-  },
-  {
-    "time": "5.10.2026, 08:00:07",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats_config.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "5.10.2026, 07:58:13",
+    "time": "5.10.2026, 08:01:41",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
