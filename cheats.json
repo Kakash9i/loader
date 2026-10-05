@@ -1,26 +1,26 @@
 {
   "valorant": {
-    "subscription": "",
-    "version": "",
+    "subscription": "AKTIV",
+    "version": "v2.4",
     "status": "UNDETECTED",
-    "last_update": "",
+    "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": false
+    "loadable": true
   },
   "apex": {
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
-    "last_update": "",
+    "last_update": "05.10.2026",
     "download_url": "",
     "loadable": true
   },
   "coc": {
-    "subscription": "",
-    "version": "",
+    "subscription": "AKTIV",
+    "version": "v1.0",
     "status": "UNDETECTED",
-    "last_update": "",
+    "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": false
+    "loadable": true
   }
 }
