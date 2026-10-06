@@ -1,5 +1,19 @@
 [
   {
+    "time": "6.10.2026, 12:08:33",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_CONFIG",
+    "target": "cheats_config.json",
+    "details": "Cheat-Konfigurationen und Status aktualisiert"
+  },
+  {
+    "time": "6.10.2026, 12:08:27",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_FILE_DELETED",
+    "target": "hyschool.exe",
+    "details": "Cheat-Datei 'hyschool.exe' fr apex restlos gelscht"
+  },
+  {
     "time": "6.10.2026, 12:08:26",
     "user": "ADMIN INHABER",
     "action": "CHEAT_CONFIG",
