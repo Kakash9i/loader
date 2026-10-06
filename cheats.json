@@ -1,6 +1,7 @@
 {
   "valorant": {
     "icon": "⚡",
+    "folder": "valorant",
     "subscription": "AKTIV",
     "version": "v2.4",
     "status": "UNDETECTED",
@@ -10,15 +11,17 @@
   },
   "apex": {
     "icon": "⚡",
+    "folder": "apex",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/apex.zip",
-    "loadable": true
+    "loadable": false
   },
   "aihyschool": {
     "icon": "⚡",
+    "folder": "aihyschool",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
@@ -28,6 +31,7 @@
   },
   "coc": {
     "icon": "⚡",
+    "folder": "coc",
     "subscription": "AKTIV",
     "version": "v1.0",
     "status": "UNDETECTED",
