@@ -2,57 +2,57 @@
   {
     "key": "valorant",
     "label": "VALORANT",
-    "icon": "⚡",
+    "icon": "valorant",
     "color": "#ffcc00",
     "prefix": "val",
-    "folder": "valorant",
     "subscription": "AKTIV",
     "version": "v2.4",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
-    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/valorant.zip",
-    "loadable": true
+    "download_url": "releases/valorant.zip",
+    "loadable": true,
+    "folder": "valorant"
   },
   {
     "key": "apex",
     "label": "APEX MOVEMENT",
-    "icon": "⚡",
+    "icon": "apexl",
     "color": "#e5a93c",
     "prefix": "c_apex_886",
-    "folder": "apex",
     "subscription": "AKTIV",
-    "version": "1.0.0",
+    "version": "1.2",
     "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/hyschool.exe",
-    "loadable": true
+    "last_update": "06.10.2026",
+    "download_url": "releases/hyschool.exe",
+    "loadable": true,
+    "folder": "apex"
   },
   {
     "key": "aihyschool",
     "label": "AI HYSCHOOL",
-    "icon": "⚡",
+    "icon": "apexl",
     "color": "#ffb700",
     "prefix": "aihysc",
-    "folder": "aihyschool",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": true
+    "loadable": true,
+    "folder": "ai_hyschool"
   },
   {
     "key": "coc",
     "label": "CLASH OF CLANS",
-    "icon": "⚡",
+    "icon": "cocicon",
     "color": "#ffcc00",
     "prefix": "coc",
-    "folder": "coc",
     "subscription": "AKTIV",
     "version": "v1.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": true
+    "loadable": true,
+    "folder": "clash_of_clans"
   }
 ]
