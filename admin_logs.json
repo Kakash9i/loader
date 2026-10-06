@@ -1,5 +1,12 @@
 [
   {
+    "time": "6.10.2026, 12:01:34",
+    "user": "ADMIN INHABER",
+    "action": "HWID_RESET",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "HWID Bindung gelöscht (vorher: 85be8c75-4cb7-4b5b-a05c-2ea3f6949755)"
+  },
+  {
     "time": "6.10.2026, 12:00:33",
     "user": "ADMIN INHABER",
     "action": "HWID_RESET",
