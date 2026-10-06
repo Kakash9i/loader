@@ -5,6 +5,7 @@
     "icon": "⚡",
     "color": "#ffcc00",
     "prefix": "val",
+    "folder": "valorant",
     "subscription": "AKTIV",
     "version": "v2.4",
     "status": "UNDETECTED",
@@ -18,12 +19,13 @@
     "icon": "⚡",
     "color": "#e5a93c",
     "prefix": "c_apex_886",
+    "folder": "apex",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/apex.zip",
-    "loadable": true
+    "loadable": false
   },
   {
     "key": "aihyschool",
@@ -31,6 +33,7 @@
     "icon": "⚡",
     "color": "#ffb700",
     "prefix": "aihysc",
+    "folder": "aihyschool",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
@@ -44,6 +47,7 @@
     "icon": "⚡",
     "color": "#ffcc00",
     "prefix": "coc",
+    "folder": "coc",
     "subscription": "AKTIV",
     "version": "v1.0",
     "status": "UNDETECTED",
