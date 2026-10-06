@@ -1,5 +1,19 @@
 [
   {
+    "time": "6.10.2026, 21:33:21",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_CONFIG",
+    "target": "cheats_config.json",
+    "details": "Cheat-Konfigurationen und Status aktualisiert"
+  },
+  {
+    "time": "6.10.2026, 21:33:12",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_FILE_DELETED",
+    "target": "apex.zip",
+    "details": "Cheat-Datei 'apex.zip' fuer apex restlos geloescht"
+  },
+  {
     "time": "6.10.2026, 21:33:11",
     "user": "ADMIN INHABER",
     "action": "CHEAT_CONFIG",
