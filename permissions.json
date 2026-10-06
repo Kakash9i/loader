@@ -27,9 +27,8 @@
   },
   "HYS-VAL-1D-HS9E-FOKL": {
     "valorant": true,
-    "apex": false,
-    "tft_helper": false,
-    "naraka": false,
+    "apex": true,
+    "aihyschool": false,
     "coc": false
   }
 }
