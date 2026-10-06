@@ -1,13 +1,41 @@
 [
   {
-    "time": "6.10.2026, 12:03:45",
+    "time": "6.10.2026, 12:08:26",
     "user": "ADMIN INHABER",
-    "action": "MAYA_UPDATE",
-    "target": "maya.exe",
-    "details": "Maya Loader auf Version 228 aktualisiert"
+    "action": "CHEAT_CONFIG",
+    "target": "cheats_config.json",
+    "details": "Cheat-Konfigurationen und Status aktualisiert"
   },
   {
-    "time": "5.10.2026, 10:18:56",
+    "time": "6.10.2026, 12:04:14",
+    "user": "ADMIN INHABER",
+    "action": "HWID_RESET",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "HWID Bindung gelöscht (vorher: 0636375f-21cd-49b2-87cf-de76aec7a2ad)"
+  },
+  {
+    "time": "6.10.2026, 12:01:52",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_PERMS_UPDATED",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "Freischaltungen angepasst: VALORANT, APEX MOVEMENT"
+  },
+  {
+    "time": "6.10.2026, 12:01:34",
+    "user": "ADMIN INHABER",
+    "action": "HWID_RESET",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "HWID Bindung gelöscht (vorher: 85be8c75-4cb7-4b5b-a05c-2ea3f6949755)"
+  },
+  {
+    "time": "6.10.2026, 12:00:33",
+    "user": "ADMIN INHABER",
+    "action": "HWID_RESET",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "HWID Bindung gelöscht (vorher: 0636375f-21cd-49b2-87cf-de76aec7a2ad)"
+  },
+  {
+    "time": "6.10.2026, 11:59:52",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
