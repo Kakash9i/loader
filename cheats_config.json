@@ -2,6 +2,7 @@
   {
     "key": "valorant",
     "label": "VALORANT",
+    "icon": "⚡",
     "color": "#ffcc00",
     "prefix": "val",
     "subscription": "AKTIV",
@@ -14,18 +15,20 @@
   {
     "key": "apex",
     "label": "APEX MOVEMENT",
+    "icon": "⚡",
     "color": "#e5a93c",
     "prefix": "c_apex_886",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
-    "download_url": "",
+    "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/hyschool.exe",
     "loadable": true
   },
   {
     "key": "aihyschool",
     "label": "AI HYSCHOOL",
+    "icon": "⚡",
     "color": "#ffb700",
     "prefix": "aihysc",
     "subscription": "AKTIV",
@@ -38,6 +41,7 @@
   {
     "key": "coc",
     "label": "CLASH OF CLANS",
+    "icon": "⚡",
     "color": "#ffcc00",
     "prefix": "coc",
     "subscription": "AKTIV",
