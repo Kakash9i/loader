@@ -23,7 +23,7 @@
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "https://raw.githubusercontent.com/Kakash9i/loader/main/releases/hyschool.exe",
-    "loadable": true
+    "loadable": false
   },
   {
     "key": "aihyschool",
