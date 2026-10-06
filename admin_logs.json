@@ -1,5 +1,12 @@
 [
   {
+    "time": "6.10.2026, 12:01:52",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_PERMS_UPDATED",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "Freischaltungen angepasst: VALORANT, APEX MOVEMENT"
+  },
+  {
     "time": "6.10.2026, 12:01:34",
     "user": "ADMIN INHABER",
     "action": "HWID_RESET",
