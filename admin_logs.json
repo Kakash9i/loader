@@ -1,5 +1,19 @@
 [
   {
+    "time": "6.10.2026, 11:59:47",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_UPLOAD",
+    "target": "hyschool.exe",
+    "details": "Neues Cheat-Paket hochgeladen für apex"
+  },
+  {
+    "time": "6.10.2026, 11:59:47",
+    "user": "ADMIN INHABER",
+    "action": "CHEAT_CONFIG",
+    "target": "cheats_config.json",
+    "details": "Cheat-Konfigurationen und Status aktualisiert"
+  },
+  {
     "time": "6.10.2026, 11:57:14",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
