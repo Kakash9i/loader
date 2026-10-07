@@ -1,5 +1,21 @@
 [
   {
+    "key": "HYS-ALL-30D-52VF-JX2A",
+    "product": "ALL",
+    "product_name": "ALL CHEATS",
+    "duration": "30",
+    "duration_label": "30 Tage (1 Monat)",
+    "used": false,
+    "paused": false,
+    "used_by": "HYS-VAL-1D-HS9E-FOKL",
+    "created_by": "ADMIN",
+    "hwid": "",
+    "created_at": "7.10.2026, 03:37:35",
+    "first_used_at": "",
+    "expires_at": "",
+    "note": "HYS-VAL-1D-HS9E-FOKL"
+  },
+  {
     "key": "HYS-VAL-14D-NTDU-REOQ",
     "product": "valorant,apex",
     "product_name": "VALORANT + APEX MOVEMENT",
