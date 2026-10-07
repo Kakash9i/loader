@@ -79,5 +79,12 @@
     ],
     "joined": "05.09.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=dnz"
+  },
+  "kazi": {
+    "username": "kazi",
+    "rank": [
+      "premium",
+      "elite"
+    ]
   }
 }
