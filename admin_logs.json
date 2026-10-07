@@ -1,13 +1,6 @@
 [
   {
-    "time": "7.10.2026, 03:38:09",
-    "user": "ADMIN INHABER",
-    "action": "KEY_DELETED",
-    "target": "HYS-ALL-30D-52VF-JX2A",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "7.10.2026, 03:38:02",
+    "time": "7.10.2026, 03:38:14",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
