@@ -1,5 +1,12 @@
 [
   {
+    "time": "7.10.2026, 03:37:35",
+    "user": "ADMIN INHABER",
+    "action": "KEY_CREATED",
+    "target": "HYS-ALL-30D-52VF-JX2A",
+    "details": "1x Key (ALL CHEATS, 30 Tage (1 Monat)) generiert für 'HYS-VAL-1D-HS9E-FOKL'"
+  },
+  {
     "time": "7.10.2026, 03:36:28",
     "user": "ADMIN INHABER",
     "action": "HWID_RESET",
