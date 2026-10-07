@@ -17,23 +17,6 @@
     "note": "Kovak"
   },
   {
-    "created_by": "ADMIN",
-    "created_at": "15.02.2026 12:00",
-    "used": true,
-    "expires_at": "LIFETIME",
-    "status": "active",
-    "paused": false,
-    "key": "HYS-VIP-MARC",
-    "product_name": "ALL CHEATS",
-    "duration_label": "Lifetime",
-    "duration": "lifetime",
-    "used_by": "Marc",
-    "product": "ALL",
-    "first_used_at": "15.02.2026 12:00",
-    "hwid": "",
-    "note": "Marc"
-  },
-  {
     "created_by": "Admin",
     "created_at": "5.9.2026, 02:22:37",
     "used": true,
