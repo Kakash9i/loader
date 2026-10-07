@@ -70,5 +70,12 @@
     ],
     "joined": "07.10.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane"
+  },
+  "dnz": {
+    "username": "dnz",
+    "rank": [
+      "premium",
+      "elite"
+    ]
   }
 }
