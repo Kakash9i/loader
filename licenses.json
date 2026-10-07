@@ -1,22 +1,5 @@
 [
   {
-    "created_by": "ADMIN",
-    "created_at": "01.01.2026 00:00",
-    "used": true,
-    "expires_at": "LIFETIME",
-    "status": "active",
-    "paused": false,
-    "key": "HYS-ALL-LIFE-9999-8888",
-    "product_name": "ALL CHEATS",
-    "duration_label": "Lifetime",
-    "duration": "lifetime",
-    "used_by": "Kovak",
-    "product": "ALL",
-    "first_used_at": "01.01.2026 00:00",
-    "hwid": "",
-    "note": "Kovak"
-  },
-  {
     "created_by": "Admin",
     "created_at": "5.9.2026, 02:22:37",
     "used": true,
