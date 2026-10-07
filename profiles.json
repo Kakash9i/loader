@@ -52,5 +52,19 @@
     "discord": "Nicht angegeben",
     "joined": "04.09.2026",
     "guestbook": []
+  },
+  "Senator Crane": {
+    "username": "Senator Crane",
+    "rank": [
+      "premium",
+      "co-admin"
+    ]
+  },
+  "senator crane": {
+    "username": "Senator Crane",
+    "rank": [
+      "premium",
+      "co-admin"
+    ]
   }
 }
