@@ -1,5 +1,12 @@
 [
   {
+    "time": "8.10.2026, 10:48:16",
+    "user": "ADMIN INHABER",
+    "action": "MAYA_UPDATE",
+    "target": "maya.exe",
+    "details": "Maya Loader auf Version 229 aktualisiert"
+  },
+  {
     "time": "8.10.2026, 10:47:43",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
