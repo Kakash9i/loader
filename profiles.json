@@ -89,5 +89,19 @@
     ],
     "joined": "05.09.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=kazi"
+  },
+  "Arriba": {
+    "username": "Arriba",
+    "rank": [
+      "premium",
+      "elite"
+    ]
+  },
+  "arriba": {
+    "username": "Arriba",
+    "rank": [
+      "premium",
+      "elite"
+    ]
   }
 }
