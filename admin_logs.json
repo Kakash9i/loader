@@ -1,5 +1,12 @@
 [
   {
+    "time": "14.10.2026, 08:23:05",
+    "user": "ADMIN INHABER",
+    "action": "KEY_CREATED",
+    "target": "HYS-ALL-7D-EHXU-UVO\udf9f",
+    "details": "1x Key (ALL CHEATS, 7 Tage (Woche)) generiert für 'Arriba'"
+  },
+  {
     "time": "14.10.2026, 08:22:43",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
