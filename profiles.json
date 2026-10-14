@@ -93,15 +93,19 @@
   "Arriba": {
     "username": "Arriba",
     "rank": [
-      "premium",
-      "elite"
-    ]
+      "elite",
+      "premium"
+    ],
+    "joined": "14.10.2026",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arriba"
   },
   "arriba": {
     "username": "Arriba",
     "rank": [
-      "premium",
-      "elite"
-    ]
+      "elite",
+      "premium"
+    ],
+    "joined": "14.10.2026",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arriba"
   }
 }
