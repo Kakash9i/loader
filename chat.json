@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "msg_1788861375101_1hh1",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "sdafv",
+    "time": "11:56 (08.09.)",
+    "timestamp": 1788861375101
+  },
+  {
+    "id": "msg_1791173425011_00ie",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "v",
+    "time": "06:10 (05.10.)",
+    "timestamp": 1791173425011
+  },
+  {
+    "id": "msg_1791960594782_xhqj",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "dfshdfs",
+    "time": "08:49 (14.10.)",
+    "timestamp": 1791960594782
+  }
+]
