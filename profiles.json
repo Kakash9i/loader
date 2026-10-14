@@ -11,7 +11,16 @@
     "bio": "HySchool Owner & Lead Developer.",
     "discord": "",
     "joined": "04.09.2026",
-    "guestbook": []
+    "guestbook": [
+      {
+        "id": "gb_1791960743485_gbpa",
+        "author": "ADMIN",
+        "author_key": "",
+        "text": "fsdhsfdh",
+        "time": "14.10.2026 08:52",
+        "timestamp": 1791960743485
+      }
+    ]
   },
   "admin": {
     "username": "ADMIN",
