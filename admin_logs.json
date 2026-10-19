@@ -1,5 +1,12 @@
 [
   {
+    "time": "19.10.2026, 11:52:29",
+    "user": "ADMIN INHABER",
+    "action": "KEY_DELETED",
+    "target": "HYS-VAL-30D-1234-5678",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "19.10.2026, 11:52:10",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
