@@ -80,22 +80,5 @@
     "first_used_at": "07.10.2026, 05:41:17",
     "hwid": "85be8c75-4cb7-4b5b-a05c-2ea3f6949755",
     "note": "ADMIN"
-  },
-  {
-    "created_by": "ADMIN",
-    "created_at": "07.10.2026",
-    "used": true,
-    "expires_at": "06.11.2026",
-    "status": "active",
-    "paused": false,
-    "key": "HYS-ALL-30D-52VF-JX2A",
-    "product_name": "ALL CHEATS",
-    "duration_label": "30 Tage",
-    "duration": "30",
-    "used_by": "Kunde_JX2A",
-    "product": "ALL",
-    "first_used_at": "07.10.2026",
-    "hwid": "",
-    "note": "Kunde_JX2A"
   }
 ]
