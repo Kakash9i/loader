@@ -83,23 +83,6 @@
   },
   {
     "created_by": "ADMIN",
-    "created_at": "07.10.2026 03:00",
-    "used": true,
-    "expires_at": "07.11.2026 03:00",
-    "status": "active",
-    "paused": false,
-    "key": "HYS-VAL-30D-1234-5678",
-    "product_name": "VALORANT",
-    "duration_label": "30 Tage",
-    "duration": "30",
-    "used_by": "Kunde_5678",
-    "product": "valorant",
-    "first_used_at": "07.10.2026 03:00",
-    "hwid": "",
-    "note": "Kunde_5678"
-  },
-  {
-    "created_by": "ADMIN",
     "created_at": "07.10.2026",
     "used": true,
     "expires_at": "06.11.2026",
