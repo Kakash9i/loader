@@ -1,5 +1,12 @@
 [
   {
+    "time": "20.10.2026, 20:25:09",
+    "user": "ADMIN INHABER",
+    "action": "KEY_DELETED",
+    "target": "HYS-ALL-7D-EHXU-UVO\udf9f",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "20.10.2026, 20:25:05",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
