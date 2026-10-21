@@ -1,5 +1,12 @@
 [
   {
+    "time": "21.10.2026, 03:43:10",
+    "user": "ADMIN INHABER",
+    "action": "KEY_EDITED",
+    "target": "HYS-ALL-7D-PU6T-MTQK",
+    "details": "Produkt: ALL CHEATS, Dauer: 18 Tage, Ablauf: '01.11.2026 08:27', Status: active"
+  },
+  {
     "time": "21.10.2026, 03:31:14",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
