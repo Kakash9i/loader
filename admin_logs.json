@@ -1,5 +1,12 @@
 [
   {
+    "time": "30.10.2026, 00:12:59",
+    "user": "ADMIN INHABER",
+    "action": "CHAT_CLEARED",
+    "target": "-",
+    "details": "Team-Chat wurde vom ADMIN geleert"
+  },
+  {
     "time": "30.10.2026, 00:12:51",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
