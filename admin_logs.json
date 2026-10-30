@@ -1,13 +1,6 @@
 [
   {
-    "time": "30.10.2026, 16:44:50",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_DELETED",
-    "target": "Senator Crane",
-    "details": "Mitarbeiter 'Senator Crane' entfernt"
-  },
-  {
-    "time": "30.10.2026, 16:44:44",
+    "time": "30.10.2026, 16:44:52",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
