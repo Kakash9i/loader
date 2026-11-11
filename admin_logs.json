@@ -1,34 +1,6 @@
 [
   {
-    "time": "11.11.2026, 20:54:51",
-    "user": "ADMIN INHABER",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-14D-NTDU-REOQ",
-    "details": "Produkt: VALORANT, Dauer: 37 Tage, Ablauf: '13.10.2026 23:55', Status: active"
-  },
-  {
-    "time": "11.11.2026, 20:54:41",
-    "user": "ADMIN INHABER",
-    "action": "KEY_DELETED",
-    "target": "HYS-ALL-7D-HPAT-RFS3",
-    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
-  },
-  {
-    "time": "11.11.2026, 20:54:30",
-    "user": "ADMIN INHABER",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-7D-HPAT-RFS3",
-    "details": "Produkt: ALL CHEATS, Dauer: 7 Tage (Woche), Ablauf: 'Unbenutzt', Status: active"
-  },
-  {
-    "time": "11.11.2026, 20:54:20",
-    "user": "ADMIN INHABER",
-    "action": "KEY_CREATED",
-    "target": "HYS-ALL-7D-HPAT-RFS3",
-    "details": "1x Key (ALL CHEATS, 7 Tage (Woche)) generiert für 'Eko'"
-  },
-  {
-    "time": "11.11.2026, 20:53:59",
+    "time": "11.11.2026, 20:55:02",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
