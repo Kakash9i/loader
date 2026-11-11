@@ -126,5 +126,27 @@
     ],
     "joined": "14.10.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arriba"
+  },
+  "az_2": {
+    "username": "az_2",
+    "key": "",
+    "rank": [
+      "premium"
+    ],
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=az_2",
+    "banner": "",
+    "bio": "Dieser User hat noch keine Bio hinzugefügt.",
+    "discord": "Nicht angegeben",
+    "joined": "11.11.2026",
+    "guestbook": [
+      {
+        "id": "gb_1794426972571_dq3w",
+        "author": "ADMIN",
+        "author_key": "",
+        "text": "love u",
+        "time": "11.11.2026 20:56",
+        "timestamp": 1794426972571
+      }
+    ]
   }
 }
