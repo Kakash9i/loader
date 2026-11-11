@@ -1,13 +1,6 @@
 [
   {
-    "time": "11.11.2026, 20:52:58",
-    "user": "ADMIN INHABER",
-    "action": "KEY_EDITED",
-    "target": "HYS-VAL-14D-NTDU-REOQ",
-    "details": "Produkt: , Dauer: 27 Tage, Ablauf: '03.10.2026 23:55', Status: active"
-  },
-  {
-    "time": "11.11.2026, 20:52:46",
+    "time": "11.11.2026, 20:53:09",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
