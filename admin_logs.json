@@ -1,5 +1,12 @@
 [
   {
+    "time": "11.11.2026, 20:43:22",
+    "user": "ADMIN INHABER",
+    "action": "USER_UNBANNED",
+    "target": "Senator Crane",
+    "details": "User entbannt"
+  },
+  {
     "time": "11.11.2026, 20:41:50",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
