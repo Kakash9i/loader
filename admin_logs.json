@@ -1,5 +1,12 @@
 [
   {
+    "time": "11.11.2026, 20:54:20",
+    "user": "ADMIN INHABER",
+    "action": "KEY_CREATED",
+    "target": "HYS-ALL-7D-HPAT-RFS3",
+    "details": "1x Key (ALL CHEATS, 7 Tage (Woche)) generiert für 'Eko'"
+  },
+  {
     "time": "11.11.2026, 20:53:59",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
