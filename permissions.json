@@ -1,14 +1,8 @@
 {
-  "HYS-ALL-7D-HPAT-RFS3": {
+  "HYS-ALL-14D-UABB-8GXX": {
     "valorant": true,
     "apex": true,
     "aihyschool": true,
     "coc": true
-  },
-  "HYS-VAL-14D-NTDU-REOQ": {
-    "valorant": true,
-    "apex": false,
-    "aihyschool": false,
-    "coc": false
   }
 }
