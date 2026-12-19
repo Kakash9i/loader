@@ -5,8 +5,8 @@
     "customerKey": "HYS-ALL-30D-OA0E-2\ud83cWM",
     "topic": "Loader & Crash",
     "description": "dsgbsdg",
-    "status": "open",
-    "assignedTo": null,
+    "status": "in_progress",
+    "assignedTo": "ADMIN",
     "createdAt": "2026-12-19T04:00:54.721Z",
     "closedAt": null,
     "messages": [
@@ -34,9 +34,9 @@
       {
         "sender": "ADMIN",
         "role": "Inhaber",
-        "text": "Du wurdest erfolgreich freigeschaltet! Viel Spaß mit HySchool. Sollten weitere Probleme auftreten, wende dich gerne wieder an den Support.",
+        "text": "Hey! Mein Name ist ADMIN und ich habe dein Ticket soeben bernommen. Wie kann ich dir heute weiterhelfen? 👋",
         "time": "05:30 AM",
-        "timestamp": 1797654603338
+        "timestamp": 1797654604052
       }
     ]
   }
