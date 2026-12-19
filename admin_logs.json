@@ -1,5 +1,12 @@
 [
   {
+    "time": "19.12.2026, 05:13:38",
+    "user": "ADMIN INHABER",
+    "action": "DELETE_USER_LOG",
+    "target": "-",
+    "details": "18 Login-Logs gelöscht"
+  },
+  {
     "time": "19.12.2026, 05:12:33",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
