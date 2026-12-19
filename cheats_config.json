@@ -11,7 +11,7 @@
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "releases/valorant.zip",
-    "loadable": true
+    "loadable": false
   },
   {
     "key": "apex",
