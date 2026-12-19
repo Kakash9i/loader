@@ -13,7 +13,7 @@
       "premium",
       "playboy"
     ],
-    "banner": "assets/presets/banners/bn_06_sakura-bridge.jpg",
+    "banner": "assets/presets/banners/bn_03_night-drift-2.webp",
     "key": "ADMIN",
     "avatar": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/avatar_1788893972636_10368bbc865ad7639dbefed7eba572a97d9de574_full.jpg",
     "bio": "HySchool Owner & Lead Developer.",
@@ -27,14 +27,6 @@
         "text": "dsygvsdg",
         "time": "09.09.2026 18:33",
         "timestamp": 1788971608507
-      },
-      {
-        "id": "gb_1797654584867_jpry",
-        "author": "marc",
-        "author_key": "HYS-ALL-30D-OA0E-2\ud83cWM",
-        "text": "yoo",
-        "time": "19.12.2026 05:29",
-        "timestamp": 1797654584867
       }
     ],
     "prioRank": "playboy",
@@ -46,30 +38,7 @@
       "admin"
     ],
     "prioRank": "playboy",
-    "banner": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/banner_1788960130011_download__5_.jpg",
-    "key": "ADMIN",
-    "avatar": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/avatar_1788893972636_10368bbc865ad7639dbefed7eba572a97d9de574_full.jpg",
-    "bio": "HySchool Owner & Lead Developer.",
-    "discord": "",
-    "joined": "04.09.2026",
-    "guestbook": [
-      {
-        "id": "gb_1788971608507_ybpw",
-        "author": "ADMIN",
-        "author_key": "",
-        "text": "dsygvsdg",
-        "time": "09.09.2026 18:33",
-        "timestamp": 1788971608507
-      },
-      {
-        "id": "gb_1797654584867_jpry",
-        "author": "marc",
-        "author_key": "HYS-ALL-30D-OA0E-2\ud83cWM",
-        "text": "yoo",
-        "time": "19.12.2026 05:29",
-        "timestamp": 1797654584867
-      }
-    ],
+    "guestbook": [],
     "nameColor": ""
   },
   "Senator Crane": {
@@ -81,8 +50,8 @@
     ],
     "joined": "08.09.2026",
     "guestbook": [],
-    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane",
-    "nameColor": ""
+    "nameColor": "",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane"
   },
   "senator crane": {
     "username": "Senator Crane",
@@ -110,7 +79,7 @@
     "banner": "",
     "bio": "HySchool Owner & Lead Developer.",
     "discord": "",
-    "joined": "19.12.2026",
+    "joined": "20.12.2026",
     "guestbook": [],
     "nameColor": ""
   },
