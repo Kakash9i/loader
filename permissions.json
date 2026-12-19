@@ -6,7 +6,7 @@
     "coc": true
   },
   "HYS-VAL-1D-HS9E-FOKL": {
-    "valorant": false,
+    "valorant": true,
     "apex": true,
     "aihyschool": false,
     "coc": false
