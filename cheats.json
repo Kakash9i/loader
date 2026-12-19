@@ -28,15 +28,5 @@
     "last_update": "05.10.2026",
     "download_url": "",
     "loadable": true
-  },
-  "coc": {
-    "icon": "cocicon",
-    "folder": "coc",
-    "subscription": "AKTIV",
-    "version": "v1.0",
-    "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "",
-    "loadable": true
   }
 }
