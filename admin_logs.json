@@ -1,5 +1,12 @@
 [
   {
+    "time": "19.12.2026, 03:25:23",
+    "user": "ADMIN INHABER",
+    "action": "KEY_DELETED",
+    "target": "HYS-ALL-30D-PF86-69TL",
+    "details": "Key und alle zugehörigen Cheat-Permissions restlos gelöscht"
+  },
+  {
     "time": "19.12.2026, 03:23:49",
     "user": "ADMIN INHABER",
     "action": "CHAT_CLEARED",
