@@ -1,5 +1,12 @@
 [
   {
+    "time": "19.12.2026, 04:36:06",
+    "user": "ADMIN INHABER",
+    "action": "KEY_CREATED",
+    "target": "HYS-ALL-30D-IC\ud83c\ud83c-A0A4",
+    "details": "1x Key (ALL CHEATS, 30 Tage (1 Monat)) generiert für 'marc'"
+  },
+  {
     "time": "19.12.2026, 04:35:38",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
