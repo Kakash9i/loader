@@ -8,5 +8,15 @@
     "text": "hey",
     "time": "04:22 (19.12.)",
     "timestamp": 1797650522935
+  },
+  {
+    "id": "msg_1797707508886_k1rw",
+    "user": "marc",
+    "role": "Kunde",
+    "is_admin": false,
+    "is_customer": true,
+    "text": "was geht ab",
+    "time": "20:11 (19.12.)",
+    "timestamp": 1797707508886
   }
 ]
