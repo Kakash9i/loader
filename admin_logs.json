@@ -1,55 +1,6 @@
 [
   {
-    "time": "20.12.2026, 00:42:38",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats_config.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "20.12.2026, 00:42:26",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats_config.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "20.12.2026, 00:42:24",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats_config.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "20.12.2026, 00:41:00",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats_config.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "20.12.2026, 00:40:45",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_PERMS_UPDATED",
-    "target": "HYS-VAL-1D-HS9E-FOKL",
-    "details": "Freischaltungen angepasst: VALORANT, APEX MOVEMENT"
-  },
-  {
-    "time": "20.12.2026, 00:40:39",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_PERMS_UPDATED",
-    "target": "HYS-VAL-1D-HS9E-FOKL",
-    "details": "Freischaltungen angepasst: APEX MOVEMENT"
-  },
-  {
-    "time": "20.12.2026, 00:40:13",
-    "user": "ADMIN INHABER",
-    "action": "CHEAT_CONFIG",
-    "target": "cheats_config.json",
-    "details": "Cheat-Konfigurationen und Status aktualisiert"
-  },
-  {
-    "time": "20.12.2026, 00:38:07",
+    "time": "20.12.2026, 00:44:19",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
