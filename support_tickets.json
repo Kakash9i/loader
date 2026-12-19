@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "TICK-7N3U7KMA",
+    "customerName": "marc",
+    "customerKey": "HYS-ALL-30D-OA0E-2\ud83cWM",
+    "topic": "HWID Reset",
+    "description": "hilfe",
+    "status": "open",
+    "assignedTo": null,
+    "createdAt": "2026-12-19T03:36:39.442Z",
+    "closedAt": null,
+    "messages": [
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "[Ticket Erstellt: HWID Reset]\nhilfe",
+        "time": "04:36",
+        "timestamp": 1797651399442
+      }
+    ]
+  }
+]
