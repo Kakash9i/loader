@@ -1,42 +1,42 @@
 {
   "valorant": {
     "icon": "valorant",
+    "folder": "valorant",
     "subscription": "AKTIV",
     "version": "v2.4",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "releases/valorant.zip",
-    "loadable": true,
-    "folder": "valorant"
+    "loadable": true
   },
   "apex": {
     "icon": "apexl",
+    "folder": "apex",
     "subscription": "AKTIV",
     "version": "1.2",
     "status": "UNDETECTED",
     "last_update": "06.10.2026",
-    "download_url": "releases/hyschool.exe",
-    "loadable": true,
-    "folder": "apex"
+    "download_url": "releases/apex.zip",
+    "loadable": true
   },
   "aihyschool": {
     "icon": "apexl",
+    "folder": "aihyschool",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": true,
-    "folder": "ai_hyschool"
+    "loadable": true
   },
   "coc": {
     "icon": "cocicon",
+    "folder": "coc",
     "subscription": "AKTIV",
     "version": "v1.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": true,
-    "folder": "clash_of_clans"
+    "loadable": true
   }
 }
