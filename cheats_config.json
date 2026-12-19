@@ -5,13 +5,13 @@
     "icon": "valorant",
     "color": "#ffcc00",
     "prefix": "val",
+    "folder": "valorant",
     "subscription": "AKTIV",
     "version": "v2.4",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "releases/valorant.zip",
-    "loadable": true,
-    "folder": "valorant"
+    "loadable": true
   },
   {
     "key": "apex",
@@ -19,13 +19,13 @@
     "icon": "apexl",
     "color": "#e5a93c",
     "prefix": "c_apex_886",
+    "folder": "apex",
     "subscription": "AKTIV",
     "version": "1.2",
     "status": "UNDETECTED",
     "last_update": "06.10.2026",
     "download_url": "releases/apex.zip",
-    "loadable": true,
-    "folder": "apex"
+    "loadable": true
   },
   {
     "key": "aihyschool",
@@ -33,13 +33,13 @@
     "icon": "apexl",
     "color": "#ffb700",
     "prefix": "aihysc",
+    "folder": "aihyschool",
     "subscription": "AKTIV",
     "version": "1.0.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": true,
-    "folder": "ai_hyschool"
+    "loadable": true
   },
   {
     "key": "coc",
@@ -47,12 +47,12 @@
     "icon": "cocicon",
     "color": "#ffcc00",
     "prefix": "coc",
+    "folder": "coc",
     "subscription": "AKTIV",
     "version": "v1.0",
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "",
-    "loadable": true,
-    "folder": "clash_of_clans"
+    "loadable": true
   }
 ]
