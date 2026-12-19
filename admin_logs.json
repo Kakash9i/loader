@@ -1,5 +1,12 @@
 [
   {
+    "time": "19.12.2026, 06:09:16",
+    "user": "ADMIN INHABER",
+    "action": "HWID_RESET",
+    "target": "HYS-ALL-7D-PU6T-MTQK",
+    "details": "HWID Bindung gelöscht (vorher: 086c45dd-c334-4d27-9261-e8a16242514b)"
+  },
+  {
     "time": "19.12.2026, 06:08:31",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
