@@ -1,5 +1,12 @@
 [
   {
+    "time": "19.12.2026, 22:42:52",
+    "user": "ADMIN INHABER",
+    "action": "HWID_RESET",
+    "target": "HYS-ALL-30D-OA0E-2ZWM",
+    "details": "HWID Bindung gelöscht (vorher: 85be8c75-4cb7-4b5b-a05c-2ea3f6949755)"
+  },
+  {
     "time": "19.12.2026, 22:42:44",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
