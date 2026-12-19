@@ -3,7 +3,8 @@
     "username": "ADMIN",
     "rank": [
       "admin",
-      "co-admin"
+      "co-admin",
+      "moderator"
     ],
     "banner": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/banner_1788960130011_download__5_.jpg",
     "key": "ADMIN",
@@ -28,7 +29,8 @@
     "username": "ADMIN",
     "rank": [
       "admin",
-      "co-admin"
+      "co-admin",
+      "moderator"
     ],
     "banner": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/banner_1788960130011_download__5_.jpg",
     "key": "ADMIN",
