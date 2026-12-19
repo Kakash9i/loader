@@ -7,7 +7,7 @@
     "status": "UNDETECTED",
     "last_update": "05.10.2026",
     "download_url": "releases/valorant.zip",
-    "loadable": false
+    "loadable": true
   },
   "apex": {
     "icon": "apexl",
