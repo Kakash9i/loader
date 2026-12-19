@@ -1,9 +1,30 @@
 [
   {
-    "time": "19.12.2026, 05:14:01",
-    "user": "marc (Kunde)",
+    "time": "19.12.2026, 05:15:13",
+    "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
-    "details": "marc (Kunde) hat sich eingeloggt"
+    "details": "ADMIN (Inhaber) hat sich eingeloggt"
+  },
+  {
+    "time": "19.12.2026, 05:13:38",
+    "user": "ADMIN INHABER",
+    "action": "DELETE_USER_LOG",
+    "target": "-",
+    "details": "18 Login-Logs gelöscht"
+  },
+  {
+    "time": "19.12.2026, 05:12:33",
+    "user": "ADMIN INHABER",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "ADMIN (Inhaber) hat sich eingeloggt"
+  },
+  {
+    "time": "19.12.2026, 05:12:17",
+    "user": "ADMIN INHABER",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "ADMIN (Inhaber) hat sich eingeloggt"
   }
 ]
