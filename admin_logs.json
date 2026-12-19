@@ -1,9 +1,16 @@
 [
   {
-    "time": "19.12.2026, 05:28:53",
-    "user": "ADMIN INHABER",
+    "time": "19.12.2026, 05:28:57",
+    "user": "marc (Kunde)",
     "action": "LOGIN",
     "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
+    "details": "marc (Kunde) hat sich eingeloggt"
+  },
+  {
+    "time": "19.12.2026, 05:14:01",
+    "user": "marc (Kunde)",
+    "action": "LOGIN",
+    "target": "-",
+    "details": "marc (Kunde) hat sich eingeloggt"
   }
 ]
