@@ -1,23 +1,9 @@
 [
   {
-    "time": "19.12.2026, 05:13:38",
-    "user": "ADMIN INHABER",
-    "action": "DELETE_USER_LOG",
-    "target": "-",
-    "details": "18 Login-Logs gelöscht"
-  },
-  {
-    "time": "19.12.2026, 05:12:33",
-    "user": "ADMIN INHABER",
+    "time": "19.12.2026, 05:13:41",
+    "user": "marc (Kunde)",
     "action": "LOGIN",
     "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "19.12.2026, 05:12:17",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
+    "details": "marc (Kunde) hat sich eingeloggt"
   }
 ]
