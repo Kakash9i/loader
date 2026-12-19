@@ -1,21 +1,21 @@
 [
   {
-    "id": "TICK-7N3U7KMA",
+    "id": "TICK-5D8F541O",
     "customerName": "marc",
     "customerKey": "HYS-ALL-30D-OA0E-2\ud83cWM",
-    "topic": "HWID Reset",
-    "description": "hilfe",
+    "topic": "Loader & Crash",
+    "description": "sdfg",
     "status": "open",
     "assignedTo": null,
-    "createdAt": "2026-12-19T03:36:39.442Z",
+    "createdAt": "2026-12-19T03:50:00.560Z",
     "closedAt": null,
     "messages": [
       {
         "sender": "marc",
         "role": "Kunde",
-        "text": "[Ticket Erstellt: HWID Reset]\nhilfe",
-        "time": "04:36",
-        "timestamp": 1797651399442
+        "text": "[Ticket Erstellt: Loader & Crash]\nsdfg",
+        "time": "04:50",
+        "timestamp": 1797652200560
       }
     ]
   }
