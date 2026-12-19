@@ -40,19 +40,5 @@
     "last_update": "05.10.2026",
     "download_url": "",
     "loadable": true
-  },
-  {
-    "key": "coc",
-    "label": "CLASH OF CLANS",
-    "icon": "cocicon",
-    "color": "#ffcc00",
-    "prefix": "coc",
-    "folder": "coc",
-    "subscription": "AKTIV",
-    "version": "v1.0",
-    "status": "UNDETECTED",
-    "last_update": "05.10.2026",
-    "download_url": "",
-    "loadable": true
   }
 ]
