@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "msg_1797650522935_jm87",
+    "user": "ADMIN",
+    "role": "Kunde",
+    "is_admin": false,
+    "is_customer": true,
+    "text": "hey",
+    "time": "04:22 (19.12.)",
+    "timestamp": 1797650522935
+  }
+]
