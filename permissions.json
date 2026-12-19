@@ -4,5 +4,11 @@
     "apex": true,
     "aihyschool": true,
     "coc": true
+  },
+  "HYS-VAL-1D-HS9E-FOKL": {
+    "valorant": false,
+    "apex": true,
+    "aihyschool": false,
+    "coc": false
   }
 }
