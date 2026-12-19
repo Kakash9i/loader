@@ -5,10 +5,10 @@
     "customerKey": "HYS-ALL-30D-OA0E-2\ud83cWM",
     "topic": "Loader & Crash",
     "description": "dsgbsdg",
-    "status": "closed",
+    "status": "in_progress",
     "assignedTo": "ADMIN",
     "createdAt": "2026-12-19T04:00:54.721Z",
-    "closedAt": "2026-12-19T04:30:05.754Z",
+    "closedAt": null,
     "messages": [
       {
         "sender": "marc",
@@ -44,6 +44,13 @@
         "text": "[Info: Ticket wurde geschlossen und wird nach 24h gelscht]",
         "time": "05:30 AM",
         "timestamp": 1797654605754
+      },
+      {
+        "sender": "marc",
+        "role": "Kunde",
+        "text": "[Info: Ticket wurde von marc wiedererffnet]",
+        "time": "05:30 AM",
+        "timestamp": 1797654615018
       }
     ]
   }
