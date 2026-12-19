@@ -1,21 +1,5 @@
 [
   {
-    "key": "HYS-ALL-30D-PF86-69TL",
-    "product": "ALL",
-    "product_name": "ALL CHEATS",
-    "duration": "30",
-    "duration_label": "30 Tage (1 Monat)",
-    "used": true,
-    "paused": false,
-    "used_by": "az_2",
-    "created_by": "ADMIN",
-    "hwid": "7c26bf6f-3f59-426a-a64c-d21a206a1fd7",
-    "created_at": "11.11.2026, 20:43:49",
-    "first_used_at": "11.11.2026, 20:48:45",
-    "expires_at": "11.12.2026 20:48",
-    "note": "AZ_2"
-  },
-  {
     "key": "HYS-ALL-7D-PU6T-MTQK",
     "product": "valorant",
     "product_name": "VALORANT",
