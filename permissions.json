@@ -1,14 +1,7 @@
 {
-  "HYS-ALL-14D-UABB-8GXX": {
+  "HYS-ALL-30D-OA0E-2ZWM": {
     "valorant": true,
     "apex": true,
-    "aihyschool": true,
-    "coc": true
-  },
-  "HYS-VAL-1D-HS9E-FOKL": {
-    "valorant": true,
-    "apex": true,
-    "aihyschool": false,
-    "coc": false
+    "aihyschool": true
   }
 }
