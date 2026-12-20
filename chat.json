@@ -8,5 +8,15 @@
     "text": "Aller aller",
     "time": "16:06 (20.12.)",
     "timestamp": 1797779207858
+  },
+  {
+    "id": "msg_1797789673985_b909",
+    "user": "Lara",
+    "role": "Kunde",
+    "is_admin": false,
+    "is_customer": true,
+    "text": "schwanz",
+    "time": "19:01 (20.12.)",
+    "timestamp": 1797789673985
   }
 ]
