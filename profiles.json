@@ -73,13 +73,19 @@
   "Lara": {
     "username": "Lara",
     "rank": [
-      "premium"
-    ]
+      "premium",
+      "panda"
+    ],
+    "joined": "19.12.2026",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Lara"
   },
   "lara": {
     "username": "Lara",
     "rank": [
-      "premium"
-    ]
+      "premium",
+      "panda"
+    ],
+    "joined": "19.12.2026",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Lara"
   }
 }
