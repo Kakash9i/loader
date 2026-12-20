@@ -2,9 +2,8 @@
   "ADMIN": {
     "username": "ADMIN",
     "rank": [
-      "admin",
-      "co-admin",
       "elite",
+      "admin",
       "playboy",
       "panda"
     ],
@@ -30,9 +29,8 @@
   "admin": {
     "username": "ADMIN",
     "rank": [
-      "admin",
-      "co-admin",
       "elite",
+      "admin",
       "playboy",
       "panda"
     ],
