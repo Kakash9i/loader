@@ -156,24 +156,11 @@
     "prioRank": "",
     "joined_at": ""
   },
-  "HYS-ALL-14D-UABB-8GXX": {
-    "username": "kazi",
+  "dnz": {
+    "username": "dnz",
     "rank": [
-      "elite",
       "premium",
-      "donator",
-      "vip",
       "panda"
-    ],
-    "joined": "05.09.2026",
-    "avatar": "assets/presets/avatars/dp_02_minimal-face-pfp-smiley-fa.jpg",
-    "guestbook": [],
-    "key": "HYS-ALL-14D-UABB-8GXX",
-    "banner": "assets/presets/banners/bn_22_jp-kyoto-lanterns.jpg",
-    "bio": "HySchool Community Mitglied.",
-    "discord": "",
-    "nameColor": "#38bdf8",
-    "prioRank": "",
-    "joined_at": ""
+    ]
   }
 }
