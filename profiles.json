@@ -2,9 +2,9 @@
   "ADMIN": {
     "username": "ADMIN",
     "rank": [
+      "donator",
       "playboy",
-      "elite",
-      "donator"
+      "elite"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_06_sakura-bridge.jpg",
@@ -28,9 +28,9 @@
   "admin": {
     "username": "ADMIN",
     "rank": [
+      "donator",
       "playboy",
-      "elite",
-      "donator"
+      "elite"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_06_sakura-bridge.jpg",
