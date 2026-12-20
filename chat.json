@@ -28,5 +28,15 @@
     "text": "hallo",
     "time": "16:06 (20.12.)",
     "timestamp": 1797779187882
+  },
+  {
+    "id": "msg_1797779193017_jrb8",
+    "user": "ADMIN",
+    "role": "Inhaber",
+    "is_admin": true,
+    "is_customer": false,
+    "text": "hey",
+    "time": "16:06 (20.12.)",
+    "timestamp": 1797779193017
   }
 ]
