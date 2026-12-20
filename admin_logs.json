@@ -1,44 +1,9 @@
 [
   {
-    "time": "20.12.2026, 09:18:58",
-    "user": "Senator Crane (Moderator)",
-    "action": "STAFF_DELETED",
-    "target": "safsa",
-    "details": "Mitarbeiter 'safsa' entfernt"
-  },
-  {
-    "time": "20.12.2026, 09:18:51",
-    "user": "Senator Crane (Moderator)",
-    "action": "STAFF_CREATED",
-    "target": "safsa",
-    "details": "Neuen Mitarbeiter 'safsa' (Co-ADMIN) angelegt"
-  },
-  {
-    "time": "20.12.2026, 09:18:03",
-    "user": "Senator Crane (Moderator)",
-    "action": "HWID_RESET",
-    "target": "HYS-VAL-1D-HS9E-FOKL",
-    "details": "HWID Bindung gelöscht (vorher: 85be8c75-4cb7-4b5b-a05c-2ea3f6949755)"
-  },
-  {
-    "time": "20.12.2026, 09:17:39",
+    "time": "20.12.2026, 09:23:45",
     "user": "Senator Crane (Moderator)",
     "action": "LOGIN",
     "target": "-",
     "details": "Senator Crane (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "20.12.2026, 09:17:20",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_CREATED",
-    "target": "Senator Crane",
-    "details": "Neuen Mitarbeiter 'Senator Crane' (Moderator) angelegt"
-  },
-  {
-    "time": "20.12.2026, 09:13:20",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
   }
 ]
