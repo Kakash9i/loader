@@ -1,5 +1,12 @@
 [
   {
+    "time": "20.12.2026, 08:06:02",
+    "user": "ADMIN INHABER",
+    "action": "CONFIG_DELETED",
+    "target": "a.css",
+    "details": "Config \"alll\" wurde gelöscht"
+  },
+  {
     "time": "20.12.2026, 08:05:58",
     "user": "ADMIN INHABER",
     "action": "CONFIG_DELETED",
