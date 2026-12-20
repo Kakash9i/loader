@@ -3,8 +3,7 @@
     "username": "ADMIN",
     "rank": [
       "elite",
-      "playboy",
-      "vip"
+      "playboy"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_06_sakura-bridge.jpg",
@@ -29,8 +28,7 @@
     "username": "ADMIN",
     "rank": [
       "elite",
-      "playboy",
-      "vip"
+      "playboy"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_06_sakura-bridge.jpg",
