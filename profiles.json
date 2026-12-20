@@ -107,15 +107,31 @@
   "Senator Crane": {
     "username": "Senator Crane",
     "rank": [
-      "premium",
-      "admin"
-    ]
+      "admin",
+      "premium"
+    ],
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane",
+    "banner": "",
+    "bio": "",
+    "discord": "",
+    "nameColor": "",
+    "prioRank": "",
+    "guestbook": [],
+    "joined": "20.12.2026"
   },
   "senator crane": {
     "username": "Senator Crane",
     "rank": [
-      "premium",
-      "admin"
-    ]
+      "admin",
+      "premium"
+    ],
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane",
+    "banner": "",
+    "bio": "",
+    "discord": "",
+    "nameColor": "",
+    "prioRank": "",
+    "guestbook": [],
+    "joined": "20.12.2026"
   }
 }
