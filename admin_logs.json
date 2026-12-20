@@ -1,20 +1,6 @@
 [
   {
-    "time": "20.12.2026, 16:17:47",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "20.12.2026, 16:06:46",
-    "user": "ADMIN INHABER",
-    "action": "CHAT_CLEARED",
-    "target": "-",
-    "details": "Team-Chat wurde vom ADMIN geleert"
-  },
-  {
-    "time": "20.12.2026, 16:05:38",
+    "time": "20.12.2026, 16:24:53",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
