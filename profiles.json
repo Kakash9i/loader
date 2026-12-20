@@ -2,9 +2,9 @@
   "ADMIN": {
     "username": "ADMIN",
     "rank": [
+      "playboy",
       "elite",
       "admin",
-      "playboy",
       "panda"
     ],
     "prioRank": "playboy",
@@ -29,9 +29,9 @@
   "admin": {
     "username": "ADMIN",
     "rank": [
+      "playboy",
       "elite",
       "admin",
-      "playboy",
       "panda"
     ],
     "prioRank": "playboy",
