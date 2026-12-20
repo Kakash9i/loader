@@ -1,41 +1,6 @@
 [
   {
-    "time": "20.12.2026, 09:41:40",
-    "user": "ADMIN INHABER",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-UABB-8GXX",
-    "details": "Produkt: ALL CHEATS, Dauer: 118 Tage, Ablauf: '01.01.2027 03:19', Status: active"
-  },
-  {
-    "time": "20.12.2026, 09:41:03",
-    "user": "ADMIN INHABER",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-UABB-8GXX",
-    "details": "Produkt: ALL CHEATS, Dauer: 60 Tage, Ablauf: '04.11.2026 03:19', Status: active"
-  },
-  {
-    "time": "20.12.2026, 09:40:30",
-    "user": "ADMIN INHABER",
-    "action": "STAFF_EDITED",
-    "target": "Senator Crane",
-    "details": "Mitarbeiter 'Senator Crane' (Moderator) aktualisiert"
-  },
-  {
-    "time": "20.12.2026, 09:39:30",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
-  },
-  {
-    "time": "20.12.2026, 09:32:12",
-    "user": "Senator Crane (Moderator)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "Senator Crane (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "20.12.2026, 09:30:29",
+    "time": "20.12.2026, 09:41:49",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
