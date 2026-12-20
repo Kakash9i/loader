@@ -18,5 +18,15 @@
     "text": "was geht ab",
     "time": "20:11 (19.12.)",
     "timestamp": 1797707508886
+  },
+  {
+    "id": "msg_1797779187882_ygpe",
+    "user": "kazi",
+    "role": "Kunde",
+    "is_admin": false,
+    "is_customer": true,
+    "text": "hallo",
+    "time": "16:06 (20.12.)",
+    "timestamp": 1797779187882
   }
 ]
