@@ -2,8 +2,8 @@
   "ADMIN": {
     "username": "ADMIN",
     "rank": [
-      "donator",
       "playboy",
+      "donator",
       "elite"
     ],
     "prioRank": "playboy",
@@ -28,8 +28,8 @@
   "admin": {
     "username": "ADMIN",
     "rank": [
-      "donator",
       "playboy",
+      "donator",
       "elite"
     ],
     "prioRank": "playboy",
