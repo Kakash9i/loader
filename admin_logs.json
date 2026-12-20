@@ -1,5 +1,12 @@
 [
   {
+    "time": "20.12.2026, 09:18:03",
+    "user": "Senator Crane (Moderator)",
+    "action": "HWID_RESET",
+    "target": "HYS-VAL-1D-HS9E-FOKL",
+    "details": "HWID Bindung gelöscht (vorher: 85be8c75-4cb7-4b5b-a05c-2ea3f6949755)"
+  },
+  {
     "time": "20.12.2026, 09:17:39",
     "user": "Senator Crane (Moderator)",
     "action": "LOGIN",
