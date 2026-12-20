@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "id": "fp_seed_event_video_30d",
+    "title": "VIDEO-CONTEST: Bestes Video gewinnt 30 Tage Key nach Wahl!",
+    "category": "events",
+    "price": "30 Tage Key",
+    "url": "",
+    "imageUrl": "",
+    "body": "Es ist wieder Zeit f?r ein Community-Event!\n\n**Was gibt es zu gewinnen?**\n> **1. Platz:** 30 Tage Key f?r einen Cheat nach Wahl\n> **2. Platz:** 14 Tage Key nach Wahl\n> **3. Platz:** 7 Tage Key nach Wahl\n\n**So machst du mit:**\n1. Lade deinen besten Clip oder dein Edit im **HIGHLIGHTS**-Tab hoch.\n2. Antworte hier unter diesem Thema mit dem **Clip-Namen** (und optional einem kurzen Kommentar).\n3. Die Community stimmt per **Likes** mit ab ? das beste Video wird vom Team gek?rt.\n\n**Regeln:**\n> Nur eigene Clips (kein Re-Upload von fremden Videos).\n> Mehrfacheinreichungen sind nicht erlaubt ? schickt euer st?rkstes Video!\n> Respektvoller Umgang im Thread.\n\nViel Erfolg an alle ? haut eure krankesten Clips raus!",
+    "author": "ADMIN",
+    "authorId": "admin",
+    "pinned": true,
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-12-20T11:27:39.049Z"
+  },
+  {
+    "id": "fp_seed_welcome_rules",
+    "title": "Willkommen im neuen HySchool Forum ? Infos & Regeln",
+    "category": "ankuendigungen",
+    "price": "",
+    "url": "https://dlhyschool.zya.me",
+    "imageUrl": "",
+    "body": "Willkommen im ?berarbeiteten **HySchool Forum**!\n\nHier findest du ab sofort feste Channels f?r News, Events, Kaufempfehlungen, PC-Setups, Fashion & Parf?m sowie unsere neue **Best of Movie & Clips** Ecke.\n\n**Wichtige Links:**\n> Alle Tools & zus?tzliche Software findest du oben rechts ?ber **TOOLS & SOFTWARE** (dlhyschool.zya.me).\n> F?r HWID-Resets oder Hilfe bitte ein **Support-Ticket** im **CHAT**-Tab erstellen.\n\n**Kurze Regeln:**\n> Kein Spam, kein Scam, keine sch?dlichen Links.\n> Kaufempfehlungen gern mit Preis und direktem `https://`-Link posten.\n> Eigene Themen & Antworten k?nnt ihr jederzeit **bearbeiten**.",
+    "author": "ADMIN",
+    "authorId": "admin",
+    "pinned": true,
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-12-20T09:42:39.049Z"
+  },
+  {
+    "id": "fp_seed_best_of_movie",
+    "title": "Sammelthread: Eure besten Clips, Fragmovies & Filmtipps",
+    "category": "best-of-movie",
+    "price": "",
+    "url": "",
+    "imageUrl": "",
+    "body": "Droppt hier eure st?rksten **Edits, Fragmovies, Montagen** oder einfach **Film- & Serienempfehlungen**, die man gesehen haben muss.\n\n**Vorlage (optional):**\n> **Titel / Game:**\n> **Link oder Clip-Name:**\n> **Kurze Meinung:**",
+    "author": "ADMIN",
+    "authorId": "admin",
+    "pinned": true,
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-12-20T07:42:39.049Z"
+  },
+  {
+    "id": "fp_seed_deals_gear",
+    "title": "Sammelthread: Maus, Tastatur & Headset Kaufempfehlungen 2026",
+    "category": "kaufempfehlungen",
+    "price": "",
+    "url": "",
+    "imageUrl": "",
+    "body": "Ihr sucht eine neue **Gaming-Maus, Tastatur, Mauspad oder Headset**? Oder habt ein starkes Angebot entdeckt?\n\nPostet hier eure Empfehlungen oder fragt direkt nach eurem Budget ? am besten mit **Preis** und **Produkt-Link**, damit jeder schnell f?ndig wird.",
+    "author": "ADMIN",
+    "authorId": "admin",
+    "pinned": false,
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-12-20T05:42:39.049Z"
+  },
+  {
+    "id": "fp_seed_fashion_parfum",
+    "title": "Sammelthread: Lieblings-Parf?ms, Sneaker & Outfits",
+    "category": "fashion",
+    "price": "",
+    "url": "",
+    "imageUrl": "",
+    "body": "Welches **Parf?m** ballert aktuell am meisten? Welche **Hoodies, Jacken oder Sneaker** k?nnt ihr empfehlen?\n\nTeilt hier eure Favoriten (gerne mit Bild-URL, Preis & Duft-/Fit-Einsch?tzung).",
+    "author": "ADMIN",
+    "authorId": "admin",
+    "pinned": false,
+    "likes": [],
+    "replies": [],
+    "createdAt": "2026-12-20T03:42:39.049Z"
+  }
+]
