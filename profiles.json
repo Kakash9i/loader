@@ -171,14 +171,32 @@
     "username": "Arriba",
     "rank": [
       "premium",
-      "vip"
-    ]
+      "vip",
+      "panda"
+    ],
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arriba",
+    "banner": "",
+    "bio": "",
+    "discord": "",
+    "nameColor": "",
+    "prioRank": "",
+    "guestbook": [],
+    "joined": "14.10.2026"
   },
   "arriba": {
     "username": "Arriba",
     "rank": [
       "premium",
-      "vip"
-    ]
+      "vip",
+      "panda"
+    ],
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arriba",
+    "banner": "",
+    "bio": "",
+    "discord": "",
+    "nameColor": "",
+    "prioRank": "",
+    "guestbook": [],
+    "joined": "14.10.2026"
   }
 }
