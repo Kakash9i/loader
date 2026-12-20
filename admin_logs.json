@@ -1,20 +1,6 @@
 [
   {
-    "time": "20.12.2026, 13:01:52",
-    "user": "ADMIN INHABER",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-UABB-8GXX",
-    "details": "Produkt: ALL CHEATS, Dauer: 122 Tage, Ablauf: '05.01.2027 03:19', Status: active"
-  },
-  {
-    "time": "20.12.2026, 13:01:33",
-    "user": "ADMIN INHABER",
-    "action": "KEY_EDITED",
-    "target": "HYS-ALL-14D-UABB-8GXX",
-    "details": "Produkt: ALL CHEATS, Dauer: 122 Tage, Ablauf: '05.01.2027 03:19', Status: active"
-  },
-  {
-    "time": "20.12.2026, 13:00:04",
+    "time": "20.12.2026, 13:07:53",
     "user": "ADMIN INHABER",
     "action": "LOGIN",
     "target": "-",
