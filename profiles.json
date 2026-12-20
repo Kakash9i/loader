@@ -149,7 +149,7 @@
     "avatar": "assets/presets/avatars/av_03.jpg",
     "guestbook": [],
     "key": "HYS-ALL-14D-UABB-8GXX",
-    "banner": "",
+    "banner": "assets/presets/banners/bn_22_jp-kyoto-lanterns.jpg",
     "bio": "HySchool Community Mitglied.",
     "discord": "",
     "nameColor": "#38bdf8",
@@ -169,10 +169,10 @@
     "avatar": "assets/presets/avatars/av_03.jpg",
     "guestbook": [],
     "key": "HYS-ALL-14D-UABB-8GXX",
-    "banner": "",
+    "banner": "assets/presets/banners/bn_22_jp-kyoto-lanterns.jpg",
     "bio": "HySchool Community Mitglied.",
     "discord": "",
-    "nameColor": "",
+    "nameColor": "#38bdf8",
     "prioRank": "",
     "joined_at": ""
   }
