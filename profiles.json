@@ -110,14 +110,15 @@
       "admin",
       "premium"
     ],
-    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane",
-    "banner": "",
-    "bio": "",
+    "avatar": "assets/presets/avatars/av_03.jpg",
+    "banner": "assets/presets/banners/bn_13_silver-crown.jpg",
+    "bio": "HySchool Community Mitglied.",
     "discord": "",
     "nameColor": "",
     "prioRank": "",
     "guestbook": [],
-    "joined": "20.12.2026"
+    "joined": "20.12.2026",
+    "key": "Senator Crane"
   },
   "senator crane": {
     "username": "Senator Crane",
@@ -125,13 +126,14 @@
       "admin",
       "premium"
     ],
-    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane",
-    "banner": "",
-    "bio": "",
+    "avatar": "assets/presets/avatars/av_03.jpg",
+    "banner": "assets/presets/banners/bn_13_silver-crown.jpg",
+    "bio": "HySchool Community Mitglied.",
     "discord": "",
     "nameColor": "",
     "prioRank": "",
     "guestbook": [],
-    "joined": "20.12.2026"
+    "joined": "20.12.2026",
+    "key": "Senator Crane"
   }
 }
