@@ -1,0 +1,95 @@
+[
+  {
+    "id": "community",
+    "title": "Community & News",
+    "channels": [
+      {
+        "id": "ankuendigungen",
+        "label": "Ankündigungen & News",
+        "desc": "Wichtige Updates, Changelogs & Server-Infos vom Team.",
+        "icon": "&#128226;",
+        "color": "#fbbf24",
+        "bg": "rgba(251,191,36,0.12)",
+        "bd": "rgba(251,191,36,0.34)",
+        "badge": ""
+      },
+      {
+        "id": "events",
+        "label": "Events & Gewinnspiele",
+        "desc": "Video-Contests, Community-Aktionen & 30-Tage-Key Verlosungen.",
+        "icon": "&#127942;",
+        "color": "#fb7185",
+        "bg": "rgba(244,63,94,0.14)",
+        "bd": "rgba(244,63,94,0.38)",
+        "badge": "HOT"
+      },
+      {
+        "id": "diskussion",
+        "label": "Allgemeine Diskussion",
+        "desc": "Gaming-Talk, Fragen, Smalltalk & alles was nicht woanders reinpasst.",
+        "icon": "&#128172;",
+        "color": "#38bdf8",
+        "bg": "rgba(56,189,248,0.12)",
+        "bd": "rgba(56,189,248,0.32)",
+        "badge": ""
+      }
+    ]
+  },
+  {
+    "id": "lifestyle",
+    "title": "Tech, Gear & Lifestyle",
+    "channels": [
+      {
+        "id": "kaufempfehlungen",
+        "label": "Kaufempfehlungen & Deals",
+        "desc": "Maus, Tastatur, Headset & starke Angebote — frag die Community vor dem Kauf.",
+        "icon": "&#128722;",
+        "color": "#34d399",
+        "bg": "rgba(16,185,129,0.12)",
+        "bd": "rgba(16,185,129,0.32)",
+        "badge": ""
+      },
+      {
+        "id": "setup",
+        "label": "PC & Setup Talk",
+        "desc": "Hardware-Builds, Monitore, Tweaks, FPS-Guides & Peripherie-Vergleiche.",
+        "icon": "&#128421;&#65039;",
+        "color": "#a78bfa",
+        "bg": "rgba(167,139,250,0.12)",
+        "bd": "rgba(167,139,250,0.32)",
+        "badge": ""
+      },
+      {
+        "id": "fashion",
+        "label": "Fashion & Parfüm",
+        "desc": "Outfits, Sneaker, Streetwear, Düfte & Style-Empfehlungen.",
+        "icon": "&#128085;",
+        "color": "#f472b6",
+        "bg": "rgba(244,114,182,0.12)",
+        "bd": "rgba(244,114,182,0.32)",
+        "badge": ""
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "title": "Media & Entertainment",
+    "channels": [
+      {
+        "id": "best-of-movie",
+        "label": "Best of Movie & Clips",
+        "desc": "Eure besten Edits, Fragmovies, Highlights & Film-/Serien-Empfehlungen.",
+        "icon": "&#127909;",
+        "color": "#e879f9",
+        "bg": "rgba(232,121,249,0.12)",
+        "bd": "rgba(232,121,249,0.34)",
+        "badge": "NEU"
+      }
+    ]
+  },
+  {
+    "id": "sec_hiphop_xqq",
+    "title": "HipHop",
+    "channels": []
+  }
+]
