@@ -135,5 +135,12 @@
     "guestbook": [],
     "joined": "20.12.2026",
     "key": "Senator Crane"
+  },
+  "kazi": {
+    "username": "kazi",
+    "rank": [
+      "premium",
+      "donator"
+    ]
   }
 }
