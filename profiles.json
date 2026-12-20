@@ -146,11 +146,31 @@
       "panda"
     ],
     "joined": "05.09.2026",
-    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=kazi",
+    "avatar": "assets/presets/avatars/av_03.jpg",
     "guestbook": [],
     "key": "HYS-ALL-14D-UABB-8GXX",
     "banner": "",
-    "bio": "",
+    "bio": "HySchool Community Mitglied.",
+    "discord": "",
+    "nameColor": "",
+    "prioRank": "",
+    "joined_at": ""
+  },
+  "HYS-ALL-14D-UABB-8GXX": {
+    "username": "kazi",
+    "rank": [
+      "elite",
+      "premium",
+      "donator",
+      "vip",
+      "panda"
+    ],
+    "joined": "05.09.2026",
+    "avatar": "assets/presets/avatars/av_03.jpg",
+    "guestbook": [],
+    "key": "HYS-ALL-14D-UABB-8GXX",
+    "banner": "",
+    "bio": "HySchool Community Mitglied.",
     "discord": "",
     "nameColor": "",
     "prioRank": "",
