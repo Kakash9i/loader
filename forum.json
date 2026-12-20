@@ -26,15 +26,7 @@
     "authorId": "admin",
     "pinned": true,
     "likes": [],
-    "replies": [
-      {
-        "id": "fr_1797777930085_vbig",
-        "author": "Lara",
-        "authorId": "hys-all-30d-oa0e-2zwm",
-        "text": "geil",
-        "createdAt": "2026-12-20T14:45:30.085Z"
-      }
-    ],
+    "replies": [],
     "createdAt": "2026-12-20T09:42:39.049Z"
   },
   {
