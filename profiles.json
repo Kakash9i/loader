@@ -136,8 +136,8 @@
     "joined": "20.12.2026",
     "key": "Senator Crane"
   },
-  "kazi": {
-    "username": "kazi",
+  "kazimani": {
+    "username": "kazimani",
     "rank": [
       "elite",
       "premium",
@@ -147,6 +147,13 @@
     ],
     "joined": "05.09.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=kazi",
-    "guestbook": []
+    "guestbook": [],
+    "key": "HYS-ALL-14D-UABB-8GXX",
+    "banner": "",
+    "bio": "",
+    "discord": "",
+    "nameColor": "",
+    "prioRank": "",
+    "joined_at": ""
   }
 }
