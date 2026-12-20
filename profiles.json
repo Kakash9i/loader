@@ -73,29 +73,31 @@
   "Lara": {
     "username": "Lara",
     "rank": [
-      "panda"
+      "panda",
+      "playboy"
     ],
-    "joined": "19.12.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Lara",
     "banner": "",
     "guestbook": [],
     "bio": "",
     "discord": "",
     "nameColor": "",
-    "prioRank": ""
+    "prioRank": "",
+    "joined": "19.12.2026"
   },
   "lara": {
     "username": "Lara",
     "rank": [
-      "panda"
+      "panda",
+      "playboy"
     ],
-    "joined": "19.12.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Lara",
     "banner": "",
     "guestbook": [],
     "bio": "",
     "discord": "",
     "nameColor": "",
-    "prioRank": ""
+    "prioRank": "",
+    "joined": "19.12.2026"
   }
 }
