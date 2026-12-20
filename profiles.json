@@ -140,7 +140,12 @@
     "username": "kazi",
     "rank": [
       "premium",
-      "donator"
-    ]
+      "donator",
+      "vip",
+      "elite"
+    ],
+    "joined": "05.09.2026",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=kazi",
+    "guestbook": []
   }
 }
