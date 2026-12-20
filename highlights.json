@@ -16,5 +16,23 @@
     "likedBy": [
       "ADMIN"
     ]
+  },
+  {
+    "id": "hl_1788893729587",
+    "title": "3k",
+    "game": "valorant",
+    "desc": "Keine Beschreibung",
+    "author": "ADMIN",
+    "isCensored": true,
+    "censoredName": "[Zensiert 🔒]",
+    "rank": "inhaber",
+    "isUserClip": false,
+    "videoUrl": "https://pub-963a61409d1d49a088c9b0776ae2b4be.r2.dev/1788893722744_8A5b66OtRF5lyRbR2mIBOWc.mp4",
+    "videoType": "direct",
+    "date": "8.9.2026 20:55",
+    "likes": 1,
+    "likedBy": [
+      "ADMIN"
+    ]
   }
 ]
