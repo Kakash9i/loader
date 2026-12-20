@@ -1,5 +1,12 @@
 [
   {
+    "time": "20.12.2026, 08:06:13",
+    "user": "ADMIN INHABER",
+    "action": "CONFIG_DELETED",
+    "target": "semi.css",
+    "details": "Config \"SEMI - IMMORTAL\" wurde gelöscht"
+  },
+  {
     "time": "20.12.2026, 08:06:09",
     "user": "ADMIN INHABER",
     "action": "CONFIG_DELETED",
