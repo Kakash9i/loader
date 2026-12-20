@@ -170,8 +170,8 @@
   "Arriba": {
     "username": "Arriba",
     "rank": [
-      "premium",
       "vip",
+      "premium",
       "panda"
     ],
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arriba",
@@ -186,8 +186,8 @@
   "arriba": {
     "username": "Arriba",
     "rank": [
-      "premium",
       "vip",
+      "premium",
       "panda"
     ],
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arriba",
