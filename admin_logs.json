@@ -1,16 +1,9 @@
 [
   {
-    "time": "20.12.2026, 09:45:34",
+    "time": "20.12.2026, 09:47:05",
     "user": "Senator Crane (Moderator)",
     "action": "LOGIN",
     "target": "-",
     "details": "Senator Crane (Moderator) hat sich eingeloggt"
-  },
-  {
-    "time": "20.12.2026, 09:42:07",
-    "user": "ADMIN INHABER",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "ADMIN (Inhaber) hat sich eingeloggt"
   }
 ]
