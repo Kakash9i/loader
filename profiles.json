@@ -53,57 +53,6 @@
     ],
     "nameColor": ""
   },
-  "Senator Crane": {
-    "username": "Senator Crane",
-    "rank": [
-      "co-admin",
-      "elite",
-      "premium"
-    ],
-    "joined": "08.09.2026",
-    "guestbook": [],
-    "nameColor": "",
-    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane",
-    "banner": "",
-    "bio": "",
-    "discord": "",
-    "prioRank": ""
-  },
-  "senator crane": {
-    "username": "Senator Crane",
-    "rank": [
-      "co-admin",
-      "elite",
-      "premium"
-    ],
-    "joined": "08.09.2026",
-    "guestbook": [],
-    "nameColor": "",
-    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Senator%20Crane",
-    "banner": "",
-    "bio": "",
-    "discord": "",
-    "prioRank": ""
-  },
-  "siggi": {
-    "username": "siggi",
-    "rank": [
-      "co-admin",
-      "supporter",
-      "elite",
-      "vip",
-      "donator",
-      "premium"
-    ],
-    "key": "siggi",
-    "avatar": "https://api.dicebear.com/7.x/pixel-art/svg?seed=Dragon",
-    "banner": "",
-    "bio": "HySchool Owner & Lead Developer.",
-    "discord": "",
-    "joined": "20.12.2026",
-    "guestbook": [],
-    "nameColor": ""
-  },
   "marc": {
     "username": "marc",
     "key": "HYS-ALL-30D-OA0E-2\ud83cWM",
