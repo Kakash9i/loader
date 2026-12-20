@@ -107,7 +107,6 @@
   "Senator Crane": {
     "username": "Senator Crane",
     "rank": [
-      "admin",
       "premium"
     ],
     "avatar": "assets/presets/avatars/av_03.jpg",
@@ -123,7 +122,6 @@
   "senator crane": {
     "username": "Senator Crane",
     "rank": [
-      "admin",
       "premium"
     ],
     "avatar": "assets/presets/avatars/av_03.jpg",
