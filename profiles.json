@@ -5,8 +5,7 @@
       "playboy",
       "panda",
       "donator",
-      "elite",
-      "admin"
+      "elite"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_07_dark-desk.jpg",
@@ -33,8 +32,7 @@
       "playboy",
       "panda",
       "donator",
-      "elite",
-      "admin"
+      "elite"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_07_dark-desk.jpg",
@@ -105,5 +103,19 @@
     "prioRank": "",
     "joined": "19.12.2026",
     "key": "HYS-ALL-30D-OA0E-2ZWM"
+  },
+  "Senator Crane": {
+    "username": "Senator Crane",
+    "rank": [
+      "premium",
+      "admin"
+    ]
+  },
+  "senator crane": {
+    "username": "Senator Crane",
+    "rank": [
+      "premium",
+      "admin"
+    ]
   }
 }
