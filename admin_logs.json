@@ -1,16 +1,9 @@
 [
   {
-    "time": "20.12.2026, 19:01:02",
+    "time": "21.12.2026, 01:00:40",
     "user": "Lara (Kunde)",
     "action": "LOGIN",
     "target": "-",
     "details": "Lara (Kunde) hat sich eingeloggt"
-  },
-  {
-    "time": "20.12.2026, 19:00:40",
-    "user": "kazi (Kunde)",
-    "action": "LOGIN",
-    "target": "-",
-    "details": "kazi (Kunde) hat sich eingeloggt"
   }
 ]
