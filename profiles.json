@@ -5,7 +5,8 @@
       "playboy",
       "panda",
       "donator",
-      "elite"
+      "elite",
+      "admin"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_07_dark-desk.jpg",
@@ -32,7 +33,8 @@
       "playboy",
       "panda",
       "donator",
-      "elite"
+      "elite",
+      "admin"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_07_dark-desk.jpg",
@@ -165,7 +167,8 @@
     ],
     "joined": "05.09.2026",
     "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=dnz",
-    "guestbook": []
+    "guestbook": [],
+    "banner": ""
   },
   "Arriba": {
     "username": "Arriba",
