@@ -3,9 +3,9 @@
     "username": "ADMIN",
     "rank": [
       "playboy",
-      "elite",
       "admin",
-      "donator"
+      "donator",
+      "panda"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_07_dark-desk.jpg",
@@ -30,9 +30,9 @@
     "username": "ADMIN",
     "rank": [
       "playboy",
-      "elite",
       "admin",
-      "donator"
+      "donator",
+      "panda"
     ],
     "prioRank": "playboy",
     "banner": "assets/presets/banners/bn_07_dark-desk.jpg",
